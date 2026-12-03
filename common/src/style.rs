@@ -1,4 +1,4 @@
-//! The UI style shared by the WinRust programs: %ProgramData%\WinRust\style.txt holds its name (the topbar gear menu writes it).
+//! The UI style shared by the WinRust programs: %ProgramData%\WinRust\style.txt holds its name (the topbar settings window writes it).
 //! Programs re-read it at most once a second and repaint at once on the broadcast `set_style` sends (`msg()`).
 use std::{
     path::PathBuf,
@@ -469,7 +469,7 @@ pub fn save_themes(t: &[Theme]) {
     }
 }
 
-/// Everything the gear menu sets, back to how a fresh install looks (the saved templates stay).
+/// Everything the bar settings window sets, back to how a fresh install looks (the saved templates stay).
 pub fn reset_all() {
     set_side(Side::Bottom);
     set_bar_size(1);

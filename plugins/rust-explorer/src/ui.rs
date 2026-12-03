@@ -222,7 +222,7 @@ fn items_text(k: usize) -> String {
         Lang::Ja => format!("{k} 個の項目"),
         Lang::Pt => format!("{k} ite{}", if k == 1 { "m" } else { "ns" }),
         Lang::Zh => format!("{k} 个项目"),
-        Lang::En => format!("{k} item{}", if k == 1 { "" } else { "s" }),
+        Lang::En | Lang::Cs => format!("{k} item{}", if k == 1 { "" } else { "s" }),
     }
 }
 

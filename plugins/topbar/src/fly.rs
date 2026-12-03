@@ -220,7 +220,38 @@ pub fn load_apps() {
     }
     v.sort_by_key(|a| a.0.to_lowercase());
     v.dedup_by(|a, b| a.0.eq_ignore_ascii_case(&b.0));
+    // a row for every Start menu folder with several apps in it (#273): "group:<folder>" opens and closes it
+    let mut count = std::collections::BTreeMap::<String, u32>::new();
+    v.iter().filter_map(|a| group_of(&wstr(&a.1)).map(str::to_string)).for_each(|g| *count.entry(g).or_default() += 1);
+    v.extend(count.into_iter().filter(|c| c.1 > 1).map(|(g, _)| { let id = wide(&format!("{GROUP}{g}")); (g, id) }));
+    v.sort_by_key(|a| a.0.to_lowercase());
     *APPS.lock().unwrap() = v;
+}
+
+const GROUP: &str = "group:";
+static OPEN_GROUP: Mutex<String> = Mutex::new(String::new());
+
+/// The Start menu folder a shortcut sits in (the first one below "Programs").
+fn group_of(path: &str) -> Option<&str> {
+    path.split_once(r"\Start Menu\Programs\")?.1.split_once('\\').map(|p| p.0)
+}
+
+/// The list with nothing typed: `first` (the pinned apps), then loose apps and folders A to Z; the open folder's apps under it.
+fn grouped(paths: &[String], first: Vec<usize>, open: &str) -> Vec<usize> {
+    let has_row = |g: &str| paths.iter().any(|p| p.strip_prefix(GROUP) == Some(g));
+    let mut v = first;
+    let pinned = v.len();
+    for i in 0..paths.len() {
+        if v[..pinned].contains(&i) || group_of(&paths[i]).is_some_and(has_row) {
+            continue;
+        }
+        v.push(i);
+        if let Some(g) = paths[i].strip_prefix(GROUP).filter(|g| *g == open) {
+            let own: Vec<usize> = (0..paths.len()).filter(|&k| group_of(&paths[k]) == Some(g) && !v[..pinned].contains(&k)).collect();
+            v.extend(own);
+        }
+    }
+    v
 }
 
 /// (display name, app id) of everything in the shell's Apps folder (what the Windows Start menu lists).
@@ -405,13 +436,10 @@ fn filtered() -> Vec<usize> {
     let mut apps = APPS.lock().unwrap();
     if q.is_empty() {
         let pinned = PINNED.lock().unwrap();
-        // nothing pinned yet: every app, A to Z, like Windows' "All apps" (an empty Start read as "no apps found", #72)
-        if pinned.is_empty() {
-            return (0..apps.len()).collect();
-        }
+        // nothing pinned yet: every app, like Windows' "All apps" (an empty Start read as "no apps found", #72)
         // nothing typed: what the user pinned (an app that is not a Start menu shortcut joins the list on demand), then the
         // rest, so one pinned app does not hide all the others (#273)
-        let mut v: Vec<usize> = pinned
+        let v: Vec<usize> = pinned
             .iter()
             .map(|p| {
                 let w = wide(p);
@@ -423,14 +451,15 @@ fn filtered() -> Vec<usize> {
                 })
             })
             .collect();
-        v.extend((0..apps.len()).filter(|i| !v.contains(i)).collect::<Vec<_>>());
-        return v;
+        let paths: Vec<String> = apps.iter().map(|a| wstr(&a.1)).collect();
+        return grouped(&paths, v, &OPEN_GROUP.lock().unwrap());
     }
     // typed in the wrong layout: those matches come after the direct ones
     let fq = flip_layout(&q);
     let mut v: Vec<(u8, u32, usize)> = apps
         .iter()
         .enumerate()
+        .filter(|(_, a)| !wstr(&a.1).starts_with(GROUP))
         .filter_map(|(i, a)| {
             let n = a.0.to_lowercase();
             let s = score(&n, &q).or_else(|| score(&n, &fq).map(|s| s + 4))?;
@@ -913,8 +942,7 @@ fn rects(k: Kind) -> Vec<(RECT, Act)> {
             v
         }
         Kind::Menu => {
-            let heads: Vec<bool> = MITEMS.with_borrow(|m| m.iter().map(|it| it.head).collect());
-            menu_rows().0.into_iter().enumerate().filter(|(i, _)| !heads[*i]).map(|(i, (t, b))| (r(6, t, w - 6, b), Act::Menu(i as u8))).collect()
+            menu_rows().0.into_iter().enumerate().map(|(i, (t, b))| (r(6, t, w - 6, b), Act::Menu(i as u8))).collect()
         }
         Kind::Start => {
             let f = filtered();
@@ -952,25 +980,11 @@ pub struct MItem {
     pub on: bool,
     pub danger: bool,
     pub sep: bool,
-    pub head: bool,  // a section caption: small dim text, not clickable
-    pub beta: bool,  // a red BETA at the right end
-    pub swatch: u32, // a colour dot before the label (COLORREF), u32::MAX = none
 }
 
 impl MItem {
-    pub fn head(label: impl Into<String>) -> Self {
-        MItem { head: true, ..MItem::new(label) }
-    }
-    pub fn beta(mut self, on: bool) -> Self {
-        self.beta = on;
-        self
-    }
-    pub fn swatch(mut self, c: u32) -> Self {
-        self.swatch = c;
-        self
-    }
     pub fn new(label: impl Into<String>) -> Self {
-        MItem { icon: null_mut(), label: label.into(), hint: "".into(), on: false, danger: false, sep: false, head: false, beta: false, swatch: u32::MAX }
+        MItem { icon: null_mut(), label: label.into(), hint: "".into(), on: false, danger: false, sep: false }
     }
     pub fn hint(mut self, h: impl Into<std::borrow::Cow<'static, str>>) -> Self {
         self.hint = h.into();
@@ -1025,9 +1039,9 @@ fn menu_rows() -> (Vec<(i32, i32)>, i32) {
     let mut y = if MHEAD.with_borrow(|h| h.is_some()) { MHEAD_H + 9 } else { 6 };
     // a long menu on a small or scaled screen gets lower rows instead of running off it
     let row = MITEMS.with_borrow(|m| {
-        let (heads, seps) = (m.iter().filter(|i| i.head).count() as i32, m.iter().filter(|i| i.sep).count() as i32);
+        let seps = m.iter().filter(|i| i.sep).count() as i32;
         let room = (unsafe { GetSystemMetrics(SM_CYSCREEN) } - bar_h() - sc(24)) * 100 / sc(100).max(1);
-        ((room - y - 6 - 28 * heads - 9 * seps) / (m.len() as i32 - heads).max(1)).clamp(22, MROW)
+        ((room - y - 6 - 9 * seps) / (m.len() as i32).max(1)).clamp(22, MROW)
     });
     let rows = MITEMS.with_borrow(|m| {
         m.iter()
@@ -1035,9 +1049,8 @@ fn menu_rows() -> (Vec<(i32, i32)>, i32) {
                 if it.sep {
                     y += 9;
                 }
-                let h = if it.head { 28 } else { row };
-                y += h;
-                (y - h, y)
+                y += row;
+                (y - row, y)
             })
             .collect()
     });
@@ -1070,7 +1083,7 @@ pub fn context_menu(x: i32) {
             99 => crate::open_purge(),
             // Explorer's tray icon is gone with its taskbar; this is the dialog behind it (#303)
             4 => _ = Command::new("rundll32.exe").args(["shell32.dll,Control_RunDLL", "hotplug.dll"]).spawn(),
-            5 => crate::style_menu(),
+            5 => crate::bar_settings(),
             _ => crate::close_bar(), // quits the bar, brings the Windows taskbar back
         }
     });
@@ -1084,6 +1097,7 @@ pub fn close() {
         return;
     }
     unsafe {
+        repaint_bar(); // the search pill drops the typed text
         kill_ghost();
         GHOST.set((h, now_ms(), FIN.get()));
         KillTimer(h, 1);
@@ -1139,6 +1153,23 @@ pub fn toggle_click(k: Kind) {
         return;
     }
     toggle(k);
+}
+
+/// What is typed into Start's search while it is open: the bar's search pill shows it (#228).
+pub(crate) fn typed() -> Option<String> {
+    (FLY.get() == Some(Kind::Start)).then(|| QUERY.with_borrow(|q| q.clone()))
+}
+
+/// Puts the just opened Start panel over the bar's search pill, its left edge at screen `x` (#228).
+pub(crate) fn move_over_pill(x: i32) {
+    let x = x.min(unsafe { GetSystemMetrics(SM_CXSCREEN) } - sc(size(Kind::Start).0) - sc(8)).max(sc(8));
+    let y = FIN.get().1;
+    FIN.set((x, y));
+    unsafe { SetWindowPos(FH.get(), null_mut(), x, y + sc(14), 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE) };
+}
+
+unsafe fn repaint_bar() {
+    InvalidateRect(crate::BAR.load(Relaxed) as HWND, null(), 0);
 }
 
 /// Moves the just opened panel next to another monitor's bar (`bar`, screen coordinates).
@@ -1253,6 +1284,12 @@ unsafe fn wifi_radio_wlan(on: bool) {
 /// Starts the i-th app of the filtered Start list and counts the launch (search ranks by it). false = no such row.
 unsafe fn launch(i: usize) -> bool {
     let Some(app) = filtered().get(i).and_then(|&ai| APPS.lock().unwrap().get(ai).cloned()) else { return false };
+    if let Some(g) = wstr(&app.1).strip_prefix(GROUP) {
+        let mut open = OPEN_GROUP.lock().unwrap();
+        *open = if *open == g { String::new() } else { g.to_string() };
+        InvalidateRect(FH.get(), null(), 0);
+        return false; // the panel stays
+    }
     if wstr(&app.1).starts_with("shell:") {
         bump_name(&app.0); // open() counts only .lnk files
     }
@@ -1265,6 +1302,10 @@ unsafe fn app_menu(hw: HWND, i: usize, x: i32, y: i32) {
     let Some(lnk) = filtered().get(i).and_then(|&ai| APPS.lock().unwrap().get(ai).map(|a| a.1.clone())) else { return };
     let m = CreatePopupMenu();
     let path = wstr(&lnk);
+    if path.starts_with(GROUP) {
+        DestroyMenu(m);
+        return;
+    }
     let file = !path.starts_with("shell:"); // Store apps have no file to run elevated or to show in a folder
     let pin_label = if start_pinned(&path) { t!("Убрать из Пуска", "Remove from Start", ja: "スタートから削除", pt: "Remover do Iniciar", zh: "从开始菜单移除") } else { t!("Добавить в Пуск", "Add to Start", ja: "スタートに追加", pt: "Adicionar ao Iniciar", zh: "添加到开始菜单") };
     let menu = [
@@ -1919,16 +1960,6 @@ unsafe fn paint(hw: HWND, k: Kind) {
             });
             let rs = rects(k);
             MITEMS.with_borrow(|items| {
-                // section captions have no rect of their own (not clickable): drawn straight from the row layout
-                SelectObject(dc, f_small);
-                for (it, (t, b)) in items.iter().zip(menu_rows().0) {
-                    if it.head {
-                        if it.sep {
-                            fill(dc, r(12, t - 5, w - 12, t - 4), pal().line, 0);
-                        }
-                        text(dc, &it.label, r(20, t + 8, w - 14, b), pal().dim, DT_LEFT);
-                    }
-                }
                 for (rc, a) in rs.iter() {
                     let Act::Menu(i) = *a else { continue };
                     let it = &items[i as usize];
@@ -1943,12 +1974,6 @@ unsafe fn paint(hw: HWND, k: Kind) {
                         DrawIconEx(dc, lx, (rc.top + rc.bottom) / 2 - sc(8), it.icon, sc(16), sc(16), 0, null_mut(), DI_NORMAL);
                         lx += sc(26);
                     }
-                    if it.swatch != u32::MAX {
-                        let (cy, d) = ((rc.top + rc.bottom) / 2, sc(9));
-                        fill(dc, RECT { left: lx, top: cy - d, right: lx + 2 * d, bottom: cy + d }, pal().line, 2 * d); // ring: the dot shows on any background
-                        fill(dc, RECT { left: lx + 1, top: cy - d + 1, right: lx + 2 * d - 1, bottom: cy + d - 1 }, it.swatch, 2 * d);
-                        lx += sc(28);
-                    }
                     let mut rx = rc.right - sc(14);
                     if it.on {
                         let (cy, d) = ((rc.top + rc.bottom) / 2, sc(4));
@@ -1956,9 +1981,6 @@ unsafe fn paint(hw: HWND, k: Kind) {
                         rx -= sc(18);
                     }
                     SelectObject(dc, f_small);
-                    if it.beta {
-                        text(dc, "BETA", RECT { left: lx, right: rx, ..*rc }, rgb(255, 59, 48), DT_RIGHT);
-                    }
                     if !it.hint.is_empty() {
                         text(dc, &it.hint, RECT { left: lx, right: rx, ..*rc }, mix(pal().dim, pal().bg, 0.25), DT_RIGHT);
                     }
@@ -2041,7 +2063,13 @@ unsafe fn paint(hw: HWND, k: Kind) {
                                 lnk_icon(&app.1, &t)
                             })
                         });
-                        if !ic.is_null() {
+                        let id = wstr(&app.1);
+                        let folder = id.strip_prefix(GROUP);
+                        if folder.is_some() {
+                            SelectObject(dc, f_glyph);
+                            text(dc, if folder == Some(OPEN_GROUP.lock().unwrap().as_str()) { "\u{E70D}" } else { "\u{E8B7}" }, RECT { left: rc.left + sc(8), right: rc.left + sc(44), ..*rc }, pal().accent, DT_CENTER);
+                            SelectObject(dc, f_txt);
+                        } else if !ic.is_null() {
                             DrawIconEx(dc, rc.left + sc(13), (rc.top + rc.bottom - icon_px()) / 2, ic, icon_px(), icon_px(), 0, null_mut(), DI_NORMAL); // at its loaded size: no stretching
                         }
                         let store = wstr(&app.1).starts_with("shell:");
@@ -2311,6 +2339,7 @@ unsafe extern "system" fn proc(hw: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LR
                 }
             }
             InvalidateRect(hw, null(), 0);
+            repaint_bar();
         }
         _ => return DefWindowProcW(hw, msg, wp, lp),
     }
@@ -2327,6 +2356,20 @@ mod tile_glide_tests {
         }
         assert!(x > 85.0 && x < 100.0, "{x}");
         assert_eq!(super::glide(0.0, 100.0, 500.0), 100.0); // the panel just opened: no glide
+    }
+}
+
+#[cfg(test)]
+mod group_tests {
+    #[test]
+    fn folders_keep_their_apps_until_opened() {
+        let p = |s: &str| format!(r"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\{s}");
+        assert_eq!(super::group_of(&p(r"Git\Git Bash.lnk")), Some("Git"));
+        assert_eq!(super::group_of(&p("Paint.lnk")), None);
+        let paths = vec!["group:Git".to_string(), p(r"Git\Git Bash.lnk"), p(r"Git\Git GUI.lnk"), p("Paint.lnk"), p(r"Solo\Solo.lnk")];
+        assert_eq!(super::grouped(&paths, vec![], ""), [0, 3, 4]); // a folder with one app has no row: the app is listed
+        assert_eq!(super::grouped(&paths, vec![], "Git"), [0, 1, 2, 3, 4]);
+        assert_eq!(super::grouped(&paths, vec![3], ""), [3, 0, 4]);
     }
 }
 

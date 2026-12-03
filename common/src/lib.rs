@@ -63,6 +63,8 @@ pub enum Lang {
     Ja,
     Pt,
     Zh,
+    /// Czech: texts without `cs:` show the English one (#259).
+    Cs,
 }
 
 impl Lang {
@@ -74,6 +76,7 @@ impl Lang {
             Lang::Ja => "日本語",
             Lang::Pt => "Português",
             Lang::Zh => "简体中文",
+            Lang::Cs => "Čeština",
         }
     }
     /// The language after this one: the switch button goes round them.
@@ -83,11 +86,12 @@ impl Lang {
             Lang::Ru => Lang::Ja,
             Lang::Ja => Lang::Pt,
             Lang::Pt => Lang::Zh,
-            Lang::Zh => Lang::En,
+            Lang::Zh => Lang::Cs,
+            Lang::Cs => Lang::En,
         }
     }
     fn code(self) -> &'static str {
-        ["en", "ru", "ja", "pt", "zh"][self as usize]
+        ["en", "ru", "ja", "pt", "zh", "cs"][self as usize]
     }
     /// The language of a code or a lang.txt line (`en`, `ru`, `ja`, `pt`, `zh`; `zh-CN` and `zh_CN` work too).
     pub fn parse(s: &str) -> Lang {
@@ -97,6 +101,7 @@ impl Lang {
             Some("ja") => Lang::Ja,
             Some("pt") => Lang::Pt,
             Some("zh") => Lang::Zh,
+            Some("cs") => Lang::Cs,
             _ => Lang::En,
         }
     }
@@ -120,6 +125,7 @@ pub fn lang() -> Lang {
         2 => Lang::Ja,
         3 => Lang::Pt,
         4 => Lang::Zh,
+        5 => Lang::Cs,
         _ => {
             let l = file().and_then(|f| std::fs::read_to_string(f).ok()).map_or_else(system_lang, |s| Lang::parse(&s));
             LANG.store(l as u8, Relaxed);
@@ -142,6 +148,7 @@ fn lang_of_langid(id: u16) -> Lang {
         0x11 => Lang::Ja,
         0x16 => Lang::Pt,
         0x04 => Lang::Zh,
+        0x05 => Lang::Cs,
         _ => Lang::En,
     }
 }
@@ -154,7 +161,7 @@ fn langid_maps_to_ui_language() {
     assert_eq!(lang_of_langid(0x0816), Lang::Pt); // pt-PT
     assert_eq!(lang_of_langid(0x0804), Lang::Zh); // zh-CN
     assert_eq!(lang_of_langid(0x0409), Lang::En);
-    assert_eq!(lang_of_langid(0x0405), Lang::En); // cs-CZ: no translation yet
+    assert_eq!(lang_of_langid(0x0405), Lang::Cs); // cs-CZ
 }
 
 fn now_ms() -> u64 {
@@ -213,6 +220,13 @@ macro_rules! dot {
 /// Without `ja:`/`pt:`/`zh:` those languages show the English text.
 #[macro_export]
 macro_rules! t {
+    // a text with its Czech translation: the other arms show English for Czech
+    ($ru:expr, $en:expr, ja: $ja:expr, pt: $pt:expr, zh: $zh:expr, cs: $cs:expr $(,)?) => {
+        match $crate::lang!() {
+            $crate::Lang::Cs => $cs,
+            _ => $crate::t!($ru, $en, ja: $ja, pt: $pt, zh: $zh),
+        }
+    };
     ($ru:expr, $en:expr, ja: $ja:expr, pt: $pt:expr, zh: $zh:expr $(,)?) => {
         match $crate::lang!() {
             $crate::Lang::Ru => $ru,
@@ -220,6 +234,7 @@ macro_rules! t {
             $crate::Lang::Ja => $ja,
             $crate::Lang::Pt => $pt,
             $crate::Lang::Zh => $zh,
+            $crate::Lang::Cs => $en,
         }
     };
     ($ru:expr, $en:expr, ja: $ja:expr, pt: $pt:expr $(,)?) => {
@@ -228,7 +243,7 @@ macro_rules! t {
             $crate::Lang::En => $en,
             $crate::Lang::Ja => $ja,
             $crate::Lang::Pt => $pt,
-            $crate::Lang::Zh => $en,
+            $crate::Lang::Zh | $crate::Lang::Cs => $en,
         }
     };
     ($ru:expr, $en:expr, zh: $zh:expr $(,)?) => {
@@ -254,6 +269,7 @@ macro_rules! tf {
             $crate::Lang::Ja => format!($ja $(, $a)*),
             $crate::Lang::Pt => format!($pt $(, $a)*),
             $crate::Lang::Zh => format!($zh $(, $a)*),
+            $crate::Lang::Cs => format!($en $(, $a)*),
         }
     };
     ($ru:literal, $en:literal, ja: $ja:literal, pt: $pt:literal $(, $a:expr)* $(,)?) => {
@@ -262,7 +278,7 @@ macro_rules! tf {
             $crate::Lang::En => format!($en $(, $a)*),
             $crate::Lang::Ja => format!($ja $(, $a)*),
             $crate::Lang::Pt => format!($pt $(, $a)*),
-            $crate::Lang::Zh => format!($en $(, $a)*),
+            $crate::Lang::Zh | $crate::Lang::Cs => format!($en $(, $a)*),
         }
     };
     ($ru:literal, $en:literal, zh: $zh:literal $(, $a:expr)* $(,)?) => {
@@ -293,7 +309,9 @@ mod tests {
         assert_eq!(Lang::parse(" pt-BR "), Lang::Pt);
         assert_eq!(Lang::parse("ZH-cn"), Lang::Zh);
         assert_eq!(Lang::parse("zh_Hans"), Lang::Zh);
-        assert_eq!(Lang::Zh.next(), Lang::En);
+        assert_eq!(Lang::Zh.next(), Lang::Cs);
+        assert_eq!(Lang::Cs.next(), Lang::En);
+        assert_eq!(Lang::parse("cs-CZ"), Lang::Cs);
         assert_eq!(Lang::parse("JA"), Lang::Ja);
         assert_eq!(Lang::parse("ru"), Lang::Ru);
         assert_eq!(Lang::parse("x"), Lang::En);

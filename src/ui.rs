@@ -118,7 +118,7 @@ pub(crate) const N_EXTRA: usize = {
     }
     n
 };
-pub(crate) const ROW_H: f32 = 34.0;
+pub(crate) const ROW_H: f32 = 31.0;
 const LIST_TOP: f32 = 180.0; // the custom page's first row
 const EXTRA_SEC_Y: f32 = LIST_TOP + N_READY as f32 * ROW_H + 12.0;
 const EXTRA_TOP: f32 = EXTRA_SEC_Y + 26.0;
@@ -347,7 +347,7 @@ fn tile_color(name: &str) -> u32 {
         "rust-search" => rgb(10, 132, 255),
         "rtaskmgr-win32" => rgb(48, 209, 88),
         "topbar" => rgb(94, 92, 230),
-        "rust-explorer" => rgb(255, 159, 10),
+        "rust-explorer" | "rust-explorer-app" => rgb(255, 159, 10),
         "wiztree" => rgb(191, 90, 242),
         "photoview" => rgb(255, 55, 95),
         "debloat" => rgb(100, 210, 255),
@@ -1048,7 +1048,7 @@ thread_local! { static LANG_HOVER: Cell<usize> = const { Cell::new(usize::MAX) }
 thread_local! { static LANG_ANIM: Cell<Option<(std::time::Instant, i32, i32)>> = const { Cell::new(None) }; } // opened at, final x, y
 const LANG_ANIM_MS: f32 = 160.0;
 pub(crate) const WM_LANG_DONE: u32 = WM_APP + 9; // a language was picked in the list: say that a restart is needed
-const LANGS: [i18n::Lang; 5] = [i18n::Lang::En, i18n::Lang::Ru, i18n::Lang::Ja, i18n::Lang::Pt, i18n::Lang::Zh];
+const LANGS: [i18n::Lang; 6] = [i18n::Lang::En, i18n::Lang::Ru, i18n::Lang::Ja, i18n::Lang::Pt, i18n::Lang::Zh, i18n::Lang::Cs];
 
 unsafe fn lang_scale() -> f32 {
     let dc = GetDC(null_mut());

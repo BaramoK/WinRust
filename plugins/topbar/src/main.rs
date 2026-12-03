@@ -137,7 +137,7 @@ const VOL_I: i32 = -8;
 const BAT_I: i32 = -9;
 const TAPP: i32 = -1000;
 const SHOWDESK: i32 = -13; // the thin strip right of the clock: show desktop (#87)
-const GEAR: i32 = -12; // the gear at the left end: the Style menu
+const GEAR: i32 = -12; // the gear at the left end: the bar's settings window
 const GEAR_X: (i32, i32) = (6, 36); // its left edge and width, before scaling (sc() is applied where used)
 const POW_R: i32 = -15; // Restart button next to the clock (#173)
 const POW_S: i32 = -16; // Shut down button
@@ -212,8 +212,8 @@ fn appdata_file(name: &str) -> PathBuf {
 
 /// The bar's small settings: a number in a file of its own, 0 = the default. Read once, the paint code asks for them all the time.
 #[derive(Clone, Copy)]
-pub(crate) enum Opt { NoSearch, NoTaskView, NoGear, StartFirst, Keyboard, BigAltTab, HideDelay, SearchPill, FontPct, NoToasts }
-pub(crate) const OPTS: [(Opt, &str); 10] = [
+pub(crate) enum Opt { NoSearch, NoTaskView, NoGear, StartFirst, Keyboard, BigAltTab, HideDelay, SearchPill, FontPct, NoToasts, CpuWidget, MemWidget }
+pub(crate) const OPTS: [(Opt, &str); 12] = [
     (Opt::NoSearch, "topbar-no-search.txt"),
     (Opt::NoTaskView, "topbar-no-taskview.txt"),
     (Opt::NoGear, "topbar-no-gear.txt"),
@@ -224,10 +224,12 @@ pub(crate) const OPTS: [(Opt, &str); 10] = [
     (Opt::SearchPill, "topbar-search-pill.txt"),
     (Opt::FontPct, "topbar-font-percent.txt"),
     (Opt::NoToasts, "topbar-no-toasts.txt"),
+    (Opt::CpuWidget, "topbar-widget-cpu.txt"),
+    (Opt::MemWidget, "topbar-widget-memory.txt"),
 ];
-static OPT_VALS: std::sync::OnceLock<[std::sync::atomic::AtomicU32; 10]> = std::sync::OnceLock::new();
+static OPT_VALS: std::sync::OnceLock<[std::sync::atomic::AtomicU32; 12]> = std::sync::OnceLock::new();
 
-fn opt_vals() -> &'static [std::sync::atomic::AtomicU32; 10] {
+fn opt_vals() -> &'static [std::sync::atomic::AtomicU32; 12] {
     OPT_VALS.get_or_init(|| OPTS.map(|(_, f)| std::fs::read_to_string(appdata_file(f)).ok().and_then(|s| s.trim().parse().ok()).unwrap_or(0).into()))
 }
 
@@ -544,7 +546,7 @@ unsafe fn tip_text(h: i32) -> String {
         KEYB => t!("Сенсорная клавиатура", "Touch keyboard", ja: "タッチ キーボード", pt: "Teclado virtual", zh: "触摸键盘").into(),
         0 => "Start".into(),
         TAPP => "Hidden icons".into(),
-        GEAR => t!("Стиль", "Style", ja: "スタイル", pt: "Estilo", zh: "样式").into(),
+        GEAR => t!("Настройки панели", "Bar settings", ja: "バーの設定", pt: "Configurações da barra", zh: "任务栏设置").into(),
         SHOWDESK => t!("Показать рабочий стол", "Show desktop", ja: "デスクトップを表示", pt: "Mostrar a área de trabalho", zh: "显示桌面").into(),
         CLOCK => {
             let mut t: SYSTEMTIME = zeroed();
@@ -1791,7 +1793,11 @@ unsafe fn paint_lead(dc: HDC, l: &Layout, hot: i32, f_glyph: HFONT, cell: impl F
             glow(dc, k, hot == k, rc, mix(pal().bg, pal().hover, 0.7), pal().hover, sc(16));
             text(dc, glyph, RECT { right: rc.left + sc(36), ..rc }, pal().dim, DT_CENTER);
             SelectObject(dc, bar_fonts()[0]);
-            text(dc, t!("Поиск", "Search", ja: "検索", pt: "Pesquisar", zh: "搜索"), RECT { left: rc.left + sc(38), right: rc.right - sc(8), ..rc }, pal().dim, DT_LEFT);
+            let at = RECT { left: rc.left + sc(38), right: rc.right - sc(8), ..rc };
+            match fly::typed().filter(|q| !q.is_empty()) {
+                Some(q) => text(dc, &pill_text(&q), at, pal().text, DT_LEFT),
+                None => text(dc, t!("Поиск", "Search", ja: "検索", pt: "Pesquisar", zh: "搜索"), at, pal().dim, DT_LEFT),
+            }
             SelectObject(dc, f_glyph);
             continue;
         }
@@ -2110,7 +2116,7 @@ unsafe fn fg_covers(bar: HWND) -> Option<RECT> {
     }
     let mut cls = [0u16; 64];
     let n = GetClassNameW(fg, cls.as_mut_ptr(), 64).max(0) as usize;
-    if matches!(String::from_utf16_lossy(&cls[..n]).as_str(), "Progman" | "WorkerW" | "Shell_TrayWnd" | "Shell_SecondaryTrayWnd" | "RustExplorer" | "WinRustClip") {
+    if matches!(String::from_utf16_lossy(&cls[..n]).as_str(), "Progman" | "WorkerW" | "Shell_TrayWnd" | "Shell_SecondaryTrayWnd" | "RustExplorer" | "WinRustClip" | "WinRustBarSettings") {
         return None; // the desktop itself is full size (rs-shell's desktop is a rust-explorer window; a file manager is never "fullscreen")
     }
     let mut r: RECT = zeroed();
@@ -2926,7 +2932,7 @@ fn wstr_of(w: &[u16]) -> String {
 fn windows_ru(n: usize) -> String {
     use i18n::Lang;
     let w = match lang!() {
-        Lang::En => if n == 1 { "window" } else { "windows" },
+        Lang::En | Lang::Cs => if n == 1 { "window" } else { "windows" },
         Lang::Pt => if n == 1 { "janela" } else { "janelas" },
         Lang::Ja => "ウィンドウ",
         Lang::Zh => "个窗口",
@@ -3073,11 +3079,51 @@ fn same_spot(r: RECT, from: [i32; 4], to: [i32; 4]) -> (i32, i32) {
     (at(r.left - from[0], w, to[0], to[2]), at(r.top - from[1], h, to[1], to[3]))
 }
 
+/// Every monitor (l, t, r, b), left to right.
+unsafe fn monitors() -> Vec<[i32; 4]> {
+    let mut v = second::others();
+    v.push([0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN)]);
+    v.sort_unstable();
+    v
+}
+
+/// The same spot, as a share of the monitor, on the monitor after the one holding (x, y). None with a single monitor.
+fn next_spot((x, y): (i32, i32), mons: &[[i32; 4]]) -> Option<(i32, i32)> {
+    let i = mons.iter().position(|m| x >= m[0] && x < m[2] && y >= m[1] && y < m[3])?;
+    let (a, b) = (mons[i], *mons.get((i + 1) % mons.len()).filter(|_| mons.len() > 1)?);
+    let part = |v: i32, a0: i32, a1: i32, b0: i32, b1: i32| b0 + ((v - a0) as i64 * (b1 - b0) as i64 / (a1 - a0).max(1) as i64) as i32;
+    Some((part(x, a[0], a[2], b[0], b[2]), part(y, a[1], a[3], b[1], b[3])))
+}
+
+thread_local! { static DRAG_HOOK: Cell<HHOOK> = const { Cell::new(null_mut()) }; }
+
+/// Only while a window is being dragged (#314): a middle click carries the pointer, and the window with it, to the next monitor.
+unsafe extern "system" fn drag_hook(n: i32, w: WPARAM, l: LPARAM) -> LRESULT {
+    if n >= 0 && (w == WM_MBUTTONDOWN as usize || w == WM_MBUTTONUP as usize) {
+        let p = (*(l as *const MSLLHOOKSTRUCT)).pt;
+        if let Some((x, y)) = next_spot((p.x, p.y), &monitors()) {
+            if w == WM_MBUTTONDOWN as usize {
+                SetCursorPos(x, y);
+            }
+            return 1; // the window under the pointer never sees the click
+        }
+    }
+    CallNextHookEx(null_mut(), n, w, l)
+}
+
+unsafe fn drag_watch(on: bool) {
+    let old = DRAG_HOOK.replace(null_mut());
+    if !old.is_null() {
+        UnhookWindowsHookEx(old);
+    }
+    if on && GetSystemMetrics(SM_CMONITORS) > 1 {
+        DRAG_HOOK.set(SetWindowsHookExW(WH_MOUSE_LL, Some(drag_hook), GetModuleHandleW(null()), 0));
+    }
+}
+
 /// Moves a window to the next monitor, left to right and round again (#314); a maximized one stays maximized.
 unsafe fn next_monitor(w: HWND) {
-    let mut mons = second::others();
-    mons.push([0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN)]);
-    mons.sort_unstable();
+    let mons = monitors();
     let mut mi: MONITORINFO = zeroed();
     mi.cbSize = size_of::<MONITORINFO>() as u32;
     GetMonitorInfoW(MonitorFromWindow(w, MONITOR_DEFAULTTONEAREST), &mut mi);
@@ -3326,6 +3372,7 @@ unsafe extern "system" fn snap_proc(_: windows_sys::Win32::UI::Accessibility::HW
     if id != 0 || w.is_null() {
         return;
     }
+    drag_watch(ev == 0x000A);
     if ev == 0x000A {
         // the drag starts: its size, so that the end can tell a move (magnet) from a resize (left alone)
         let r = frame(w);
@@ -3475,8 +3522,27 @@ unsafe fn tile_windows() {
     TileWindows(null_mut(), MDITILE_VERTICAL, &wa, wins.len() as u32, wins.as_ptr());
 }
 
+/// The end of what was typed (the pill is narrow), with a caret.
+fn pill_text(q: &str) -> String {
+    let skip = q.chars().count().saturating_sub(16);
+    format!("{}|", q.chars().skip(skip).collect::<String>())
+}
+
 unsafe fn click(h: i32, left: bool, mid: bool) {
     match h {
+        // the wide pill is a search field itself: typing goes into it, the results open over it (#228)
+        SEARCH if left && lead_keys().iter().filter(|&&k| k == SEARCH).count() > 1 => {
+            fly::toggle(fly::Kind::Start);
+            let bar = BAR.load(Relaxed) as HWND;
+            let (mut r, mut c): (RECT, RECT) = (zeroed(), zeroed());
+            GetWindowRect(bar, &mut r);
+            GetClientRect(bar, &mut c);
+            if fly::is_open(fly::Kind::Start) {
+                if let Some(x) = layout(c.right).lead_pos(SEARCH) {
+                    fly::move_over_pill(r.left + x);
+                }
+            }
+        }
         SEARCH if left => {
             // our search (rs-launcher listens for Alt+Space); without it the Start panel's own search
             let exe = std::env::var_os("ProgramFiles").map(|p| PathBuf::from(p).join(r"rs-search\rs-launcher.exe")).filter(|p| p.is_file());
@@ -3527,7 +3593,7 @@ unsafe fn click(h: i32, left: bool, mid: bool) {
         POW_R | POW_S if left => power_click(h),
         POW_R => restart_menu(tip_cx(&bar_layout(BAR.load(Relaxed) as HWND), POW_R)),
         KEYB if left => fly::touch_keyboard(),
-        GEAR => style_menu(),
+        GEAR => bar_settings(),
         TAPP..=-900 => {
             let slot = (h - TAPP) as usize;
             if slot == 0 {
@@ -4106,6 +4172,14 @@ mod tests {
     }
 
     #[test]
+    fn a_middle_click_goes_round_the_monitors() {
+        let m = [[0, 0, 1000, 1000], [1000, 0, 3000, 500]];
+        assert_eq!(super::next_spot((500, 500), &m), Some((2000, 250)));
+        assert_eq!(super::next_spot((2000, 250), &m), Some((500, 500)));
+        assert_eq!(super::next_spot((500, 500), &m[..1]), None);
+    }
+
+    #[test]
     fn a_window_keeps_its_place_on_the_next_monitor() {
         let r = |l, t, rr, b| super::RECT { left: l, top: t, right: rr, bottom: b };
         let (a, b) = ([0, 0, 1920, 1080], [1920, 0, 3200, 1024]);
@@ -4240,5 +4314,14 @@ mod restore_rect_tests {
         assert!(clamp_rect(&mut n, work));
         assert_eq!((n.left, n.top, n.right, n.bottom), (0, 0, 1920, 1040));
         assert!(!clamp_rect(&mut n, work));
+    }
+}
+
+#[cfg(test)]
+mod pill_tests {
+    #[test]
+    fn the_pill_shows_the_end_of_a_long_query() {
+        assert_eq!(super::pill_text("paint"), "paint|");
+        assert_eq!(super::pill_text("abcdefghijklmnopqrstuvwxyz"), "klmnopqrstuvwxyz|");
     }
 }
