@@ -183,6 +183,7 @@ struct Btn {
     pin: Option<usize>,
     wins: Vec<HWND>,
     icon: HICON, // the window's icon for unpinned buttons, looked up on refresh, not every animation frame
+    mon: isize, // the other monitor whose bar alone shows it; 0 = primary
 }
 
 /// One notification-area icon, as an app registered it through Shell_NotifyIcon (we own the "Shell_TrayWnd" they talk to).
@@ -212,8 +213,8 @@ fn appdata_file(name: &str) -> PathBuf {
 
 /// The bar's small settings: a number in a file of its own, 0 = the default. Read once, the paint code asks for them all the time.
 #[derive(Clone, Copy)]
-pub(crate) enum Opt { NoSearch, NoTaskView, NoGear, StartFirst, Keyboard, BigAltTab, HideDelay, SearchPill, FontPct, NoToasts, CpuWidget, MemWidget, NoStore, NoAltHover, ClickPreview }
-pub(crate) const OPTS: [(Opt, &str); 15] = [
+pub(crate) enum Opt { NoSearch, NoTaskView, NoGear, StartFirst, Keyboard, BigAltTab, HideDelay, SearchPill, FontPct, NoToasts, CpuWidget, MemWidget, NoStore, NoAltHover, ClickPreview, OwnMonitor }
+pub(crate) const OPTS: [(Opt, &str); 16] = [
     (Opt::NoSearch, "topbar-no-search.txt"),
     (Opt::NoTaskView, "topbar-no-taskview.txt"),
     (Opt::NoGear, "topbar-no-gear.txt"),
@@ -229,10 +230,11 @@ pub(crate) const OPTS: [(Opt, &str); 15] = [
     (Opt::NoStore, "topbar-no-store.txt"),
     (Opt::NoAltHover, "topbar-no-alttab-hover.txt"),
     (Opt::ClickPreview, "topbar-click-preview.txt"),
+    (Opt::OwnMonitor, "topbar-own-monitor.txt"),
 ];
-static OPT_VALS: std::sync::OnceLock<[std::sync::atomic::AtomicU32; 15]> = std::sync::OnceLock::new();
+static OPT_VALS: std::sync::OnceLock<[std::sync::atomic::AtomicU32; 16]> = std::sync::OnceLock::new();
 
-fn opt_vals() -> &'static [std::sync::atomic::AtomicU32; 15] {
+fn opt_vals() -> &'static [std::sync::atomic::AtomicU32; 16] {
     OPT_VALS.get_or_init(|| OPTS.map(|(_, f)| std::fs::read_to_string(appdata_file(f)).ok().and_then(|s| s.trim().parse().ok()).unwrap_or(0).into()))
 }
 
@@ -1521,11 +1523,15 @@ fn pin_of_other_exe(target: &str, args: &str, aumid: &str, exe: &str, id: &str) 
     !exe.is_empty() && unversioned(target) == unversioned(exe)
 }
 
+thread_local! {
+    static PRIMARY_N: Cell<usize> = const { Cell::new(usize::MAX) };
+}
+
 fn refresh_buttons() {
     let mut wins: Vec<HWND> = Vec::new();
     unsafe { EnumWindows(Some(collect), &mut wins as *mut _ as LPARAM) };
-    let mut btns = vec![Btn { pin: None, wins: vec![], icon: null_mut() }];
-    PINS.with_borrow(|pins| btns.extend((0..pins.len()).map(|i| Btn { pin: Some(i), wins: vec![], icon: null_mut() })));
+    let mut btns = vec![Btn { pin: None, wins: vec![], icon: null_mut(), mon: 0 }];
+    PINS.with_borrow(|pins| btns.extend((0..pins.len()).map(|i| Btn { pin: Some(i), wins: vec![], icon: null_mut(), mon: 0 })));
     let mut loose: Vec<HWND> = Vec::new();
     let explorer = file_explorer_exe();
     let explorer_pinned = PINS.with_borrow(|p| p.iter().any(|p| p.target == explorer));
@@ -1561,7 +1567,7 @@ fn refresh_buttons() {
             match same {
                 Some(i) => btns[i].wins.push(w),
                 None => {
-                    btns.push(Btn { pin: None, wins: vec![w], icon: unsafe { win_meta(w).1 } });
+                    btns.push(Btn { pin: None, wins: vec![w], icon: unsafe { win_meta(w).1 }, mon: 0 });
                     keys.push(key);
                 }
             }
@@ -1573,7 +1579,41 @@ fn refresh_buttons() {
         for key in &keys { if !order.contains(key) { order.push(key.clone()); } }
         btns[1..].sort_by_key(|b| key_for_button(b).and_then(|key| order.iter().position(|x| *x == key)).unwrap_or(usize::MAX));
     });
+    let mut primary = btns.len();
+    if opt(Opt::OwnMonitor) != 0 && second::enabled() {
+        let of = |w: HWND| unsafe { MonitorFromWindow(w, MONITOR_DEFAULTTONEAREST) } as isize;
+        let main = unsafe { MonitorFromWindow(BAR.load(Relaxed) as HWND, MONITOR_DEFAULTTOPRIMARY) } as isize;
+        (btns, primary) = by_monitor(btns, main, of);
+    }
+    PRIMARY_N.set(primary);
     BTNS.set(btns);
+}
+
+/// One entry per button and monitor, so every index-based click, menu and preview sees only that bar's windows (#350).
+/// The primary bar's entries come first (their number is returned); Start and pins stay on it even without windows.
+fn by_monitor(btns: Vec<Btn>, main: isize, of: impl Fn(HWND) -> isize) -> (Vec<Btn>, usize) {
+    let mut others: Vec<isize> = btns.iter().flat_map(|b| &b.wins).map(|&w| of(w)).filter(|&m| m != main).collect();
+    others.sort();
+    others.dedup();
+    let (mut out, mut primary) = (Vec::new(), 0);
+    for m in std::iter::once(main).chain(others) {
+        for (i, b) in btns.iter().enumerate() {
+            let wins: Vec<HWND> = b.wins.iter().copied().filter(|&w| of(w) == m).collect();
+            // secondary bars draw Start and idle pins from the primary entries
+            if !wins.is_empty() || (m == main && (i == 0 || b.pin.is_some())) {
+                out.push(Btn { pin: b.pin, wins, icon: b.icon, mon: if m == main { 0 } else { m } });
+            }
+        }
+        if m == main {
+            primary = out.len();
+        }
+    }
+    (out, primary)
+}
+
+/// How many of BTNS the primary bar shows.
+fn primary_n() -> usize {
+    PRIMARY_N.get().min(BTNS.with_borrow(|b| b.len()))
 }
 
 thread_local! {
@@ -1891,7 +1931,7 @@ unsafe fn drag_target(hwnd: HWND, x: i32, y: i32) -> Option<DragButton> {
     GetClientRect(hwnd, &mut rect);
     let (axis, length) = if vert() { (y, rect.bottom) } else { (x, rect.right) };
     let layout = layout(length);
-    let count = BTNS.with_borrow(|b| b.len()) as i32;
+    let count = primary_n() as i32;
     let lead = layout.lead - i32::from(i18n::style::start_left()); // the same slots as Layout::btn_pos
     drag_slot(axis, layout.x0, layout.bw, layout.gap, count, layout.apps.0, lead).and_then(button_key)
 }
@@ -1911,7 +1951,7 @@ fn layout(w: i32) -> Layout {
     let apps = (wid.0 - sc(24) * tray_count() as i32, wid.0);
     let margin = (w - apps.0) + sc(8); // keep the button group centered and clear of both sides
     let sl = i18n::style::start_left();
-    let btns_len = BTNS.with_borrow(|b| b.len()) as i32;
+    let btns_len = primary_n() as i32;
     let lead = lead_keys().len() as i32;
     let total_n = btns_len + lead; // + the search and Task View slots
     let bw = (((w - 2 * margin + gap) / total_n.max(1)) - gap).clamp(sc(16), sc(44 + [-6, 0, 8][i18n::style::bar_size() as usize % 3]));
@@ -1967,7 +2007,7 @@ unsafe fn hit(hwnd: HWND, x: i32, y: i32) -> i32 {
     if x >= l.apps.0 {
         return TAPP + (x - l.apps.0) / sc(24);
     }
-    let n = BTNS.with_borrow(|b| b.len()) as i32 + l.lead - i32::from(sl);
+    let n = primary_n() as i32 + l.lead - i32::from(sl);
     let (d, i) = (x - l.x0, (x - l.x0) / (l.bw + l.gap));
     if d < 0 || d % (l.bw + l.gap) >= l.bw || i >= n { NONE } else { slot_key(i, lead_keys(), opt(Opt::StartFirst) != 0, sl) }
 }
@@ -2491,7 +2531,7 @@ unsafe fn paint_vert(dc: HDC, cr: RECT, fonts: [HFONT; 4]) {
     paint_lead(dc, &l, hot, f_glyph, cell);
 
     BTNS.with_borrow(|btns| {
-        for (i, b) in btns.iter().enumerate() {
+        for (i, b) in btns.iter().take(PRIMARY_N.get()).enumerate() {
             let y = l.btn_pos(i as i32);
             let r = cell(y, l.bw);
             let mid = y + l.bw / 2;
@@ -2705,7 +2745,7 @@ unsafe fn paint(hwnd: HWND) {
 
     // Start, pinned apps, open windows (center)
     BTNS.with_borrow(|btns| {
-        for (i, b) in btns.iter().enumerate() {
+        for (i, b) in btns.iter().take(PRIMARY_N.get()).enumerate() {
             let x = l.btn_pos(i as i32);
             let r = RECT { left: x, top, right: x + l.bw, bottom: bot };
             let act = b.wins.contains(&fg);
@@ -4331,5 +4371,21 @@ mod pill_tests {
     fn the_pill_shows_the_end_of_a_long_query() {
         assert_eq!(super::pill_text("paint"), "paint|");
         assert_eq!(super::pill_text("abcdefghijklmnopqrstuvwxyz"), "klmnopqrstuvwxyz|");
+    }
+}
+
+#[cfg(test)]
+mod monitor_tests {
+    use super::*;
+
+    #[test]
+    fn each_bar_gets_its_own_windows() {
+        let h = |n: usize| n as HWND;
+        let b = |pin, wins: Vec<HWND>| Btn { pin, wins, icon: null_mut(), mon: 0 };
+        // window numbers double as their monitor: 1 = primary, 2 = the other one
+        let (out, primary) = by_monitor(vec![b(None, vec![]), b(Some(0), vec![h(2)]), b(None, vec![h(1), h(2)])], 1, |w| w as isize);
+        let got: Vec<(isize, usize)> = out.iter().map(|b| (b.mon, b.wins.len())).collect();
+        assert_eq!(primary, 3); // Start, the idle pin, the loose app
+        assert_eq!(got, [(0, 0), (0, 0), (0, 1), (2, 1), (2, 1)]);
     }
 }

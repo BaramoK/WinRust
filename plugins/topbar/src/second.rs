@@ -210,8 +210,21 @@ unsafe fn choose(hwnd: HWND) {
     fly::move_to_bar(fly::Kind::Menu, b, at_top());
 }
 
-unsafe fn geometry(width: i32) -> (i32, i32, i32) {
-    let n = BTNS.with_borrow(|b| b.len()) as i32;
+/// The BTNS indices this bar shows, Start first.
+unsafe fn shown(w: HWND) -> Vec<usize> {
+    if crate::opt(crate::Opt::OwnMonitor) == 0 {
+        return (0..BTNS.with_borrow(|b| b.len())).collect();
+    }
+    let m = MonitorFromWindow(w, MONITOR_DEFAULTTONEAREST) as isize;
+    BTNS.with_borrow(|b| {
+        let own = |i: &usize| b[*i].mon == m;
+        // Start, then pins with no window here (their primary entry launches), then this monitor's buttons
+        let idle = |i: &usize| *i > 0 && b[*i].mon == 0 && b[*i].pin.is_some() && !b.iter().any(|o| o.mon == m && o.pin == b[*i].pin);
+        std::iter::once(0).chain((0..b.len()).filter(idle)).chain((0..b.len()).filter(own)).collect()
+    })
+}
+
+unsafe fn geometry(width: i32, n: i32) -> (i32, i32, i32) {
     let tray = TAPPS.with_borrow(|t| t.len().min(8)) as i32 * sc(TRAY_W); // shortcut: room for 8 kept icons before they meet the buttons
     let (x0, bw) = row(width, n, sc(4), sc(44), clock_w() + tray, i18n::style::align_left());
     (x0, bw, n)
@@ -229,9 +242,10 @@ unsafe fn hit(w: HWND, x: i32) -> i32 {
         let k = ((x - tray_x(r.right, n_icons, 0)) / sc(TRAY_W).max(1)) as usize;
         return if k == 0 { CHEV } else { TAPP + k as i32 - 1 };
     }
-    let (x0, bw, n) = geometry(r.right);
+    let list = shown(w);
+    let (x0, bw, n) = geometry(r.right, list.len() as i32);
     let (d, step) = (x - x0, bw + sc(4));
-    if d < 0 || d % step >= bw || d / step >= n { NONE } else { d / step }
+    if d < 0 || d % step >= bw || d / step >= n { NONE } else { list[(d / step) as usize] as i32 }
 }
 
 unsafe fn paint(hwnd: HWND) {
@@ -252,12 +266,15 @@ unsafe fn paint(hwnd: HWND) {
     let mid = (top + bot) / 2;
     let hot = if HOT.get().0 == hwnd { HOT.get().1 } else { NONE };
     let fg = GetForegroundWindow();
-    let (x0, bw, _) = geometry(cr.right);
+    let list = shown(hwnd);
+    let (x0, bw, _) = geometry(cr.right, list.len() as i32);
     BTNS.with_borrow(|btns| {
-        for (i, b) in btns.iter().enumerate() {
-            let x = x0 + i as i32 * (bw + sc(4));
+        for (slot, &i) in list.iter().enumerate() {
+            let Some(b) = btns.get(i) else { continue };
+            let x = x0 + slot as i32 * (bw + sc(4));
             let r = RECT { left: x, top, right: x + bw, bottom: bot };
-            let act = b.wins.contains(&fg);
+            let away = crate::opt(crate::Opt::OwnMonitor) != 0 && b.mon == 0;
+            let act = !away && b.wins.contains(&fg);
             let att = !act && FLASH.with_borrow(|f| b.wins.iter().any(|w| f.contains(w)));
             if att {
                 fill(dc, r, mix(pal().bg, pal().accent, 0.4), sc(8));
@@ -283,7 +300,7 @@ unsafe fn paint(hwnd: HWND) {
             if !ic.is_null() {
                 DrawIconEx(dc, x + (bw - isz) / 2, mid - isz / 2 - sc(2), ic, isz, isz, 0, null_mut(), DI_NORMAL);
             }
-            if !b.wins.is_empty() {
+            if !away && !b.wins.is_empty() {
                 let pw = if act { sc(18) } else { sc(6) };
                 fill(dc, RECT { left: x + (bw - pw) / 2, top: bot - sc(4), right: x + (bw + pw) / 2, bottom: bot - sc(1) }, if act || att { pal().accent } else { pal().dim }, sc(3));
             }
@@ -342,7 +359,10 @@ unsafe fn press_button(hwnd: HWND, i: i32, msg: u32) {
         CHEV if msg == WM_LBUTTONDOWN => choose(hwnd),
         0 if msg == WM_LBUTTONDOWN => panel(hwnd, fly::Kind::Start),
         1.. => {
-            let wins = BTNS.with_borrow(|b| b.get(i as usize).map(|b| b.wins.clone())).unwrap_or_default();
+            let mut wins = BTNS.with_borrow(|b| b.get(i as usize).map(|b| b.wins.clone())).unwrap_or_default();
+            if crate::opt(crate::Opt::OwnMonitor) != 0 {
+                wins.retain(|&w| MonitorFromWindow(w, MONITOR_DEFAULTTONEAREST) == MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST));
+            }
             let at = wins.iter().position(|&w| w == GetForegroundWindow());
             match msg {
                 // several windows: the next one each click (the list menu belongs to the primary bar)
@@ -352,6 +372,15 @@ unsafe fn press_button(hwnd: HWND, i: i32, msg: u32) {
                         ShowWindow(w, SW_RESTORE);
                     }
                     SetForegroundWindow(w);
+                }
+                // idle here but maybe open elsewhere: launch, and never touch that monitor's windows
+                WM_LBUTTONDOWN | WM_MBUTTONDOWN if wins.is_empty() && crate::opt(crate::Opt::OwnMonitor) != 0 => {
+                    if msg == WM_LBUTTONDOWN {
+                        let pin = BTNS.with_borrow(|b| b.get(i as usize).and_then(|b| b.pin));
+                        if let Some(l) = pin.and_then(|p| PINS.with_borrow(|v| v.get(p).map(|x| x.lnk.clone()))) {
+                            crate::open(&l);
+                        }
+                    }
                 }
                 WM_LBUTTONDOWN => click(i, true, false),
                 WM_MBUTTONDOWN => click(i, false, true),
