@@ -54,6 +54,37 @@ pub(crate) fn st_uninstall() -> Result<(), String> {
     // what the night-light switch left for the user: its autostart value and its setting
     let _ = run("reg", &["delete", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "WinRustNightLight", "/f"]);
     let _ = run("reg", &["delete", r"HKCU\Software\WinRust\NightLight", "/f"]);
+    // right-click menu entries turned off in Settings (data "WinRust") come back; the user's own blocks stay
+    let blocked = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked";
+    if let Ok(list) = out("reg", &["query", blocked, "/f", "WinRust", "/d", "/e"]) {
+        for id in list.lines().filter_map(|l| l.split_whitespace().next()).filter(|id| id.starts_with('{')) {
+            let _ = run("reg", &["delete", blocked, "/v", id, "/f"]);
+        }
+    }
+    Ok(())
+}
+
+/// rust-explorer as a plain file manager next to the Windows taskbar (#196): nothing replaced, no topbar needed.
+/// The copy has its own name: installing or removing it must not end the rust-explorer that is the shell.
+pub(crate) fn files_dir() -> PathBuf {
+    program_files().join("winrust-files")
+}
+
+pub(crate) const FILES_EXE: &str = "rs-files.exe";
+
+pub(crate) fn files_install() -> Result<(), String> {
+    with_payload(&["rust-explorer.exe"], |d| {
+        let _ = run("taskkill", &["/f", "/im", FILES_EXE]);
+        fs::create_dir_all(files_dir()).map_err(|e| e.to_string())?;
+        let dst = files_dir().join(FILES_EXE);
+        put(&d.join("rust-explorer.exe"), &dst)?;
+        soft("WinRust Explorer", shortcut(&start_lnk("WinRust Explorer"), &dst, ""));
+        Ok(())
+    })
+}
+
+pub(crate) fn files_uninstall() -> Result<(), String> {
+    tool_remove(FILES_EXE, &files_dir(), Some("WinRust Explorer"));
     Ok(())
 }
 

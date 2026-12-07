@@ -149,6 +149,7 @@ pub(crate) unsafe extern "system" fn tray_proc(hwnd: HWND, msg: u32, wp: WPARAM,
         let c = &*(lp as *const Cds);
         if c.dw == 1 && c.cb >= 964 {
             tray_msg(std::slice::from_raw_parts(c.p, c.cb as usize));
+            second::invalidate(); // the icons kept on the other monitors' bars
             return 1;
         }
         if c.dw == 3 && c.cb >= 40 {

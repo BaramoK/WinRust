@@ -408,6 +408,8 @@ const MENU_RENAME: u32 = 0x9004;
 const MENU_CMD: u32 = 0x9005;
 const MENU_TERM: u32 = 0x9006;
 const MENU_CODE: u32 = 0x9007;
+const MENU_CMD_ADMIN: u32 = 0x9008;
+const MENU_PS_ADMIN: u32 = 0x9009;
 
 /// True while the window shows the inside of a .zip: read-only, its rows are no files on disk.
 fn in_zip() -> bool { zipx::split_zip(&cur_dir()).is_some() }
@@ -520,6 +522,39 @@ fn open_cmd(dir: &Path) {
     let _ = std::process::Command::new(comspec).current_dir(dir).spawn();
 }
 
+/// A folder on disk a console can start in: not the Recycle Bin, a phone or the inside of an archive.
+fn console_dir(dir: &Path) -> bool { dir.is_absolute() && dir.is_dir() && zipx::split_zip(dir).is_none() && !sh::is_portable(&dir.to_path_buf()) }
+
+/// cmd's arguments to start in `dir`. Inside quotes only `%` still means something to cmd (file names cannot hold `"`):
+/// each one goes outside the quotes as `^%`, so a folder named `%x%` is not expanded; /V:OFF keeps `!` plain.
+fn cmd_args(dir: &str) -> String { format!("/V:OFF /k pushd \"{}\"", dir.replace('%', "\"^%\"")) }
+
+/// PowerShell's command to go to `dir`: a single-quoted literal path, PowerShell's four single-quote characters doubled.
+fn ps_cd(dir: &str) -> String {
+    let q: String = dir.chars().flat_map(|c| if matches!(c, '\'' | '\u{2018}' | '\u{2019}' | '\u{201A}' | '\u{201B}') { vec![c, c] } else { vec![c] }).collect();
+    format!("Set-Location -LiteralPath '{q}'")
+}
+
+/// cmd or Windows PowerShell as administrator in `dir` (UAC asks), by full path from System32. An elevated System32
+/// program starts in System32 whatever folder is asked for, so the folder goes in its arguments.
+fn open_admin(h: HWND, dir: &Path, ps: bool) {
+    let mut sys = [0u16; 260];
+    let n = unsafe { windows_sys::Win32::System::SystemInformation::GetSystemDirectoryW(sys.as_mut_ptr(), 260) } as usize;
+    if n == 0 || n >= sys.len() { return; }
+    let sys = PathBuf::from(String::from_utf16_lossy(&sys[..n]));
+    let d = dir.to_string_lossy();
+    let (exe, args) = if ps { (sys.join(r"WindowsPowerShell\v1.0\powershell.exe"), format!("-NoExit -Command \"{}\"", ps_cd(&d))) } else { (sys.join("cmd.exe"), cmd_args(&d)) };
+    let (f, a, v, cwd) = (w(&exe.to_string_lossy()), w(&args), w("runas"), w(&d));
+    let mut sei: SHELLEXECUTEINFOW = unsafe { std::mem::zeroed() };
+    sei.cbSize = size_of::<SHELLEXECUTEINFOW>() as u32;
+    sei.hwnd = h;
+    sei.lpVerb = v.as_ptr(); sei.lpFile = f.as_ptr(); sei.lpParameters = a.as_ptr(); sei.lpDirectory = cwd.as_ptr(); sei.nShow = SW_SHOWNORMAL;
+    unsafe { ShellExecuteExW(&mut sei) }; // "No" in the prompt: nothing opens, nothing to report
+}
+
+fn cmd_admin_label() -> &'static str { t!("Открыть cmd от имени администратора", "Open cmd as administrator", ja: "管理者としてコマンド プロンプトを開く", pt: "Abrir cmd como administrador", zh: "以管理员身份打开命令提示符") }
+fn ps_admin_label() -> &'static str { t!("Открыть PowerShell от имени администратора", "Open PowerShell as administrator", ja: "管理者として PowerShell を開く", pt: "Abrir PowerShell como administrador", zh: "以管理员身份打开 PowerShell") }
+
 fn wt() -> Option<PathBuf> {
     Some(PathBuf::from(env::var_os("LOCALAPPDATA")?).join(r"Microsoft\WindowsApps\wt.exe")).filter(|p| p.symlink_metadata().is_ok()) // an app alias: is_file() is false for it
 }
@@ -552,6 +587,8 @@ fn item_menu(h: HWND, dir: &Path, paths: &[PathBuf]) {
     ];
     if code().is_some() && paths.len() == 1 { extra.insert(1, (MENU_CODE, code_label())); }
     if wt().is_some() { extra.insert(1, (MENU_TERM, term_label())); }
+    let here = match paths { [p] if p.is_dir() => p.as_path(), _ => dir };
+    if console_dir(here) { extra.splice(1..1, [(MENU_CMD_ADMIN, cmd_admin_label()), (MENU_PS_ADMIN, ps_admin_label())]); }
     if paths.iter().all(|p| p.is_file() && jobs::is_archive(p)) {
         extra.insert(0, (MENU_EXTRACT, t!("Извлечь сюда", "Extract here", ja: "ここに展開", pt: "Extrair aqui", zh: "解压到此处")));
     }
@@ -560,8 +597,10 @@ fn item_menu(h: HWND, dir: &Path, paths: &[PathBuf]) {
     if let [p] = paths { if p.is_dir() { extra.push((MENU_PIN, if ui::pins().contains(p) { t!("Открепить от быстрого доступа", "Unpin from Quick access", ja: "クイック アクセスからピン留めを解除", pt: "Desafixar do Acesso rápido", zh: "从快速访问取消固定") } else { t!("Закрепить в быстром доступе", "Pin to Quick access", ja: "クイック アクセスにピン留め", pt: "Fixar no Acesso rápido", zh: "固定到快速访问") })); } }
     let picked = sh::show(h, paths, if jobs::busy() || paths.iter().any(sh::is_portable) { &[] } else { &extra }).ok().flatten();
     match picked {
-        Some(MENU_CMD) => open_cmd(match paths { [p] if p.is_dir() => p.as_path(), _ => dir }),
-        Some(MENU_TERM) => open_term(match paths { [p] if p.is_dir() => p.as_path(), _ => dir }),
+        Some(MENU_CMD) => open_cmd(here),
+        Some(MENU_TERM) => open_term(here),
+        Some(MENU_CMD_ADMIN) => open_admin(h, here, false),
+        Some(MENU_PS_ADMIN) => open_admin(h, here, true),
         Some(MENU_CODE) => open_code(&paths[0]),
         Some(MENU_PIN) => ui::toggle_pin(&paths[0]),
         Some(MENU_RENAME) => unsafe {
@@ -663,9 +702,13 @@ unsafe fn bg_menu(h: HWND) {
     menu::item(m, 1, "\u{E8F4}", t!("Новая папка", "New folder", ja: "新しいフォルダー", pt: "Nova pasta", zh: "新建文件夹"), false);
     menu::item(m, 2, "\u{E8A5}", t!("Новый текстовый файл", "New text file", ja: "新しいテキスト ドキュメント", pt: "Novo arquivo de texto", zh: "新建文本文件"), false);
     menu::item(m, 3, "\u{E77F}", t!("Вставить", "Paste", ja: "貼り付け", pt: "Colar", zh: "粘贴"), false);
-    menu::item(m, 17, "\u{E756}", t!("Открыть командную строку здесь", "Open cmd here", ja: "ここでコマンド プロンプトを開く", pt: "Abrir cmd aqui", zh: "在此处打开命令提示符"), false);
-    if wt().is_some() { menu::item(m, 18, "\u{E756}", term_label(), false); }
-    if code().is_some() { menu::item(m, 19, "\u{E943}", code_label(), false); }
+    if console_dir(&cur_dir()) {
+        menu::item(m, 17, "\u{E756}", t!("Открыть командную строку здесь", "Open cmd here", ja: "ここでコマンド プロンプトを開く", pt: "Abrir cmd aqui", zh: "在此处打开命令提示符"), false);
+        menu::item(m, 33, "\u{E7EF}", cmd_admin_label(), false);
+        menu::item(m, 34, "\u{E7EF}", ps_admin_label(), false);
+        if wt().is_some() { menu::item(m, 18, "\u{E756}", term_label(), false); }
+        if code().is_some() { menu::item(m, 19, "\u{E943}", code_label(), false); }
+    }
     menu::sep(m);
     if !desk() {
         let sort = CreatePopupMenu();
@@ -703,6 +746,9 @@ unsafe fn bg_menu(h: HWND) {
         menu::item(m, 12, "\u{E8A9}", lbl, false);
         let lbl = if icons_hidden() { t!("Показать значки рабочего стола", "Show desktop icons", ja: "デスクトップ アイコンを表示", pt: "Mostrar ícones da área de trabalho", zh: "显示桌面图标") } else { t!("Скрыть значки рабочего стола", "Hide desktop icons", ja: "デスクトップ アイコンを非表示", pt: "Ocultar ícones da área de trabalho", zh: "隐藏桌面图标") };
         menu::item(m, 7, "\u{E7B3}", lbl, false);
+        menu::sep(m);
+        menu::item(m, 35, "\u{E7F4}", t!("Параметры экрана", "Display settings", ja: "ディスプレイ設定", pt: "Configurações de exibição", zh: "显示设置"), false);
+        menu::item(m, 36, "\u{E771}", t!("Персонализация", "Personalize", ja: "個人用設定", pt: "Personalizar", zh: "个性化"), false);
     }
     menu::sep(m);
     menu::item(m, 4, "\u{E72C}", t!("Обновить", "Refresh", ja: "最新の情報に更新", pt: "Atualizar", zh: "刷新"), false);
@@ -715,6 +761,9 @@ unsafe fn bg_menu(h: HWND) {
         7 => return set_icons_hidden(!icons_hidden()), // the list is still filled: no reload (#267)
         16 => { SHOW_HIDDEN.fetch_xor(true, Relaxed); } // the reload below lists them
         17 => open_cmd(&dir),
+        33 | 34 => return open_admin(h, &dir, id == 34),
+        35 => return winrust_common::settings::open("ms-settings:display"),
+        36 => return winrust_common::settings::open("ms-settings:personalization"),
         20..=23 => SORT_COL.store(id as usize - 20, Relaxed), // the reload below sorts again
         30 | 31 => SORT_ASC.store(id == 30, Relaxed),
         13 => flip_marker(&group_marker()),
@@ -2592,9 +2641,12 @@ unsafe extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARAM) -> LRESU
                 SetFocus(list);
                 0
             }
-            // a click on the desktop itself, not on the icon list (which has its own NM_RCLICK menu): icons hidden, or
-            // a secondary monitor, where the list does not reach (#125)
-            WM_CONTEXTMENU if desk() && (icons_hidden() || wp as HWND == h) => { bg_menu(h); 0 }
+            // NM_RCLICK returns 1, so this only sees what it missed (#125, #359)
+            WM_CONTEXTMENU if desk() => {
+                let (list, dir, paths) = selected();
+                if wp as HWND == list && !icons_hidden() && !paths.is_empty() { item_menu(h, &dir, &paths); } else { bg_menu(h); }
+                0
+            }
             WM_DESKCHANGED => { SetTimer(h, 8, 300, None); 0 } // debounce
             // waits out a drag or an open name box
             WM_TIMER if desk() && wp == 8 => {
@@ -2843,6 +2895,25 @@ mod tests {
 
     fn r(name: &str, dir: bool, size: u64, time: u64) -> Row { Row { name: name.into(), dir, size, time, icon: -1, thumb: -2 , hdr: false } }
     fn names(v: &[Row]) -> Vec<&str> { v.iter().map(|r| r.name.as_str()).collect() }
+
+    /// A folder name full of what cmd and PowerShell treat as code: both consoles must land in it and run nothing else.
+    #[test]
+    fn admin_consoles_take_any_folder_name_literally() {
+        use std::os::windows::process::CommandExt;
+        assert_eq!(ps_cd("a’b'c"), "Set-Location -LiteralPath 'a’’b''c'"); // the console output below is ASCII only
+        let d = env::temp_dir().join(format!("rx {} a&b'c;d%PATH%e (f)^g!h$i`j", std::process::id()));
+        fs::create_dir_all(&d).unwrap();
+        let sys = PathBuf::from(env::var_os("SystemRoot").unwrap()).join("System32");
+        let ds = d.to_string_lossy().into_owned();
+        let out = std::process::Command::new(sys.join("cmd.exe")).raw_arg(format!("{} && cd", cmd_args(&ds))).stdin(std::process::Stdio::null()).output().unwrap();
+        assert_eq!(String::from_utf8_lossy(&out.stdout).lines().find(|l| !l.trim().is_empty()).map(str::trim), Some(ds.as_str()));
+        let out = std::process::Command::new(sys.join(r"WindowsPowerShell\v1.0\powershell.exe"))
+            .raw_arg(format!("-NoProfile -Command \"{}; (Get-Location).Path\"", ps_cd(&ds)))
+            .stdin(std::process::Stdio::null()).output().unwrap();
+        let _ = fs::remove_dir(&d);
+        assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), ds);
+        assert!(!console_dir(Path::new(r"Portable devices\Phone")) && !console_dir(&d.join(super::BIN)));
+    }
 
     #[test]
     fn desktop_rows_show_file_names_without_shortcut_extensions() {

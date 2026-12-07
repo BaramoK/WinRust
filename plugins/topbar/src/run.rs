@@ -74,7 +74,7 @@ pub(crate) unsafe extern "system" fn kb_hook(n: i32, w: WPARAM, l: LPARAM) -> LR
             // Win+Shift+S is our own region clipper (also under Explorer); without explorer nobody opens the screen
             // capture either: PrtSc (when Windows is set to snip with it; otherwise it copies the screen by itself) does it here
             let held = |vk: u16| GetAsyncKeyState(vk as i32) < 0;
-            // Ctrl+Alt+T runs the same tiling action as the gear menu, once per key press.
+            // Ctrl+Alt+T runs the same tiling action as the bar settings window, once per key press.
             if k.vkCode == b'T' as u32 {
                 if !down0 {
                     if TILE_KEY_DOWN.swap(false, Relaxed) { return 1; }

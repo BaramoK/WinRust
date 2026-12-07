@@ -1,5 +1,5 @@
-//! topbar: a bar on every other monitor (#124), like Windows 11's: Start, the same pins and windows, the clock. The tray and
-//! the system group stay on the primary one.
+//! topbar: a bar on every other monitor (#124), like Windows 11's: Start, the same pins and windows, the clock, and the
+//! tray icons chosen for that monitor (#305). The system group stays on the primary one.
 //! shortcut: always horizontal (a side bar or the dock is a plain strip here), the primary monitor's scale, no tooltips,
 //! previews or app menus; a button with several windows steps through them.
 use super::*;
@@ -146,18 +146,88 @@ fn clock_w() -> i32 {
     sc(96)
 }
 
+const CHEV: i32 = -20; // chooses the tray icons of this monitor
+const TRAY_W: i32 = 28; // one tray cell, logical px
+
+/// topbar-tray-monitors.txt: one "left,top<TAB>icon key" line per icon kept on a monitor.
+fn kept(file: &str, monitor: [i32; 4]) -> Vec<String> {
+    let id = format!("{},{}\t", monitor[0], monitor[1]);
+    file.lines().filter_map(|l| l.strip_prefix(&id)).map(str::to_string).collect()
+}
+
+fn flipped(file: &str, monitor: [i32; 4], key: &str) -> String {
+    let line = format!("{},{}\t{key}", monitor[0], monitor[1]);
+    let mut v: Vec<&str> = file.lines().filter(|l| *l != line).collect();
+    if v.len() == file.lines().count() {
+        v.push(&line);
+    }
+    v.join("\n")
+}
+
+fn tray_file() -> PathBuf {
+    appdata_file("topbar-tray-monitors.txt")
+}
+
+thread_local! {
+    static KEPT: RefCell<Option<String>> = const { RefCell::new(None) }; // the file, read once: paint asks all the time
+}
+
+fn kept_file() -> String {
+    KEPT.with_borrow_mut(|k| k.get_or_insert_with(|| std::fs::read_to_string(tray_file()).unwrap_or_default()).clone())
+}
+
+fn monitor_of(hwnd: HWND) -> [i32; 4] {
+    bars().into_iter().find(|b| b.0 == hwnd).map_or([0; 4], |b| b.1)
+}
+
+/// Indices into TAPPS of the running icons this bar shows.
+fn icons(hwnd: HWND) -> Vec<usize> {
+    let keys = kept(&kept_file(), monitor_of(hwnd));
+    TAPPS.with_borrow(|t| (0..t.len()).filter(|&i| !t[i].hidden && keys.contains(&t[i].key)).collect())
+}
+
+/// Left edge of tray cell `k` (the chevron is the leftmost, k = 0) on a bar `width` wide with `n` icons.
+fn tray_x(width: i32, n: usize, k: usize) -> i32 {
+    width - clock_w() - (n as i32 + 1 - k as i32) * sc(TRAY_W)
+}
+
+unsafe fn choose(hwnd: HWND) {
+    let monitor = monitor_of(hwnd);
+    let keys = kept(&kept_file(), monitor);
+    let all: Vec<(String, String)> = TAPPS.with_borrow(|t| t.iter().filter(|x| !x.hidden).map(|x| (x.key.clone(), x.tip.lines().next().unwrap_or("").trim().to_string())).collect());
+    let items = all.iter().map(|(key, tip)| fly::MItem::new(if tip.is_empty() { key.clone() } else { tip.clone() }).on(keys.contains(key))).collect();
+    let head = (null_mut(), "\u{E7F4}", t!("Значки на этом мониторе", "Icons on this monitor", ja: "このモニターのアイコン", pt: "Ícones neste monitor", zh: "此显示器上的图标").to_string(), t!("Нажмите, чтобы показать или убрать", "Click to show or hide", ja: "クリックで表示 / 非表示", pt: "Clique para mostrar ou ocultar", zh: "点击显示或隐藏").to_string());
+    let mut b: RECT = zeroed();
+    GetWindowRect(hwnd, &mut b);
+    fly::menu((b.left + b.right) / 2, Some(head), items, move |i| {
+        if let Some((key, _)) = all.get(i) {
+            let new = flipped(&kept_file(), monitor, key);
+            let _ = std::fs::write(tray_file(), &new);
+            KEPT.set(Some(new));
+            invalidate();
+        }
+    });
+    fly::move_to_bar(fly::Kind::Menu, b, at_top());
+}
+
 unsafe fn geometry(width: i32) -> (i32, i32, i32) {
     let n = BTNS.with_borrow(|b| b.len()) as i32;
-    let (x0, bw) = row(width, n, sc(4), sc(44), clock_w(), i18n::style::align_left());
+    let tray = TAPPS.with_borrow(|t| t.len().min(8)) as i32 * sc(TRAY_W); // shortcut: room for 8 kept icons before they meet the buttons
+    let (x0, bw) = row(width, n, sc(4), sc(44), clock_w() + tray, i18n::style::align_left());
     (x0, bw, n)
 }
 
-/// CLOCK, a button index (0 = Start) or NONE.
+/// CLOCK, CHEV, TAPP + the icon's place on this bar, a button index (0 = Start) or NONE.
 unsafe fn hit(w: HWND, x: i32) -> i32 {
     let mut r: RECT = zeroed();
     GetClientRect(w, &mut r);
     if x >= r.right - clock_w() {
         return CLOCK;
+    }
+    let n_icons = icons(w).len();
+    if x >= tray_x(r.right, n_icons, 0) {
+        let k = ((x - tray_x(r.right, n_icons, 0)) / sc(TRAY_W).max(1)) as usize;
+        return if k == 0 { CHEV } else { TAPP + k as i32 - 1 };
     }
     let (x0, bw, n) = geometry(r.right);
     let (d, step) = (x - x0, bw + sc(4));
@@ -220,6 +290,26 @@ unsafe fn paint(hwnd: HWND) {
         }
     });
 
+    let kept = icons(hwnd);
+    let cell = |k: usize| {
+        let left = tray_x(cr.right, kept.len(), k);
+        RECT { left, top, right: left + sc(TRAY_W), bottom: bot }
+    };
+    if hot == CHEV {
+        fill(dc, cell(0), pal().hover, sc(8));
+    }
+    text(dc, if at_top() { "⌄" } else { "⌃" }, cell(0), pal().dim, DT_CENTER);
+    TAPPS.with_borrow(|t| {
+        for (k, &i) in kept.iter().enumerate() {
+            let r = cell(k + 1);
+            if hot == TAPP + k as i32 {
+                fill(dc, r, pal().hover, sc(8));
+            }
+            let s = sc(16);
+            DrawIconEx(dc, r.left + (sc(TRAY_W) - s) / 2, mid - s / 2, t[i].icon, s, s, 0, null_mut(), DI_NORMAL);
+        }
+    });
+
     let cb = RECT { left: cr.right - clock_w(), top, right: cr.right - sc(6), bottom: bot };
     if hot == CLOCK {
         fill(dc, cb, pal().hover, sc(8));
@@ -249,6 +339,7 @@ unsafe fn panel(hwnd: HWND, kind: fly::Kind) {
 unsafe fn press_button(hwnd: HWND, i: i32, msg: u32) {
     match i {
         CLOCK if msg == WM_LBUTTONDOWN => panel(hwnd, fly::Kind::Cal),
+        CHEV if msg == WM_LBUTTONDOWN => choose(hwnd),
         0 if msg == WM_LBUTTONDOWN => panel(hwnd, fly::Kind::Start),
         1.. => {
             let wins = BTNS.with_borrow(|b| b.get(i as usize).map(|b| b.wins.clone())).unwrap_or_default();
@@ -288,6 +379,13 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> 
             HOT.set((null_mut(), NONE));
             InvalidateRect(hwnd, null(), 0);
         }
+        WM_LBUTTONUP | WM_RBUTTONUP if (TAPP..TAPP + 64).contains(&hit(hwnd, x)) => {
+            let k = (hit(hwnd, x) - TAPP) as usize;
+            if let Some(&i) = icons(hwnd).get(k) {
+                let t = TAPPS.with_borrow(|t| t.get(i).map(|x| (x.hwnd, x.uid, x.cb, x.ver)));
+                t.into_iter().for_each(|t| tray_click(t, msg == WM_LBUTTONUP));
+            }
+        }
         WM_LBUTTONDOWN | WM_MBUTTONDOWN => {
             press_button(hwnd, hit(hwnd, x), msg);
             InvalidateRect(hwnd, null(), 0);
@@ -308,6 +406,16 @@ mod tests {
         assert_eq!(bar_rect(m, 40, true), [1920, -200, 3840, -160]);
         assert_eq!(work(m, 40, false), [1920, -200, 3840, 840]);
         assert_eq!(work(m, 0, true), m); // auto-hide reserves nothing
+    }
+
+    #[test]
+    fn each_monitor_keeps_its_own_tray_icons() {
+        let (a, b) = ([1920, 0, 3840, 1080], [-1280, 0, 0, 1024]);
+        let f = flipped("", a, "steam");
+        let f = flipped(&f, b, "discord");
+        assert_eq!(kept(&f, a), ["steam"]);
+        assert_eq!(kept(&f, b), ["discord"]);
+        assert_eq!(kept(&flipped(&f, a, "steam"), a), Vec::<String>::new());
     }
 
     #[test]
