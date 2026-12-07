@@ -94,6 +94,16 @@ pub fn poll() {
     });
 }
 
+/// The row has room for one line: the whole text in a box (#339).
+pub fn open(id: u32) {
+    let Some(n) = LIST.lock().unwrap().iter().flatten().find(|n| n.id == id).cloned() else { return };
+    std::thread::spawn(move || {
+        use windows_sys::Win32::UI::WindowsAndMessaging::{MB_SETFOREGROUND, MB_TOPMOST, MessageBoxW};
+        let wide = |s: &str| s.encode_utf16().chain(Some(0)).collect::<Vec<u16>>();
+        unsafe { MessageBoxW(std::ptr::null_mut(), wide(&n.text).as_ptr(), wide(&n.app).as_ptr(), MB_TOPMOST | MB_SETFOREGROUND) };
+    });
+}
+
 pub fn dismiss(id: u32) {
     if let Some(v) = LIST.lock().unwrap().as_mut() {
         v.retain(|n| n.id != id); // the row goes at once; the read after corrects it

@@ -33,6 +33,7 @@ enum Act {
     CalNext,
     CalToday,
     Note(u32), // dismiss this notification
+    NoteOpen(u32), // read it in full (#339)
     NoteClear,
     App(usize), // index into the filtered list
     Power(u8),  // 0 lock, 1 sleep, 2 restart, 3 shut down
@@ -926,7 +927,10 @@ fn rects(k: Kind) -> Vec<(RECT, Act)> {
             let mut v = vec![(r(w - 84, 10, w - 52, 42), Act::CalPrev), (r(w - 48, 10, w - 16, 42), Act::CalNext), (r(16, 10, w - 100, 42), Act::CalToday)];
             if let Some(list) = crate::notif::LIST.lock().unwrap().as_ref().filter(|l| !l.is_empty()) {
                 v.push((r(w - 110, CAL_H + 6, w - 16, CAL_H + 34), Act::NoteClear));
-                v.extend(list.iter().take(crate::notif::ROWS).enumerate().map(|(i, n)| (note_x(w, i as i32), Act::Note(n.id))));
+                v.extend(list.iter().take(crate::notif::ROWS).enumerate().flat_map(|(i, n)| {
+                    let top = CAL_H + 40 + 56 * i as i32;
+                    [(r(14, top, w - 14, top + 50), Act::NoteOpen(n.id)), (note_x(w, i as i32), Act::Note(n.id))]
+                }));
             }
             v
         }
@@ -1440,6 +1444,7 @@ unsafe fn run_act(a: Act, rect: RECT, x: i32) {
             CAL.set((y, m));
         }
         Act::Note(id) => crate::notif::dismiss(id),
+        Act::NoteOpen(id) => crate::notif::open(id),
         Act::NoteClear => crate::notif::clear(),
         Act::CalToday => {
             let mut t: SYSTEMTIME = zeroed();
@@ -1737,7 +1742,7 @@ unsafe fn paint(hw: HWND, k: Kind) {
                     text(dc, t!("Очистить", "Clear all", ja: "すべて消去", pt: "Limpar tudo", zh: "全部清除"), clear, pal().dim, DT_CENTER);
                     for (i, n) in list.iter().flatten().take(crate::notif::ROWS).enumerate() {
                         let top = CAL_H + 40 + 56 * i as i32;
-                        surface(dc, r(14, top, w - 14, top + 50), card, sc(10));
+                        g(Act::NoteOpen(n.id), r(14, top, w - 14, top + 50), card, mix(card, pal().text, 0.06), sc(10));
                         SelectObject(dc, f_label);
                         text(dc, &n.app, r(24, top + 6, w - 56, top + 24), pal().text, DT_LEFT);
                         SelectObject(dc, f_small);
