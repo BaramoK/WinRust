@@ -116,6 +116,7 @@ enum Cmd {
     BtPair(String),
     BtUnpair(String),
     BtScan,
+    BtFiles(&'static str), // fsquirt.exe -send / -receive
     Check,
     Install,
     Wallpaper,
@@ -670,6 +671,10 @@ fn bt_rows() -> Vec<Row> {
         for d in s.nearby.iter().filter(|d| !s.paired.iter().any(|p| p.id == d.id)) {
             rows.push(Row::Item(d.name.clone(), t!("Сопрячь", "Pair", ja: "ペアリング", pt: "Parear", zh: "配对").into(), Cmd::BtPair(d.id.clone())));
         }
+        // Explorer's tray icon for this is gone without Explorer (#341)
+        rows.push(head(t!("Передача файлов", "File transfer", ja: "ファイル転送", pt: "Transferência de arquivos", zh: "文件传输")));
+        rows.push(Row::Item(t!("Отправить файлы", "Send files", ja: "ファイルを送信", pt: "Enviar arquivos", zh: "发送文件").into(), String::new(), Cmd::BtFiles("-send")));
+        rows.push(Row::Item(t!("Получить файлы", "Receive files", ja: "ファイルを受信", pt: "Receber arquivos", zh: "接收文件").into(), String::new(), Cmd::BtFiles("-receive")));
     }
     rows
 }
@@ -1482,6 +1487,11 @@ unsafe fn run_cmd(hwnd: HWND, label: &str, cmd: Cmd) {
                     Cmd::BtScan => {
                         bt::scan(ping);
                         ping();
+                    }
+                    Cmd::BtFiles(arg) => {
+                        if std::process::Command::new("fsquirt.exe").arg(arg).spawn().is_err() {
+                            say(t!("Мастер передачи файлов Bluetooth (fsquirt.exe) не найден", "The Bluetooth file transfer wizard (fsquirt.exe) was not found", ja: "Bluetooth ファイル転送ウィザード (fsquirt.exe) が見つかりません", pt: "O assistente de transferência de arquivos Bluetooth (fsquirt.exe) não foi encontrado", zh: "找不到蓝牙文件传输向导（fsquirt.exe）").into());
+                        }
                     }
                     Cmd::Check => {
                         wu::check(ping);

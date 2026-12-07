@@ -33,7 +33,10 @@ pub(crate) unsafe fn lang_menu(bar: HWND) {
     let head = (null_mut(), "\u{E775}", t!("Язык ввода", "Input language", ja: "入力言語", pt: "Idioma de entrada", zh: "输入语言").to_string(), t!("Win+Пробел — следующий", "Win+Space — next one", ja: "Win+Space — 次の言語", pt: "Win+Espaço — o próximo", zh: "Win+Space — 下一个").to_string());
     fly::menu(tip_cx(&bar_layout(bar), LANG), Some(head), items, move |i| match list.get(i) {
         Some(&k) => set_lang(bar, k),
-        None => open(&wide("ms-settings:regionlanguage")),
+        None if winrust_common::settings::explorer_shell() => open(&wide("ms-settings:regionlanguage")),
+        // without Explorer the page needs the shell borrowed and could open a file window instead (#328): the classic
+        // input languages dialog needs no shell
+        None => { let _ = Command::new("rundll32.exe").args(["shell32.dll,Control_RunDLL", "input.dll,,{C07337D3-DB2C-4D0B-9A93-B722A6C106E2}"]).spawn(); }
     });
 }
 

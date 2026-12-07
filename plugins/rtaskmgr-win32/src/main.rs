@@ -86,7 +86,7 @@ fn bring_running_forward(hidden: bool) -> bool {
             return false; // окна не нашли (у первой копии другой язык): лучше второе окно, чем никакого
         }
         ShowWindow(h, if IsIconic(h) != 0 { SW_RESTORE } else { SW_SHOW });
-        SetForegroundWindow(h);
+        winrust_common::fg::force(h as _); // a plain SetForegroundWindow is refused over another app's window (#272)
         true
     }
 }
@@ -338,5 +338,9 @@ fn main() {
             _ => {}
         }
     });
+    // started by a hotkey or another process: Windows may keep it behind the app in front (#272)
+    if app.win.visible() && let Some(h) = app.win.handle.hwnd() {
+        winrust_common::fg::force(h as _);
+    }
     nwg::dispatch_thread_events();
 }

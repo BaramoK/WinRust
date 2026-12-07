@@ -23,9 +23,10 @@ pub(crate) unsafe fn read_volume() {
 }
 
 pub(crate) unsafe fn set_volume(v: i32) {
+    EP.set(None); // the default device may have changed since (headphones): set the one that plays now
     if let Some(e) = endpoint() {
         let _ = e.SetMasterVolumeLevelScalar(v.clamp(0, 100) as f32 / 100.0, null());
-        let _ = e.SetMute(false, null());
+        let _ = e.SetMute(v <= 0, null()); // some drivers still play at 0 (#340)
         read_volume();
     }
 }
@@ -34,7 +35,7 @@ pub(crate) unsafe fn add_volume(delta: i32) {
     if let Some(e) = endpoint() {
         let v = (VOL.get().0.max(0) + delta).clamp(0, 100);
         let _ = e.SetMasterVolumeLevelScalar(v as f32 / 100.0, null());
-        let _ = e.SetMute(false, null());
+        let _ = e.SetMute(v == 0, null());
         read_volume();
     }
 }

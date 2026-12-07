@@ -1242,7 +1242,7 @@ impl App {
         if let Some(h) = self.win.handle.hwnd() {
             unsafe {
                 ShowWindow(h, SW_RESTORE);
-                SetForegroundWindow(h);
+                winrust_common::fg::force(h as _);
             }
         }
         // up to 5 s old from the tray: fresh numbers right away

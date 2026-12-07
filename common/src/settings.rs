@@ -30,7 +30,7 @@ fn shell_pid() -> Option<u32> {
     (!h.is_null()).then(|| pid_of(h))
 }
 
-fn explorer_shell() -> bool {
+pub fn explorer_shell() -> bool {
     shell_pid().is_some_and(|p| proc::list().iter().any(|(i, n)| *i == p && n.eq_ignore_ascii_case("explorer.exe")))
 }
 
@@ -158,6 +158,20 @@ pub fn mark_autostart_done() {
             unsafe { RegCloseKey(h) };
         }
     }
+}
+
+/// After WinRust's shell parts are gone: makes sure Explorer is the shell with its taskbar. An explorer.exe started while
+/// our desktop (a Progman window) was up stays a plain folder host, and the user was left with no taskbar (#324).
+pub fn ensure_explorer_shell() {
+    let up = || explorer_shell() && explorer_tray();
+    wait(30, up);
+    if up() {
+        return;
+    }
+    proc::kill_shell_explorers();
+    mark_autostart_done();
+    let _ = proc::start_shell_explorer();
+    wait(200, up);
 }
 
 fn has_desktop(p: u32) -> bool {
