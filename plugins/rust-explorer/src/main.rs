@@ -1427,6 +1427,18 @@ mod sh {
         }
     }
 
+    /// Rename through the shell: a file in use gets its "Try again" box and a taken name is asked about (#385).
+    /// Like `fileop`, not while ST is borrowed.
+    pub fn rename(h: *mut c_void, from: &PathBuf, new: &str) -> Result<()> {
+        unsafe {
+            let fo: IFileOperation = CoCreateInstance(&FileOperation, None, CLSCTX_ALL)?;
+            fo.SetOwnerWindow(HWND(h))?;
+            fo.SetOperationFlags(FOF_ALLOWUNDO)?;
+            fo.RenameItem(&item(from)?, PCWSTR(wide(&PathBuf::from(new)).as_ptr()), None)?;
+            fo.PerformOperations()
+        }
+    }
+
     /// Background thumbnail loader: GetImage for each (era, row, path) asked for, result posted to the main window.
     pub fn start_thumbs(main: isize) -> std::sync::mpsc::Sender<(u32, usize, PathBuf)> {
         let (tx, rx) = std::sync::mpsc::channel::<(u32, usize, PathBuf)>();
@@ -2578,7 +2590,8 @@ unsafe extern "system" fn proc(h: HWND, m: u32, wp: WPARAM, lp: LPARAM) -> LRESU
                             let new = wstr(it.pszText);
                             // reject separators so a rename can never move the item
                             if !new.is_empty() && !new.contains(['\\', '/', ':']) {
-                                ST.with_borrow(|st| if let Some(r) = usize::try_from(it.iItem).ok().and_then(|i| st.rows.get(i)) { let _ = fs::rename(st.dir.join(&r.name), st.dir.join(&new)); });
+                                let from = ST.with_borrow(|st| usize::try_from(it.iItem).ok().and_then(|i| st.rows.get(i)).map(|r| st.dir.join(&r.name)));
+                                if let Some(from) = from { let _ = sh::rename(h as _, &from, &new); } // the shell reports failures itself
                                 PostMessageW(h, WM_APP, 0, 0); // reload after the edit control is gone
                             }
                         }
