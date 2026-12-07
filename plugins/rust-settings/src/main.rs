@@ -119,6 +119,7 @@ enum Cmd {
     BtPair(String),
     BtUnpair(String),
     BtScan,
+    AppsSort,
     BtFiles(&'static str), // fsquirt.exe -send / -receive
     Check,
     Install,
@@ -683,9 +684,26 @@ fn bt_rows() -> Vec<Row> {
     rows
 }
 
+static BY_DATE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Version, size and install date, whatever of them the program registered (#357).
+fn app_info(a: &ext::App) -> String {
+    let size = if a.kb == 0 { String::new() } else { format!("{:.1} MB", a.kb as f64 / 1024.0) };
+    let d = &a.date;
+    let date = if d.len() == 8 && d.bytes().all(|c| c.is_ascii_digit()) { format!("{}-{}-{}", &d[..4], &d[4..6], &d[6..]) } else { String::new() };
+    [a.version.clone(), size, date].into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join(" · ")
+}
+
 fn apps_rows(list: &[ext::App]) -> Vec<Row> {
     let mut rows = vec![Row::Header(tf!("Установленные программы: {}", "Installed programs: {}", ja: "インストール済みのプログラム: {}", pt: "Programas instalados: {}", zh: "已安装程序：{}", list.len()))];
-    rows.extend(list.iter().take(400).map(|a| Row::Item(a.name.clone(), a.version.clone(), Cmd::Uninstall(a.uninstall.clone()))));
+    let by_date = BY_DATE.load(std::sync::atomic::Ordering::Relaxed);
+    let order = if by_date { t!("по дате установки", "install date", ja: "インストール日", pt: "data de instalação", zh: "安装日期") } else { t!("по имени", "name", ja: "名前", pt: "nome", zh: "名称") };
+    rows.push(Row::Item(t!("Сортировка", "Sort by", ja: "並べ替え", pt: "Classificar por", zh: "排序方式").into(), order.into(), Cmd::AppsSort));
+    let mut list: Vec<&ext::App> = list.iter().collect();
+    if by_date {
+        list.sort_by(|a, b| b.date.cmp(&a.date)); // newest first, undated last
+    }
+    rows.extend(list.into_iter().take(400).map(|a| Row::Item(a.name.clone(), app_info(a), Cmd::Uninstall(a.uninstall.clone()))));
     rows
 }
 
@@ -1518,6 +1536,10 @@ unsafe fn run_cmd(hwnd: HWND, label: &str, cmd: Cmd) {
                     }
                     Cmd::Check => {
                         wu::check(ping);
+                        ping();
+                    }
+                    Cmd::AppsSort => {
+                        BY_DATE.fetch_xor(true, std::sync::atomic::Ordering::Relaxed);
                         ping();
                     }
                     Cmd::Install => {
