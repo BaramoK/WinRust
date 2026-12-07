@@ -942,7 +942,8 @@ fn rects(k: Kind) -> Vec<(RECT, Act)> {
                 v.push((r(w - 12 - 108, t + 14, w - 24, b - 14), Act::NetOff));
             }
             v.push((r(w - 58, 18, w - 16, 42), Act::WifiSwitch));
-            v.push((r(12, h - 44, w - 12, h - 8), Act::Settings("ms-settings:network-wifi")));
+            v.push((r(12, h - 44, w - 84, h - 8), Act::Settings("ms-settings:network-wifi")));
+            v.push((r(w - 80, h - 44, w - 12, h - 8), Act::Settings("ms-settings:network-vpn"))); // #340
             v.extend(ctx_rects()); // last: on top of the rows
             v
         }
@@ -1038,6 +1039,12 @@ pub fn menu(cx: i32, head: Option<(HICON, &'static str, String, String)>, items:
 
 /// Letters that pick an item of the menu just opened, by its index ("" = none, two letters = typed one after the other).
 pub fn menu_keys(keys: &'static [&'static str]) {
+    // shown after the name: the letters were there but nothing told which (#321)
+    MITEMS.with_borrow_mut(|items| {
+        for (it, k) in items.iter_mut().zip(keys).filter(|(_, k)| !k.is_empty()) {
+            it.label += &format!(" ({})", k.to_uppercase());
+        }
+    });
     MKEYS.set((String::new(), keys));
 }
 
@@ -1925,6 +1932,11 @@ unsafe fn paint(hw: HWND, k: Kind) {
                 text(dc, t!("Параметры сети", "Network settings", ja: "ネットワーク設定", pt: "Configurações de rede", zh: "网络设置"), RECT { left: lr.left + sc(8), ..lr }, pal().accent, DT_LEFT);
                 SelectObject(dc, f_gs);
                 text(dc, "\u{E76C}", RECT { left: lr.right - sc(34), ..lr }, pal().dim, DT_CENTER); // chevron right
+            }
+            if let Some(&(vr, va)) = rs.iter().find(|(_, a)| matches!(a, Act::Settings("ms-settings:network-vpn"))) {
+                g(va, vr, pal().bg, mix(pal().bg, pal().text, 0.05), sc(10));
+                SelectObject(dc, f_txt);
+                text(dc, "VPN", vr, pal().accent, DT_CENTER);
             }
             // the right-click menu unfolds downward from where it was opened
             if let Some((ssid, mx, my, t0)) = CTX.with_borrow(|c| c.clone()) {
