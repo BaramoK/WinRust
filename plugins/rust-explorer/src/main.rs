@@ -2914,7 +2914,9 @@ mod tests {
     fn admin_consoles_take_any_folder_name_literally() {
         use std::os::windows::process::CommandExt;
         assert_eq!(ps_cd("a’b'c"), "Set-Location -LiteralPath 'a’’b''c'"); // the console output below is ASCII only
-        let d = env::temp_dir().join(format!("rx {} a&b'c;d%PATH%e (f)^g!h$i`j", std::process::id()));
+        // the long form: CI's temp folder is a short name (RUNNER~1), which PowerShell prints expanded
+        let tmp = fs::canonicalize(env::temp_dir()).unwrap().to_string_lossy().trim_start_matches(r"\?\").to_string();
+        let d = PathBuf::from(tmp).join(format!("rx {} a&b'c;d%PATH%e (f)^g!h$i`j", std::process::id()));
         fs::create_dir_all(&d).unwrap();
         let sys = PathBuf::from(env::var_os("SystemRoot").unwrap()).join("System32");
         let ds = d.to_string_lossy().into_owned();
