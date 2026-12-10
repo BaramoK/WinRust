@@ -332,7 +332,7 @@ unsafe fn rows(s: usize) -> Vec<Row> {
         5 => {
             use i18n::Lang::*;
             let mut v = vec![head(t!("Язык всех программ WinRust", "The language of every WinRust program", ja: "すべての WinRust プログラムの言語", pt: "O idioma de todos os programas da WinRust", zh: "所有 WinRust 程序的语言"))];
-            v.extend([En, Ru, Ja, Pt, Zh, Cs].into_iter().map(|l| {
+            v.extend([En, Ru, Ja, Pt, Zh, Cs, Fr].into_iter().map(|l| {
                 radio(l.name(), l == lang!(), move || {
                     i18n::set_lang(l);
                     InvalidateRect(BAR.load(Relaxed) as HWND, null(), 0);
