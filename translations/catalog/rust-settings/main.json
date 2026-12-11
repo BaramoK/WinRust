@@ -49,7 +49,7 @@
   },
   {
     "english": "Only this window switched: %ProgramData%\\WinRust\\lang.txt could not be written. Run the installer as administrator to apply the language everywhere.",
-    "french": "La langue n’a changé que dans cette fenêtre : impossible d’écrire %ProgramData%\\WinRust\\lang.txt. Relancez l’installeur en tant qu’administrateur pour appliquer la langue partout."
+    "french": "La langue n’a changé que dans cette fenêtre : impossible d’écrire %ProgramData%\\WinRust\\lang.txt. Relancez l’installeur en tant qu’administrateur pour appliquer la langue partout."
   },
   {
     "english": "Off",
@@ -73,7 +73,7 @@
   },
   {
     "english": "Connected  ·  right click: disconnect, forget",
-    "french": "Connecté  ·  clic droit : déconnecter ou oublier"
+    "french": "Connecté  ·  clic droit : déconnecter ou oublier"
   },
   {
     "english": "Saved",
@@ -85,7 +85,7 @@
   },
   {
     "english": "Enterprise with certificates: not supported",
-    "french": "Entreprise avec certificats : non pris en charge"
+    "french": "Entreprise avec certificats : non pris en charge"
   },
   {
     "english": "Open network",
@@ -125,7 +125,7 @@
   },
   {
     "english": "Hotspot: no internet connection to share",
-    "french": "Point d’accès : aucune connexion Internet à partager"
+    "french": "Point d’accès : aucune connexion Internet à partager"
   },
   {
     "english": "Network name",
@@ -249,7 +249,7 @@
   },
   {
     "english": "Microphone muted",
-    "french": "Microphone en sourdine"
+    "french": "Microphone coupé"
   },
   {
     "english": "Volume per app",
@@ -293,7 +293,7 @@
   },
   {
     "english": "Drive {}:",
-    "french": "Lecteur {} :"
+    "french": "Lecteur {} :"
   },
   {
     "english": "{} free of {}",
@@ -317,7 +317,7 @@
   },
   {
     "english": "Bluetooth: no adapter",
-    "french": "Bluetooth : aucun adaptateur"
+    "french": "Bluetooth : aucun adaptateur"
   },
   {
     "english": "Airplane mode",
@@ -369,7 +369,7 @@
   },
   {
     "english": "Installed programs: {}",
-    "french": "Programmes installés : {}"
+    "french": "Programmes installés : {}"
   },
   {
     "english": "install date",
@@ -393,7 +393,7 @@
   },
   {
     "english": "Updates available: {}",
-    "french": "Mises à jour disponibles : {}"
+    "french": "Mises à jour disponibles : {}"
   },
   {
     "english": "Windows Update",
@@ -529,7 +529,7 @@
   },
   {
     "english": "Keep this mode? Enter keeps it, Esc or {} s goes back",
-    "french": "Conserver ce mode ? Entrée pour le garder, Échap ou {} s pour revenir en arrière"
+    "french": "Conserver ce mode ? Entrée pour le garder, Échap ou {} s pour revenir en arrière"
   },
   {
     "english": "Hotspot network name (up to 32 bytes)",
@@ -545,43 +545,43 @@
   },
   {
     "english": "Proxy: host:port (empty: remove)",
-    "french": "Proxy : hôte:port (vide : supprimer)"
+    "french": "Proxy : hôte :port (vide : supprimer)"
   },
   {
     "english": "PAC script address (empty: remove)",
-    "french": "Adresse du script PAC (vide : supprimer)"
+    "french": "Adresse du script PAC (vide : supprimer)"
   },
   {
     "english": "User name for \"{}\" (domain\\name)",
-    "french": "Nom d’utilisateur pour « {} » (domain\\name)"
+    "french": "Nom d’utilisateur pour « {} » (domain\\name)"
   },
   {
     "english": "Password for \"{}\"",
-    "french": "Mot de passe pour « {} »"
+    "french": "Mot de passe pour « {} »"
   },
   {
     "english": "Password for \"{}\" (empty: open)",
-    "french": "Mot de passe pour « {} » (vide : réseau ouvert)"
+    "french": "Mot de passe pour « {} » (vide : réseau ouvert)"
   },
   {
     "english": "Uninstalling \"{}\"",
-    "french": "Désinstallation de « {} »"
+    "french": "Désinstallation de « {} »"
   },
   {
     "english": "Could not start uninstalling \"{}\"",
-    "french": "Impossible de démarrer la désinstallation de « {} »"
+    "french": "Impossible de démarrer la désinstallation de « {} »"
   },
   {
     "english": "VPN \"{}\" disconnected",
-    "french": "VPN « {} » déconnecté"
+    "french": "VPN « {} » déconnecté"
   },
   {
     "english": "Connecting to \"{}\"…",
-    "french": "Connexion à « {} »…"
+    "french": "Connexion à « {} »…"
   },
   {
     "english": "VPN \"{}\" connected",
-    "french": "VPN « {} » connecté"
+    "french": "VPN « {} » connecté"
   },
   {
     "english": "Cleaning…",
@@ -605,7 +605,7 @@
   },
   {
     "english": "Network name: 1 to 32 bytes",
-    "french": "Nom du réseau : 1 à 32 octets"
+    "french": "Nom du réseau : 1 à 32 octets"
   },
   {
     "english": "Not a valid address",
@@ -613,7 +613,7 @@
   },
   {
     "english": "Password: 8 to 63 ASCII characters",
-    "french": "Mot de passe : 8 à 63 caractères ASCII"
+    "french": "Mot de passe : 8 à 63 caractères ASCII"
   },
   {
     "english": "Enter the user name",
@@ -621,11 +621,11 @@
   },
   {
     "english": "Disconnect or forget: right click",
-    "french": "Déconnecter ou oublier : clic droit"
+    "french": "Déconnecter ou oublier : clic droit"
   },
   {
     "english": "This network signs in with a certificate: not supported",
-    "french": "La connexion à ce réseau utilise un certificat : non pris en charge"
+    "french": "La connexion à ce réseau utilise un certificat : non pris en charge"
   },
   {
     "english": "Connect",
@@ -641,11 +641,11 @@
   },
   {
     "english": "Could not connect to \"{}\": {}",
-    "french": "Impossible de se connecter à « {} » : {}"
+    "french": "Impossible de se connecter à « {} » : {}"
   },
   {
     "english": "\"{}\" did not answer in 30 s",
-    "french": "« {} » n’a pas répondu en 30 s"
+    "french": "« {} » n’a pas répondu en 30 s"
   },
   {
     "english": "Windows did not accept that arrangement",

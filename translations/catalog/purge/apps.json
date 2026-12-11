@@ -5,7 +5,7 @@
   },
   {
     "english": "Dry run: nothing is removed. --apply REMOVES it FOR GOOD (no undo).\n",
-    "french": "Simulation : rien n’est supprimé. --apply SUPPRIME DÉFINITIVEMENT (sans possibilité d’annulation).\n"
+    "french": "Simulation : rien n’est supprimé. --apply SUPPRIME DÉFINITIVEMENT (sans possibilité d’annulation).\n"
   },
   {
     "english": "  app (installed)    {name}",
@@ -37,7 +37,7 @@
   },
   {
     "english": "{0}: {1} (run as admin)",
-    "french": "{0} : {1} (exécutez en tant qu’administrateur)"
+    "french": "{0} : {1} (exécutez en tant qu’administrateur)"
   },
   {
     "english": "removed",
@@ -61,7 +61,7 @@
   },
   {
     "english": "skip     OneDrive: not present",
-    "french": "ignoré     OneDrive : absent"
+    "french": "ignoré     OneDrive : absent"
   },
   {
     "english": "Edge (best effort, Windows may refuse)",
@@ -69,11 +69,11 @@
   },
   {
     "english": "skip     Edge: not present",
-    "french": "ignoré     Edge : absent"
+    "french": "ignoré     Edge : absent"
   },
   {
     "english": "\nThis cannot be undone. A log of what was removed: {}",
-    "french": "\nCette opération est irréversible. Journal des éléments supprimés : {}"
+    "french": "\nCette opération est irréversible. Journal des éléments supprimés : {}"
   },
   {
     "english": "{} item(s) failed (run as administrator)",

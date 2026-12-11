@@ -61,7 +61,7 @@
   },
   {
     "english": "Recall: no snapshots of your screen",
-    "french": "Recall : aucune capture de votre écran"
+    "french": "Recall : aucune capture de votre écran"
   },
   {
     "english": "no suggested/promoted apps",
@@ -193,23 +193,23 @@
   },
   {
     "english": "Microsoft Defender is not active here (another antivirus?): nothing to exclude",
-    "french": "Microsoft Defender n’est pas actif ici (un autre antivirus ?) : rien à exclure"
+    "french": "Microsoft Defender n’est pas actif ici (un autre antivirus ?) : rien à exclure"
   },
   {
     "english": "Dry run: nothing is changed. Add --apply (admin) to do it, --undo to revert.\n",
-    "french": "Simulation : aucune modification. Ajoutez --apply (administrateur) pour appliquer, --undo pour annuler.\n"
+    "french": "Simulation : aucune modification. Ajoutez --apply (administrateur) pour appliquer, --undo pour annuler.\n"
   },
   {
     "english": "  service {0:<18} not present",
-    "french": "  service {0:<18} absent"
+    "french": "  service {0 :<18} absent"
   },
   {
     "english": "  service {0:<18} already disabled",
-    "french": "  service {0:<18} déjà désactivé"
+    "french": "  service {0 :<18} déjà désactivé"
   },
   {
     "english": "  service {0:<18} {1} -> disabled   ({2})",
-    "french": "  service {0:<18} {1} -> désactivé   ({2})"
+    "french": "  service {0 :<18} {1} -> désactivé   ({2})"
   },
   {
     "english": "already set",
@@ -229,7 +229,7 @@
   },
   {
     "english": "  policy  {0:<34} {1}   ({2})",
-    "french": "  stratégie  {0:<34} {1}   ({2})"
+    "french": "  stratégie  {0 :<34} {1}   ({2})"
   },
   {
     "english": "  task    {0}   -> disabled",
@@ -241,7 +241,7 @@
   },
   {
     "english": "skipped: winget is not installed",
-    "french": "ignoré : winget n’est pas installé"
+    "french": "ignoré : winget n’est pas installé"
   },
   {
     "english": "  task    {0}   {1}",
@@ -269,23 +269,23 @@
   },
   {
     "english": "skip   {0}: not present",
-    "french": "ignoré   {0} : absent"
+    "french": "ignoré   {0} : absent"
   },
   {
     "english": "skip   {0}: already disabled",
-    "french": "ignoré   {0} : déjà désactivé"
+    "french": "ignoré   {0} : déjà désactivé"
   },
   {
     "english": "{0}  {1}: {2} -> disabled",
-    "french": "{0}  {1} : {2} -> désactivé"
+    "french": "{0}  {1} : {2} -> désactivé"
   },
   {
     "english": "skip   {value}: already {data}",
-    "french": "ignoré   {value} : déjà {data}"
+    "french": "ignoré   {value} : déjà {data}"
   },
   {
     "english": "skip   {value}: not a DWORD, left alone",
-    "french": "ignoré   {value} : n’est pas un DWORD, laissé inchangé"
+    "french": "ignoré   {value} : n’est pas un DWORD, laissé inchangé"
   },
   {
     "english": "{0}  {value} = {data}",
@@ -293,23 +293,23 @@
   },
   {
     "english": "skip   {t}: already disabled",
-    "french": "ignoré   {t} : déjà désactivée"
+    "french": "ignoré   {t} : déjà désactivée"
   },
   {
     "english": "{0}  {t}: disabled",
-    "french": "{0}  {t} : désactivée"
+    "french": "{0}  {t} : désactivée"
   },
   {
     "english": "skip   {WINGET_TASK}: winget is not installed (App Installer from the Store)",
-    "french": "ignoré   {WINGET_TASK} : winget n’est pas installé (Installeur d’applications du Store)"
+    "french": "ignoré   {WINGET_TASK} : winget n’est pas installé (Installeur d’applications du Store)"
   },
   {
     "english": "skip   {WINGET_TASK}: already there",
-    "french": "ignoré   {WINGET_TASK} : déjà présent"
+    "french": "ignoré   {WINGET_TASK} : déjà présent"
   },
   {
     "english": "{0}  {WINGET_TASK}: weekly winget upgrade --all (Sunday 12:00, or at the next start)",
-    "french": "{0}  {WINGET_TASK} : mise à jour hebdomadaire avec winget upgrade --all (dimanche à 12:00, ou au prochain démarrage)"
+    "french": "{0}  {WINGET_TASK} : mise à jour hebdomadaire avec winget upgrade --all (dimanche à 12 :00, ou au prochain démarrage)"
   },
   {
     "english": "skip   nothing new to exclude",
@@ -321,19 +321,19 @@
   },
   {
     "english": "skip   hosts: the block is already there",
-    "french": "ignoré   hosts : le blocage est déjà en place"
+    "french": "ignoré   hosts : le blocage est déjà en place"
   },
   {
     "english": "{0}  hosts: {1} domains blocked",
-    "french": "{0}  hosts : {1} domaines bloqués"
+    "french": "{0}  hosts : {1} domaines bloqués"
   },
   {
     "english": "cannot create {}: {e} (run as admin)",
-    "french": "impossible de créer {} : {e} (exécutez en tant qu’administrateur)"
+    "french": "impossible de créer {} : {e} (exécutez en tant qu’administrateur)"
   },
   {
     "english": "{}: {e}",
-    "french": "{} : {e}"
+    "french": "{} : {e}"
   },
   {
     "english": "\nUndo information saved to {}. Some changes need a reboot or sign-out.",
@@ -357,11 +357,11 @@
   },
   {
     "english": "Could not read undo file {}: {error}",
-    "french": "Impossible de lire le fichier d’annulation {} : {error}"
+    "french": "Impossible de lire le fichier d’annulation {} : {error}"
   },
   {
     "english": "Invalid line {line} in undo file {}; the file was kept",
-    "french": "Ligne {line} invalide dans le fichier d’annulation {} ; le fichier a été conservé"
+    "french": "Ligne {line} invalide dans le fichier d’annulation {} ; le fichier a été conservé"
   },
   {
     "english": "{0}  {1}",
@@ -369,7 +369,7 @@
   },
   {
     "english": "{failed} item(s) not restored; the undo file is kept at {}",
-    "french": "{failed} élément(s) non restauré(s) ; le fichier d’annulation est conservé dans {}"
+    "french": "{failed} élément(s) non restauré(s) ; le fichier d’annulation est conservé dans {}"
   },
   {
     "english": "\nRestored (services start again after a reboot or by hand).",

@@ -37,67 +37,67 @@
   },
   {
     "english": "clipboard: read and change",
-    "french": "presse-papiers : lire et modifier"
+    "french": "presse-papiers : lire et modifier"
   },
   {
     "english": "windows: see, switch, move and close",
-    "french": "fenêtres : afficher, basculer, déplacer et fermer"
+    "french": "fenêtres : afficher, basculer, déplacer et fermer"
   },
   {
     "english": "system: CPU, memory, battery, volume and media",
-    "french": "système : processeur, mémoire, batterie, volume et médias"
+    "french": "système : processeur, mémoire, batterie, volume et médias"
   },
   {
     "english": "keyboard: press keys and type text, text expansions",
-    "french": "clavier : appuyer sur des touches, saisir du texte et développer du texte"
+    "french": "clavier : appuyer sur des touches, saisir du texte et développer du texte"
   },
   {
     "english": "network: only {}",
-    "french": "réseau : uniquement {}"
+    "french": "réseau : uniquement {}"
   },
   {
     "english": "the permission \"{perm}\" is needed: add // permissions: {perm} to the mod's head comment",
-    "french": "l’autorisation « {perm} » est requise : ajoutez // permissions: {perm} au commentaire d’en-tête du mod"
+    "french": "l’autorisation « {perm} » est requise : ajoutez // permissions : {perm} au commentaire d’en-tête du mod"
   },
   {
     "english": "snap: unknown side \"{side}\" (left, right, top, bottom, full)",
-    "french": "snap : côté « {side} » inconnu (left, right, top, bottom, full)"
+    "french": "snap : côté « {side} » inconnu (left, right, top, bottom, full)"
   },
   {
     "english": "fetch: {url} is not allowed: it must be https and its host listed in // permissions: net:...",
-    "french": "fetch : {url} n’est pas autorisé ; l’URL doit utiliser https et son hôte doit figurer dans // permissions: net:..."
+    "french": "fetch : {url} n’est pas autorisé ; l’URL doit utiliser https et son hôte doit figurer dans // permissions : net :..."
   },
   {
     "english": "fetch: no answer from {url}",
-    "french": "fetch : aucune réponse de {url}"
+    "french": "fetch : aucune réponse de {url}"
   },
   {
     "english": "hotkey: cannot read the combo \"{combo}\" (example: \"Win+Shift+D\")",
-    "french": "hotkey : impossible de lire la combinaison « {combo} » (exemple : « Win+Shift+D »)"
+    "french": "hotkey : impossible de lire la combinaison « {combo} » (exemple : « Win+Shift+D »)"
   },
   {
     "english": "every: the interval is at least 1 second (example: every 5.min { ... })",
-    "french": "every : l’intervalle doit être d’au moins 1 seconde (exemple : every 5.min { ... })"
+    "french": "every : l’intervalle doit être d’au moins 1 seconde (exemple : every 5.min { ... })"
   },
   {
     "english": "at: the time is \"HH:MM\", not \"{hm}\"",
-    "french": "at : l’heure doit être au format « HH:MM », et non « {hm} »"
+    "french": "at : l’heure doit être au format « HH :MM », et non « {hm} »"
   },
   {
     "english": "on: unknown event \"{ev}\" (there are: {})",
-    "french": "on : événement « {ev} » inconnu (événements disponibles : {})"
+    "french": "on : événement « {ev} » inconnu (événements disponibles : {})"
   },
   {
     "english": "expand: the trigger is at least 2 characters",
-    "french": "expand : le déclencheur doit comporter au moins 2 caractères"
+    "french": "expand : le déclencheur doit comporter au moins 2 caractères"
   },
   {
     "english": "line {l}: ",
-    "french": "ligne {l} : "
+    "french": "ligne {l} : "
   },
   {
     "english": "unknown function `{name}` — did you mean `{a}`?",
-    "french": "fonction inconnue `{name}` — vouliez-vous dire `{a}` ?"
+    "french": "fonction inconnue `{name}` — vouliez-vous dire `{a}` ?"
   },
   {
     "english": "`{name}` was called with the wrong arguments",
@@ -113,10 +113,10 @@
   },
   {
     "english": "the mod ran too long (an endless loop?) and was stopped",
-    "french": "le mod a pris trop de temps (boucle infinie ?) et a été interrompu"
+    "french": "le mod a pris trop de temps (boucle infinie ?) et a été interrompu"
   },
   {
     "english": "syntax error: {p}",
-    "french": "erreur de syntaxe : {p}"
+    "french": "erreur de syntaxe : {p}"
   }
 ]

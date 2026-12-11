@@ -41,7 +41,7 @@
   },
   {
     "english": "The program keeps collecting history and applying rules; bring the window back with Ctrl+Alt+T",
-    "french": "Le programme continue à collecter l’historique et à appliquer les règles ; affichez de nouveau la fenêtre avec Ctrl+Alt+T"
+    "french": "Le programme continue à collecter l’historique et à appliquer les règles ; affichez de nouveau la fenêtre avec Ctrl+Alt+T"
   },
   {
     "english": "Start with Windows",
@@ -57,7 +57,7 @@
   },
   {
     "english": "'Network' column in Processes (ETW). Needs administrator rights",
-    "french": "Colonne « Réseau » dans Processus (ETW). Nécessite les droits d’administrateur"
+    "french": "Colonne « Réseau » dans Processus (ETW). Nécessite les droits d’administrateur"
   },
   {
     "english": "Always read GPU temperature",
@@ -93,11 +93,11 @@
   },
   {
     "english": "{:.0}%  {} GHz",
-    "french": "{:.0} %  {} GHz"
+    "french": "{ :.0} %  {} GHz"
   },
   {
     "english": "% utilization",
-    "french": "% d’utilisation"
+    "french": " % d’utilisation"
   },
   {
     "english": "Utilization",
@@ -129,23 +129,23 @@
   },
   {
     "english": "Base speed:",
-    "french": "Vitesse de base :"
+    "french": "Vitesse de base :"
   },
   {
     "english": "Sockets:",
-    "french": "Sockets :"
+    "french": "Sockets :"
   },
   {
     "english": "Cores:",
-    "french": "Cœurs :"
+    "french": "Cœurs :"
   },
   {
     "english": "Logical processors:",
-    "french": "Processeurs logiques :"
+    "french": "Processeurs logiques :"
   },
   {
     "english": "Virtualization:",
-    "french": "Virtualisation :"
+    "french": "Virtualisation :"
   },
   {
     "english": "Enabled",
@@ -157,19 +157,19 @@
   },
   {
     "english": "L1 cache:",
-    "french": "Cache L1 :"
+    "french": "Cache L1 :"
   },
   {
     "english": "L2 cache:",
-    "french": "Cache L2 :"
+    "french": "Cache L2 :"
   },
   {
     "english": "L3 cache:",
-    "french": "Cache L3 :"
+    "french": "Cache L3 :"
   },
   {
     "english": "Speed:",
-    "french": "Vitesse :"
+    "french": "Vitesse :"
   },
   {
     "english": "{} MT/s",
@@ -177,7 +177,7 @@
   },
   {
     "english": "Slots used:",
-    "french": "Emplacements utilisés :"
+    "french": "Emplacements utilisés :"
   },
   {
     "english": "{} of {}",
@@ -185,19 +185,19 @@
   },
   {
     "english": "Form factor:",
-    "french": "Format :"
+    "french": "Format :"
   },
   {
     "english": "Hardware reserved:",
-    "french": "Réservée au matériel :"
+    "french": "Réservée au matériel :"
   },
   {
     "english": "Type:",
-    "french": "Type :"
+    "french": "Type :"
   },
   {
     "english": "Manufacturer:",
-    "french": "Fabricant :"
+    "french": "Fabricant :"
   },
   {
     "english": "In use {}",
@@ -253,7 +253,7 @@
   },
   {
     "english": "Memory composition: {}",
-    "french": "Composition de la mémoire : {}"
+    "french": "Composition de la mémoire : {}"
   },
   {
     "english": "Disk {} ({})",
@@ -289,15 +289,15 @@
   },
   {
     "english": "Capacity:",
-    "french": "Capacité :"
+    "french": "Capacité :"
   },
   {
     "english": "Formatted:",
-    "french": "Formaté :"
+    "french": "Formaté :"
   },
   {
     "english": "System disk:",
-    "french": "Disque système :"
+    "french": "Disque système :"
   },
   {
     "english": "Yes",
@@ -309,11 +309,11 @@
   },
   {
     "english": "Page file:",
-    "french": "Fichier d’échange :"
+    "french": "Fichier d’échange :"
   },
   {
     "english": "S: {} R: {} Kbps",
-    "french": "É : {} R : {} Kbps"
+    "french": "É : {} R : {} Kbps"
   },
   {
     "english": "Throughput",
@@ -333,19 +333,19 @@
   },
   {
     "english": "Adapter name:",
-    "french": "Nom de l’adaptateur :"
+    "french": "Nom de l’adaptateur :"
   },
   {
     "english": "Connection type:",
-    "french": "Type de connexion :"
+    "french": "Type de connexion :"
   },
   {
     "english": "Link speed:",
-    "french": "Vitesse de liaison :"
+    "french": "Vitesse de liaison :"
   },
   {
     "english": "{:.0} Mbps",
-    "french": "{:.0} Mbps"
+    "french": "{ :.0} Mbps"
   },
   {
     "english": "Copy",
@@ -381,30 +381,30 @@
   },
   {
     "english": "Dedicated GPU memory:",
-    "french": "Mémoire dédiée du GPU :"
+    "french": "Mémoire dédiée du GPU :"
   },
   {
     "english": "Driver version:",
-    "french": "Version du pilote :"
+    "french": "Version du pilote :"
   },
   {
     "english": "Driver date:",
-    "french": "Date du pilote :"
+    "french": "Date du pilote :"
   },
   {
     "english": "DirectX version:",
-    "french": "Version de DirectX :"
+    "french": "Version de DirectX :"
   },
   {
     "english": "Physical location:",
-    "french": "Emplacement physique :"
+    "french": "Emplacement physique :"
   },
   {
     "english": "{:.0} MB",
-    "french": "{:.0} Mo"
+    "french": "{ :.0} Mo"
   },
   {
     "english": "{:.1} MB",
-    "french": "{:.1} Mo"
+    "french": "{ :.1} Mo"
   }
 ]

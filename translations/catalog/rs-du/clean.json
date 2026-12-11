@@ -41,7 +41,7 @@
   },
   {
     "english": "Telegram: media cache",
-    "french": "Telegram : cache des médias"
+    "french": "Telegram : cache des médias"
   },
   {
     "english": "Pictures and videos from chats. They download again when you open a chat.",
@@ -65,11 +65,11 @@
   },
   {
     "english": "Games rebuild it themselves, the first launch of a game may stutter a little.",
-    "french": "Les jeux le reconstruisent eux-mêmes ; leur premier démarrage peut être légèrement saccadé."
+    "french": "Les jeux le reconstruisent eux-mêmes ; leur premier démarrage peut être légèrement saccadé."
   },
   {
     "english": "Steam: browser cache",
-    "french": "Steam : cache du navigateur"
+    "french": "Steam : cache du navigateur"
   },
   {
     "english": "Cache of Steam's built-in browser. Games are not touched.",
@@ -105,11 +105,11 @@
   },
   {
     "english": "quarantine emptied: {} freed",
-    "french": "quarantaine vidée : {} libérés"
+    "french": "quarantaine vidée : {} libérés"
   },
   {
     "english": "not restored (the place is taken): {}",
-    "french": "non restauré (l’emplacement est occupé) : {}"
+    "french": "non restauré (l’emplacement est occupé) : {}"
   },
   {
     "english": "restored",
@@ -137,15 +137,15 @@
   },
   {
     "english": "SAFE: Windows and programs recreate this on their own",
-    "french": "SANS RISQUE : Windows et les programmes les recréent automatiquement"
+    "french": "SANS RISQUE : Windows et les programmes les recréent automatiquement"
   },
   {
     "english": "CAN BE DELETED: it is recreated, but may run a little slower for a while",
-    "french": "SUPPRIMABLE : l’élément est recréé, mais le système peut être un peu plus lent pendant un moment"
+    "french": "SUPPRIMABLE : l’élément est recréé, mais le système peut être un peu plus lent pendant un moment"
   },
   {
     "english": "YOUR CHOICE ONLY: make sure you do not need this",
-    "french": "À VOUS DE DÉCIDER : vérifiez que vous n’en avez pas besoin"
+    "french": "À VOUS DE DÉCIDER : vérifiez que vous n’en avez pas besoin"
   },
   {
     "english": " It goes to quarantine for 30 days and can be restored (rs-du --restore).",
@@ -157,15 +157,15 @@
   },
   {
     "english": "\nYou can free: {} safely, {} in total ({} places)",
-    "french": "\nEspace récupérable : {} sans risque, {} au total ({} emplacements)"
+    "french": "\nEspace récupérable : {} sans risque, {} au total ({} emplacements)"
   },
   {
     "english": "(preview only; --apply deletes the safe items, --apply --all everything, --apply --safe only the green ones)",
-    "french": "(aperçu uniquement ; --apply supprime les éléments sans risque, --apply --all supprime tout, --apply --safe supprime uniquement les éléments verts)"
+    "french": "(aperçu uniquement ; --apply supprime les éléments sans risque, --apply --all supprime tout, --apply --safe supprime uniquement les éléments verts)"
   },
   {
     "english": "Enter = clean the safe items (green and yellow), a = everything, 12,13 = safe + these numbers, n = cancel:",
-    "french": "Entrée = nettoyer les éléments sans risque (verts et jaunes), a = tout, 12,13 = sans risque + ces numéros, n = annuler :"
+    "french": "Entrée = nettoyer les éléments sans risque (verts et jaunes), a = tout, 12,13 = sans risque + ces numéros, n = annuler :"
   },
   {
     "english": "Nothing was deleted. Press Enter to close.",
@@ -173,19 +173,19 @@
   },
   {
     "english": "could not remove: {}",
-    "french": "impossible de supprimer : {}"
+    "french": "impossible de supprimer : {}"
   },
   {
     "english": "partially left {} (in use by a program or no rights): {}",
-    "french": "{} partiellement conservé (utilisé par un programme ou droits insuffisants) : {}"
+    "french": "{} partiellement conservé (utilisé par un programme ou droits insuffisants) : {}"
   },
   {
     "english": "\nFreed: {}. In quarantine: {} (the space returns in {QUAR_DAYS} days or after rs-du --purge).",
-    "french": "\nEspace libéré : {}. En quarantaine : {} (l’espace sera récupéré dans {QUAR_DAYS} jours ou après rs-du --purge)."
+    "french": "\nEspace libéré : {}. En quarantaine : {} (l’espace sera récupéré dans {QUAR_DAYS} jours ou après rs-du --purge)."
   },
   {
     "english": "List: {}",
-    "french": "Liste : {}"
+    "french": "Liste : {}"
   },
   {
     "english": "Press Enter to close.",

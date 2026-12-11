@@ -81,11 +81,11 @@
   },
   {
     "english": "Rule: lower priority when CPU > 25% for over 60 s",
-    "french": "Règle : réduire la priorité si le processeur dépasse 25 % pendant plus de 60 s"
+    "french": "Règle : réduire la priorité si le processeur dépasse 25 % pendant plus de 60 s"
   },
   {
     "english": "Rule: notify when CPU > 25% for over 60 s",
-    "french": "Règle : avertir si le processeur dépasse 25 % pendant plus de 60 s"
+    "french": "Règle : avertir si le processeur dépasse 25 % pendant plus de 60 s"
   },
   {
     "english": "Start service",
@@ -169,7 +169,7 @@
   },
   {
     "english": "Per-process network needs administrator rights - run the program as administrator",
-    "french": "Le réseau par processus nécessite les droits d’administrateur : exécutez le programme en tant qu’administrateur"
+    "french": "Le réseau par processus nécessite les droits d’administrateur : exécutez le programme en tant qu’administrateur"
   },
   {
     "english": "Per-process network is off",
@@ -177,7 +177,7 @@
   },
   {
     "english": "Per-process network is on ('Network' column)",
-    "french": "Le réseau par processus est activé (colonne « Réseau »)"
+    "french": "Le réseau par processus est activé (colonne « Réseau »)"
   },
   {
     "english": "Could not start ETW",
@@ -205,19 +205,19 @@
   },
   {
     "english": "End {} processes (for a tree, together with their children)?",
-    "french": "Terminer {} processus (avec leurs enfants pour une arborescence) ?"
+    "french": "Terminer {} processus (avec leurs enfants pour une arborescence) ?"
   },
   {
     "english": "{what}: done ({ok})",
-    "french": "{what} : terminé ({ok})"
+    "french": "{what} : terminé ({ok})"
   },
   {
     "english": "{what}: {ok} of {} succeeded - the rest need administrator rights{}",
-    "french": "{what} : {ok} sur {} ont réussi ; les autres nécessitent les droits d’administrateur{}"
+    "french": "{what} : {ok} sur {} ont réussi ; les autres nécessitent les droits d’administrateur{}"
   },
   {
     "english": " (menu '…' → 'Restart as administrator')",
-    "french": " (menu « … » → « Redémarrer en tant qu’administrateur »)"
+    "french": " (menu « … » → « Redémarrer en tant qu’administrateur »)"
   },
   {
     "english": "Ending",
@@ -261,23 +261,23 @@
   },
   {
     "english": "This rule already exists ('Rules' page)",
-    "french": "Cette règle existe déjà (page « Règles »)"
+    "french": "Cette règle existe déjà (page « Règles »)"
   },
   {
     "english": "Rule added: '{name}' - CPU > 25% for over 60 s",
-    "french": "Règle ajoutée : « {name} » — processeur > 25 % pendant plus de 60 s"
+    "french": "Règle ajoutée : « {name} » — processeur > 25 % pendant plus de 60 s"
   },
   {
     "english": "Service {n}: command sent",
-    "french": "Service {n} : commande envoyée"
+    "french": "Service {n} : commande envoyée"
   },
   {
     "english": "Service {n}: access denied - run as administrator",
-    "french": "Service {n} : accès refusé — exécutez en tant qu’administrateur"
+    "french": "Service {n} : accès refusé — exécutez en tant qu’administrateur"
   },
   {
     "english": "Service {n}: Win32 error {e}",
-    "french": "Service {n} : erreur Win32 {e}"
+    "french": "Service {n} : erreur Win32 {e}"
   },
   {
     "english": "enabled",
@@ -289,23 +289,23 @@
   },
   {
     "english": "'{}': administrator rights needed",
-    "french": "« {} » : droits d’administrateur requis"
+    "french": "« {} » : droits d’administrateur requis"
   },
   {
     "english": "'{}': Win32 error {e}",
-    "french": "« {} » : erreur Win32 {e}"
+    "french": "« {} » : erreur Win32 {e}"
   },
   {
     "english": "Defender will stop scanning build caches and game libraries (cargo, npm, pip, Steam, Epic…). A malicious file in those folders will not be caught when opened. Enable?",
-    "french": "Defender cessera d’analyser les caches de compilation et les bibliothèques de jeux (cargo, npm, pip, Steam, Epic…). Les fichiers malveillants présents dans ces dossiers ne seront pas détectés à leur ouverture. Activer ?"
+    "french": "Defender cessera d’analyser les caches de compilation et les bibliothèques de jeux (cargo, npm, pip, Steam, Epic…). Les fichiers malveillants présents dans ces dossiers ne seront pas détectés à leur ouverture. Activer ?"
   },
   {
     "english": "Virtualization-based security and memory integrity turn off after a reboot: a malicious driver gets into the kernel more easily. Turn on?",
-    "french": "La sécurité basée sur la virtualisation et l’intégrité de la mémoire seront désactivées après un redémarrage : un pilote malveillant pourra plus facilement accéder au noyau. Activer ?"
+    "french": "La sécurité basée sur la virtualisation et l’intégrité de la mémoire seront désactivées après un redémarrage : un pilote malveillant pourra plus facilement accéder au noyau. Activer ?"
   },
   {
     "english": "{}: running…",
-    "french": "{} : en cours d’exécution…"
+    "french": "{} : en cours d’exécution…"
   },
   {
     "english": "Confirmation",
@@ -317,14 +317,14 @@
   },
   {
     "english": "Saved: {}",
-    "french": "Enregistré : {}"
+    "french": "Enregistré : {}"
   },
   {
     "english": "Could not save CSV: {e}",
-    "french": "Impossible d’enregistrer le CSV : {e}"
+    "french": "Impossible d’enregistrer le CSV : {e}"
   },
   {
     "english": "Keep Task Manager running in the tray when you close the window?\n\nIn the tray it keeps collecting history and applying rules. You can change this later in Settings or in the tray icon's menu.",
-    "french": "Garder le Gestionnaire des tâches actif dans la zone de notification après la fermeture de la fenêtre ?\n\nDans la zone de notification, il continue à collecter l’historique et à appliquer les règles. Vous pourrez modifier ce choix plus tard dans Paramètres ou dans le menu de l’icône de notification."
+    "french": "Garder le Gestionnaire des tâches actif dans la zone de notification après la fermeture de la fenêtre ?\n\nDans la zone de notification, il continue à collecter l’historique et à appliquer les règles. Vous pourrez modifier ce choix plus tard dans Paramètres ou dans le menu de l’icône de notification."
   }
 ]

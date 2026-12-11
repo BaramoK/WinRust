@@ -1,7 +1,7 @@
 [
   {
     "english": "The clipboard history is empty: copy some text",
-    "french": "L’historique du presse-papiers est vide : copiez du texte"
+    "french": "L’historique du presse-papiers est vide : copiez du texte"
   },
   {
     "english": "Clear all",
@@ -29,11 +29,11 @@
   },
   {
     "english": "Snip saved: {name}\nand copied to the clipboard",
-    "french": "Capture enregistrée : {name}\\net copiée dans le presse-papiers"
+    "french": "Capture enregistrée : {name}\\net copiée dans le presse-papiers"
   },
   {
     "english": "Screenshot saved: {n}\nand copied to the clipboard",
-    "french": "Capture d’écran enregistrée : {n}\\net copiée dans le presse-papiers"
+    "french": "Capture d’écran enregistrée : {n}\\net copiée dans le presse-papiers"
   },
   {
     "english": "Could not take a screenshot",

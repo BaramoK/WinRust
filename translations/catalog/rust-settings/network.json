@@ -13,7 +13,7 @@
   },
   {
     "english": "This device needs a PIN: pair it in Windows' own settings",
-    "french": "Cet appareil nécessite un code PIN : associez-le dans les paramètres de Windows"
+    "french": "Cet appareil nécessite un code PIN : associez-le dans les paramètres de Windows"
   },
   {
     "english": "Could not pair (code {})",
@@ -21,11 +21,11 @@
   },
   {
     "english": "PIN: {}  (compare with the device)",
-    "french": "PIN : {}  (à comparer avec l’appareil)"
+    "french": "PIN : {}  (à comparer avec l’appareil)"
   },
   {
     "english": "Could not pair: {}",
-    "french": "Impossible d’associer : {}"
+    "french": "Impossible d’associer : {}"
   },
   {
     "english": "Device removed",
@@ -37,7 +37,7 @@
   },
   {
     "english": "Could not remove: {}",
-    "french": "Impossible de supprimer : {}"
+    "french": "Impossible de supprimer : {}"
   },
   {
     "english": "error {}",
@@ -101,11 +101,11 @@
   },
   {
     "english": "WEP key: 5 or 13 characters (or 10/26 hex digits)",
-    "french": "Clé WEP : 5 ou 13 caractères (ou 10/26 chiffres hexadécimaux)"
+    "french": "Clé WEP : 5 ou 13 caractères (ou 10/26 chiffres hexadécimaux)"
   },
   {
     "english": "Password: 8 to 63 characters",
-    "french": "Mot de passe : 8 à 63 caractères"
+    "french": "Mot de passe : 8 à 63 caractères"
   },
   {
     "english": "code {}",
@@ -121,7 +121,7 @@
   },
   {
     "english": "Profile rejected: {}",
-    "french": "Profil refusé : {}"
+    "french": "Profil refusé : {}"
   },
   {
     "english": "Could not start connecting",
@@ -129,6 +129,6 @@
   },
   {
     "english": "Could not save the credentials: {}",
-    "french": "Impossible d’enregistrer les identifiants : {}"
+    "french": "Impossible d’enregistrer les identifiants : {}"
   }
 ]

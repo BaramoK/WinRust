@@ -109,19 +109,19 @@
   },
   {
     "english": "Could not connect to “{ssid}”",
-    "french": "Impossible de se connecter à « {ssid} »"
+    "french": "Impossible de se connecter à « {ssid} »"
   },
   {
     "english": "Forgot “{ssid}”",
-    "french": "Réseau « {ssid} » oublié"
+    "french": "Réseau « {ssid} » oublié"
   },
   {
     "english": "Could not forget “{ssid}”",
-    "french": "Impossible d’oublier le réseau « {ssid} »"
+    "french": "Impossible d’oublier le réseau « {ssid} »"
   },
   {
     "english": "Could not save the network (wrong password format?)",
-    "french": "Impossible d’enregistrer le réseau (format de mot de passe incorrect ?)"
+    "french": "Impossible d’enregistrer le réseau (format de mot de passe incorrect ?)"
   },
   {
     "english": "Disconnect",
@@ -217,7 +217,7 @@
   },
   {
     "english": "The mod store comes with rust-search: install it from WinRust",
-    "french": "La boutique de mods est fournie avec rust-search : installez-le depuis WinRust"
+    "french": "La boutique de mods est fournie avec rust-search : installez-le depuis WinRust"
   },
   {
     "english": "Disconnected",
@@ -317,7 +317,7 @@
   },
   {
     "english": "Password for “{name}”",
-    "french": "Mot de passe de « {name} »"
+    "french": "Mot de passe de « {name} »"
   },
   {
     "english": "Enter — connect · Esc — cancel",

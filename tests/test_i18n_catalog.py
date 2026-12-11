@@ -36,6 +36,12 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(translated_text(entries[0], "fr"), "Install")
         self.assertEqual(translated_text(entries[0], "ru"), "Install")
 
+    def test_extracted_source_translations_use_canonical_french_typography(self):
+        self.assertEqual(
+            extract_source('t!("Vraiment ?", "Really?", fr: "Vraiment ?");')[0]["french"],
+            "Vraiment\u00a0?",
+        )
+
     def test_extracts_french_macro_entries_and_deduplicates_them(self):
         source = '''
             t!("Installer", "Install", fr: "Installer");
@@ -88,6 +94,11 @@ class SplitCatalogTests(unittest.TestCase):
         from scripts.i18n_catalog import check_translation_consistency
         with self.assertRaisesRegex(ValueError, "placeholder"):
             check_translation_consistency({"sample/ui": [{"english": "Hello {name}", "french": "Bonjour {personne}"}]})
+
+    def test_catalog_check_rejects_noncanonical_french_spacing(self):
+        from scripts.i18n_catalog import check_translation_consistency
+        with self.assertRaisesRegex(ValueError, "typography"):
+            check_translation_consistency({"sample/ui": [{"english": "Really?", "french": "Vraiment ?"}]})
 
     def test_merge_duplicate_english_requires_consistent_french(self):
         from scripts.i18n_catalog import check_translation_consistency

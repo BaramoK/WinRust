@@ -5,7 +5,7 @@
   },
   {
     "english": "{} of {} ({}%)  ·  {}/s",
-    "french": "{} sur {} ({} %)  ·  {}/s"
+    "french": "{} sur {} ({} %)  ·  {}/s"
   },
   {
     "english": "Moving",
@@ -49,7 +49,7 @@
   },
   {
     "english": "What do you want the computer to do?",
-    "french": "Que voulez-vous faire avec l’ordinateur ?"
+    "french": "Que voulez-vous faire avec l’ordinateur ?"
   },
   {
     "english": "That did not work.",
@@ -121,15 +121,15 @@
   },
   {
     "english": "Restore all {} item(s) to where they were?",
-    "french": "Restaurer les {} élément(s) à leur emplacement d’origine ?"
+    "french": "Restaurer les {} élément(s) à leur emplacement d’origine ?"
   },
   {
     "english": "Delete {} item(s) permanently? This cannot be undone.",
-    "french": "Supprimer définitivement {} élément(s) ? Cette action est irréversible."
+    "french": "Supprimer définitivement {} élément(s) ? Cette action est irréversible."
   },
   {
     "english": "Empty the Recycle Bin ({} item(s))? This cannot be undone.",
-    "french": "Vider la Corbeille ({} élément(s)) ? Cette action est irréversible."
+    "french": "Vider la Corbeille ({} élément(s)) ? Cette action est irréversible."
   },
   {
     "english": "Delete permanently",

@@ -101,11 +101,11 @@
   },
   {
     "english": "CPU %",
-    "french": "Processeur %"
+    "french": "Processeur %"
   },
   {
     "english": "Memory %",
-    "french": "Mémoire %"
+    "french": "Mémoire %"
   },
   {
     "english": "I/O KB/s",
@@ -165,15 +165,15 @@
   },
   {
     "english": "Service host: {s}",
-    "french": "Hôte de service : {s}"
+    "french": "Hôte de service : {s}"
   },
   {
     "english": "Why flagged:",
-    "french": "Pourquoi signalé :"
+    "french": "Pourquoi signalé :"
   },
   {
     "english": " (processes: {})",
-    "french": " (processus : {})"
+    "french": " (processus : {})"
   },
   {
     "english": "\n… and {} more reasons",
@@ -217,7 +217,7 @@
   },
   {
     "english": "Source: {}.{}",
-    "french": "Source : {}.{}"
+    "french": "Source : {}.{}"
   },
   {
     "english": " Administrator rights are needed to change it.",
@@ -237,7 +237,7 @@
   },
   {
     "english": "Unavailable: {s}",
-    "french": "Indisponible : {s}"
+    "french": "Indisponible : {s}"
   },
   {
     "english": "any",
@@ -245,7 +245,7 @@
   },
   {
     "english": "CPU > {:.0}% for over {} s",
-    "french": "Processeur > {:.0} % pendant plus de {} s"
+    "french": "Processeur > { :.0} % pendant plus de {} s"
   },
   {
     "english": "Lower priority",

@@ -21,11 +21,11 @@
   },
   {
     "english": "No saved password: enter it once in Windows' VPN settings",
-    "french": "Aucun mot de passe enregistré : saisissez-le une fois dans les paramètres VPN de Windows"
+    "french": "Aucun mot de passe enregistré : saisissez-le une fois dans les paramètres VPN de Windows"
   },
   {
     "english": "Files deleted: {} ({})",
-    "french": "Fichiers supprimés : {} ({})"
+    "french": "Fichiers supprimés : {} ({})"
   },
   {
     "english": "measuring…",
@@ -73,11 +73,11 @@
   },
   {
     "english": "Updates found: {}",
-    "french": "Mises à jour trouvées : {}"
+    "french": "Mises à jour trouvées : {}"
   },
   {
     "english": "Could not check: {}",
-    "french": "Impossible de rechercher les mises à jour : {}"
+    "french": "Impossible de rechercher les mises à jour : {}"
   },
   {
     "english": "Downloading and installing updates…",
@@ -93,6 +93,6 @@
   },
   {
     "english": "Could not install: {}",
-    "french": "Impossible d’installer les mises à jour : {}"
+    "french": "Impossible d’installer les mises à jour : {}"
   }
 ]

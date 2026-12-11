@@ -21,7 +21,7 @@
   },
   {
     "english": "New version {} ›",
-    "french": "Nouvelle version {} ›"
+    "french": "Nouvelle version {} ›"
   },
   {
     "english": "Choose how to install WinRust.",
@@ -41,7 +41,7 @@
   },
   {
     "english": "Not an administrator: run the installer as administrator",
-    "french": "Vous n’êtes pas administrateur : relancez l’installeur en tant qu’administrateur"
+    "french": "Vous n’êtes pas administrateur : relancez l’installeur en tant qu’administrateur"
   },
   {
     "english": "A restore point is made if System Protection is on",
@@ -49,11 +49,11 @@
   },
   {
     "english": "Everything recommended is already there: the installed components are updated from this version, settings are kept.",
-    "french": "Tout ce qui est recommandé est déjà installé : les composants seront mis à jour avec cette version, sans modifier vos réglages."
+    "french": "Tout ce qui est recommandé est déjà installé : les composants seront mis à jour avec cette version, sans modifier vos réglages."
   },
   {
     "english": "Installs {}. Explorer and the Windows clean-up are left alone, nothing is removed.",
-    "french": "Installe {}. L’Explorateur et le nettoyage de Windows restent inchangés ; rien n’est supprimé."
+    "french": "Installe {}. L’Explorateur et le nettoyage de Windows restent inchangés ; rien n’est supprimé."
   },
   {
     "english": "Express (recommended)",
@@ -209,7 +209,7 @@
   },
   {
     "english": "The error is shown below. The rest is installed; go back to the options to try again.",
-    "french": "L’erreur est indiquée ci-dessous. Le reste est installé ; revenez aux options pour réessayer."
+    "french": "L’erreur est indiquée ci-dessous. Le reste est installé ; revenez aux options pour réessayer."
   },
   {
     "english": "Windows Search, the stock Task Manager, the taskbar and Explorer are back.",
@@ -261,19 +261,19 @@
   },
   {
     "english": "Error: {e}",
-    "french": "Erreur : {e}"
+    "french": "Erreur : {e}"
   },
   {
     "english": "Updated:",
-    "french": "Mis à jour :"
+    "french": "Mis à jour :"
   },
   {
     "english": "Installed:",
-    "french": "Installé :"
+    "french": "Installé :"
   },
   {
     "english": "Removed:",
-    "french": "Supprimé :"
+    "french": "Supprimé :"
   },
   {
     "english": " There are warnings (see %ProgramData%\\plugin-launcher\\install.log).",
@@ -281,7 +281,7 @@
   },
   {
     "english": "Remove WinRust?",
-    "french": "Désinstaller WinRust ?"
+    "french": "Désinstaller WinRust ?"
   },
   {
     "english": "All components will be removed. Windows Search, the stock Task Manager, the taskbar and regular Explorer come back.",
@@ -293,7 +293,7 @@
   },
   {
     "english": "Update WinRust?",
-    "french": "Mettre WinRust à jour ?"
+    "french": "Mettre WinRust à jour ?"
   },
   {
     "english": "The installed components will be reinstalled from this version of the installer. Settings are kept.",
@@ -301,11 +301,11 @@
   },
   {
     "english": "To be installed: {}.",
-    "french": "À installer : {}."
+    "french": "À installer : {}."
   },
   {
     "english": "To be removed: {} (the stock Windows parts come back).",
-    "french": "À supprimer : {} (les composants Windows d’origine seront restaurés)."
+    "french": "À supprimer : {} (les composants Windows d’origine seront restaurés)."
   },
   {
     "english": "\n\nA restore point is made if System Protection is on.",
@@ -313,7 +313,7 @@
   },
   {
     "english": "Remove apps for good?",
-    "french": "Supprimer définitivement les applications ?"
+    "french": "Supprimer définitivement les applications ?"
   },
   {
     "english": "Remove for good",
@@ -321,7 +321,7 @@
   },
   {
     "english": "Remove the selected?",
-    "french": "Supprimer les éléments sélectionnés ?"
+    "french": "Supprimer les éléments sélectionnés ?"
   },
   {
     "english": "Remove",
@@ -329,11 +329,11 @@
   },
   {
     "english": "Install the selected?",
-    "french": "Installer les éléments sélectionnés ?"
+    "french": "Installer les éléments sélectionnés ?"
   },
   {
     "english": "Apply the changes?",
-    "french": "Appliquer les modifications ?"
+    "french": "Appliquer les modifications ?"
   },
   {
     "english": "Apply",
@@ -345,6 +345,6 @@
   },
   {
     "english": "Only this window switched: %ProgramData%\\WinRust\\lang.txt could not be written. Run the installer as administrator to apply the language everywhere.",
-    "french": "La langue n’a changé que dans cette fenêtre : impossible d’écrire %ProgramData%\\WinRust\\lang.txt. Relancez l’installeur en tant qu’administrateur pour appliquer la langue partout."
+    "french": "La langue n’a changé que dans cette fenêtre : impossible d’écrire %ProgramData%\\WinRust\\lang.txt. Relancez l’installeur en tant qu’administrateur pour appliquer la langue partout."
   }
 ]

@@ -17,7 +17,7 @@
   },
   {
     "english": "Windows cannot find '{}'. Make sure you typed the name correctly, and then try again.",
-    "french": "Windows ne trouve pas « {} ». Vérifiez que le nom est correct, puis réessayez."
+    "french": "Windows ne trouve pas « {} ». Vérifiez que le nom est correct, puis réessayez."
   },
   {
     "english": "Could not download the mod {file}. Check the internet connection.",
@@ -33,55 +33,55 @@
   },
   {
     "english": "⚠ Not checked by a moderator: install only if you trust the author",
-    "french": "⚠ Non vérifié par un modérateur : installez-le uniquement si vous faites confiance à son auteur"
+    "french": "⚠ Non vérifié par un modérateur : installez-le uniquement si vous faites confiance à son auteur"
   },
   {
     "english": "The mod {file} has an error:\n{e}",
-    "french": "Le mod {file} contient une erreur :\n{e}"
+    "french": "Le mod {file} contient une erreur :\n{e}"
   },
   {
     "english": "Asks for no permissions: only its own hotkeys, commands and messages.",
-    "french": "Ne demande aucune autorisation : uniquement ses propres raccourcis clavier, commandes et messages."
+    "french": "Ne demande aucune autorisation : uniquement ses propres raccourcis clavier, commandes et messages."
   },
   {
     "english": "Asks for:\n• {}",
-    "french": "Demande les autorisations suivantes :\n• {}"
+    "french": "Demande les autorisations suivantes :\n• {}"
   },
   {
     "english": "{}\nAuthor: {}\n{}\n\n{can}\n\nScript mods run in the WinRust sandbox: they cannot start programs or touch your files.",
-    "french": "{}\nAuteur : {}\n{}\n\n{can}\n\nLes mods scriptés s’exécutent dans l’environnement isolé de WinRust : ils ne peuvent ni lancer de programmes ni accéder à vos fichiers."
+    "french": "{}\nAuteur : {}\n{}\n\n{can}\n\nLes mods scriptés s’exécutent dans l’environnement isolé de WinRust : ils ne peuvent ni lancer de programmes ni accéder à vos fichiers."
   },
   {
     "english": "hotkey:",
-    "french": "raccourci clavier :"
+    "french": "raccourci clavier :"
   },
   {
     "english": "command:",
-    "french": "commande :"
+    "french": "commande :"
   },
   {
     "english": "at logon:",
-    "french": "à l’ouverture de session :"
+    "french": "à l’ouverture de session :"
   },
   {
     "english": "It runs, with your normal rights:\n{}",
-    "french": "Il s’exécute avec vos droits habituels :\n{}"
+    "french": "Il s’exécute avec vos droits habituels :\n{}"
   },
   {
     "english": "Install the mod {file}?\n\n{mark}\n\n{body}",
-    "french": "Installer le mod {file} ?\n\n{mark}\n\n{body}"
+    "french": "Installer le mod {file} ?\n\n{mark}\n\n{body}"
   },
   {
     "english": "Mod error: {e}",
-    "french": "Erreur du mod : {e}"
+    "french": "Erreur du mod : {e}"
   },
   {
     "english": "Remove the mod {file}?",
-    "french": "Supprimer le mod {file} ?"
+    "french": "Supprimer le mod {file} ?"
   },
   {
     "english": "The mod {} did not load:\n{e}",
-    "french": "Le mod {} ne s’est pas chargé :\n{e}"
+    "french": "Le mod {} ne s’est pas chargé :\n{e}"
   },
   {
     "english": "Open",
@@ -117,7 +117,7 @@
   },
   {
     "english": "{} could not be removed (in use or access denied):",
-    "french": "{} n’a pas pu être supprimé (utilisé ou accès refusé) :"
+    "french": "{} n’a pas pu être supprimé (utilisé ou accès refusé) :"
   },
   {
     "english": "... and {} more",
@@ -145,7 +145,7 @@
   },
   {
     "english": "Registry left as is: the backup could not be written ({}).",
-    "french": "Registre inchangé : impossible d’écrire la sauvegarde ({})."
+    "french": "Registre inchangé : impossible d’écrire la sauvegarde ({})."
   },
   {
     "english": "Deleted, registry kept",
@@ -173,7 +173,7 @@
   },
   {
     "english": "Esc hides this card; the result waits for the next Alt+Space.",
-    "french": "Échap masque cette fenêtre ; le résultat s’affichera au prochain Alt+Espace."
+    "french": "Échap masque cette fenêtre ; le résultat s’affichera au prochain Alt+Espace."
   },
   {
     "english": "No registry entries point to it.",
@@ -181,7 +181,7 @@
   },
   {
     "english": "{} point to it and will be removed:",
-    "french": "{} éléments du registre y font référence et seront supprimés :"
+    "french": "{} éléments du registre y font référence et seront supprimés :"
   },
   {
     "english": "+ {} more",
@@ -189,7 +189,7 @@
   },
   {
     "english": "Delete forever?",
-    "french": "Supprimer définitivement ?"
+    "french": "Supprimer définitivement ?"
   },
   {
     "english": "Files skip the Recycle Bin and cannot be restored.",
@@ -209,7 +209,7 @@
   },
   {
     "english": "Backup (double-click to restore): {}",
-    "french": "Sauvegarde (double-cliquez pour restaurer) : {}"
+    "french": "Sauvegarde (double-cliquez pour restaurer) : {}"
   },
   {
     "english": "Close",
@@ -225,7 +225,7 @@
   },
   {
     "english": "Files, apps, commands  ·  mods opens the mod store",
-    "french": "Fichiers, applications, commandes · « mods » ouvre la boutique de mods"
+    "french": "Fichiers, applications, commandes · « mods » ouvre la boutique de mods"
   },
   {
     "english": "No results",
@@ -249,6 +249,6 @@
   },
   {
     "english": "Alt+Space is taken (is the launcher already running?)",
-    "french": "Alt+Espace est déjà utilisé (le lanceur est-il déjà en cours d’exécution ?)"
+    "french": "Alt+Espace est déjà utilisé (le lanceur est-il déjà en cours d’exécution ?)"
   }
 ]

@@ -14,6 +14,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.i18n_placeholders import validate_placeholders
+from scripts.i18n_typography import normalize_french_typography
 
 
 # Each source file is assigned deliberately; common/ only contains macro tests/examples.
@@ -134,7 +135,7 @@ def _records_from_call(kind: str, body: str) -> list[dict[str, str]]:
             label = re.match(r"fr\s*:\s*", arg)
             text = _literal(arg[label.end():]) if label else None
             if text is not None:
-                record["french"] = text
+                record["french"] = normalize_french_typography(text)
         return [record]
     if kind == "Tr":
         fields = [_literal(arg) for arg in args[:5]]
@@ -259,7 +260,7 @@ def extract_catalogs(root: Path, mapping: dict[str, Iterable[Path]]) -> dict[str
             for catalog in catalogs.values():
                 entry = find_entry(catalog, english)
                 if entry is not None:
-                    entry["french"] = french
+                    entry["french"] = normalize_french_typography(french)
     return catalogs
 
 
@@ -275,6 +276,8 @@ def check_translation_consistency(catalogs: dict[str, list[dict[str, str]]]) -> 
                 validate_placeholders(english, french)
             except ValueError as exc:
                 raise ValueError(f"invalid French translation in {domain}: {exc}") from exc
+            if normalize_french_typography(french) != french:
+                raise ValueError(f"invalid French typography in {domain} for {english!r}")
             old = translations.get(english)
             if old is not None and old != french:
                 raise ValueError(f"conflicting translation for {english!r} across catalogs ({domain})")

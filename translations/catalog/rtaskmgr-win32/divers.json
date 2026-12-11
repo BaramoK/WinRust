@@ -13,7 +13,7 @@
   },
   {
     "english": "ERROR: {e}",
-    "french": "ERREUR : {e}"
+    "french": "ERREUR : {e}"
   },
   {
     "english": "Task Manager",
@@ -97,15 +97,15 @@
   },
   {
     "english": "The name matches the system process '{}' but the file is not in the Windows folder: {}",
-    "french": "Le nom correspond au processus système '{}', mais le fichier ne se trouve pas dans le dossier Windows : {}"
+    "french": "Le nom correspond au processus système '{}', mais le fichier ne se trouve pas dans le dossier Windows : {}"
   },
   {
     "english": "The process file is gone from disk - it was deleted after launch (malware does this, and sometimes installers)",
-    "french": "Le fichier du processus a disparu du disque : il a été supprimé après le lancement (c’est le cas de certains logiciels malveillants et parfois des installeurs)"
+    "french": "Le fichier du processus a disparu du disque : il a été supprimé après le lancement (c’est le cas de certains logiciels malveillants et parfois des installeurs)"
   },
   {
     "english": "Started from {what}: {} - permanent programs usually live in Program Files or AppData\\Local\\Programs",
-    "french": "Lancé depuis {what} : {} — les programmes installés se trouvent généralement dans Program Files ou AppData\\Local\\Programs"
+    "french": "Lancé depuis {what} : {} — les programmes installés se trouvent généralement dans Program Files ou AppData\\Local\\Programs"
   },
   {
     "english": "The file's digital signature is invalid or not trusted",
