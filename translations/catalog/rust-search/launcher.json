@@ -1,0 +1,193 @@
+[
+  {
+    "english": "Application"
+  },
+  {
+    "english": "Run"
+  },
+  {
+    "english": "Program"
+  },
+  {
+    "english": "Recent"
+  },
+  {
+    "english": "Windows cannot find '{}'. Make sure you typed the name correctly, and then try again."
+  },
+  {
+    "english": "Could not download the mod {file}. Check the internet connection."
+  },
+  {
+    "english": "The mod {file} changed after the moderator checked it and will not be installed."
+  },
+  {
+    "english": "✓ Checked by a WinRust moderator"
+  },
+  {
+    "english": "⚠ Not checked by a moderator: install only if you trust the author"
+  },
+  {
+    "english": "The mod {file} has an error:\n{e}"
+  },
+  {
+    "english": "Asks for no permissions: only its own hotkeys, commands and messages."
+  },
+  {
+    "english": "Asks for:\n• {}"
+  },
+  {
+    "english": "{}\nAuthor: {}\n{}\n\n{can}\n\nScript mods run in the WinRust sandbox: they cannot start programs or touch your files."
+  },
+  {
+    "english": "hotkey:"
+  },
+  {
+    "english": "command:"
+  },
+  {
+    "english": "at logon:"
+  },
+  {
+    "english": "It runs, with your normal rights:\n{}"
+  },
+  {
+    "english": "Install the mod {file}?\n\n{mark}\n\n{body}"
+  },
+  {
+    "english": "Mod error: {e}"
+  },
+  {
+    "english": "Remove the mod {file}?"
+  },
+  {
+    "english": "The mod {} did not load:\n{e}"
+  },
+  {
+    "english": "Open"
+  },
+  {
+    "english": "Run as administrator"
+  },
+  {
+    "english": "Show in folder"
+  },
+  {
+    "english": "Add to Start"
+  },
+  {
+    "english": "Rename"
+  },
+  {
+    "english": "Move to Recycle Bin"
+  },
+  {
+    "english": "Delete forever + clean registry"
+  },
+  {
+    "english": "This is a protected system location."
+  },
+  {
+    "english": "{} could not be removed (in use or access denied):"
+  },
+  {
+    "english": "... and {} more"
+  },
+  {
+    "english": "The registry was not touched. Close the program using them and try again."
+  },
+  {
+    "english": "Some files are still there"
+  },
+  {
+    "english": "{} removed ({})"
+  },
+  {
+    "english": "No registry entries pointed to it."
+  },
+  {
+    "english": "Deleted"
+  },
+  {
+    "english": "Registry left as is: the backup could not be written ({})."
+  },
+  {
+    "english": "Deleted, registry kept"
+  },
+  {
+    "english": "{} removed"
+  },
+  {
+    "english": "{} need administrator rights and were left in place"
+  },
+  {
+    "english": "Checking what will be removed…"
+  },
+  {
+    "english": "Counting files and searching the registry. Nothing is deleted yet."
+  },
+  {
+    "english": "Deleting…"
+  },
+  {
+    "english": "Esc hides this card; the result waits for the next Alt+Space."
+  },
+  {
+    "english": "No registry entries point to it."
+  },
+  {
+    "english": "{} point to it and will be removed:"
+  },
+  {
+    "english": "+ {} more"
+  },
+  {
+    "english": "Delete forever?"
+  },
+  {
+    "english": "Files skip the Recycle Bin and cannot be restored."
+  },
+  {
+    "english": "Files skip the Recycle Bin. Registry entries are saved to a .reg backup first."
+  },
+  {
+    "english": "Cancel",
+    "french": "Annuler"
+  },
+  {
+    "english": "Delete forever"
+  },
+  {
+    "english": "Backup (double-click to restore): {}"
+  },
+  {
+    "english": "Close",
+    "french": "Fermer"
+  },
+  {
+    "english": "Show backup"
+  },
+  {
+    "english": "Type a program, folder, document or website"
+  },
+  {
+    "english": "Files, apps, commands  ·  mods opens the mod store"
+  },
+  {
+    "english": "No results"
+  },
+  {
+    "english": "↵ run     Ctrl+Shift+↵ as administrator     Tab complete     Esc close"
+  },
+  {
+    "english": "Type the new name     ↵ rename     Esc cancel"
+  },
+  {
+    "english": "↑↓ select     ↵ open     Ctrl+↵ folder     Right-click menu     Esc close{}"
+  },
+  {
+    "english": "Remove from Start"
+  },
+  {
+    "english": "Alt+Space is taken (is the launcher already running?)"
+  }
+]

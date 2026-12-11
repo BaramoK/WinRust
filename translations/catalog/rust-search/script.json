@@ -1,0 +1,92 @@
+[
+  {
+    "english": "Mod {}"
+  },
+  {
+    "english": "Calculator  ·  ↵ copy"
+  },
+  {
+    "english": "End {n}"
+  },
+  {
+    "english": "Mod  ·  {shown}"
+  },
+  {
+    "english": "Open the mod store"
+  },
+  {
+    "english": "Features from the community, checked by a moderator"
+  },
+  {
+    "english": "Mods folder"
+  },
+  {
+    "english": "Make your own mod"
+  },
+  {
+    "english": "The format and how to add it to the store"
+  },
+  {
+    "english": "clipboard: read and change"
+  },
+  {
+    "english": "windows: see, switch, move and close"
+  },
+  {
+    "english": "system: CPU, memory, battery, volume and media"
+  },
+  {
+    "english": "keyboard: press keys and type text, text expansions"
+  },
+  {
+    "english": "network: only {}"
+  },
+  {
+    "english": "the permission \"{perm}\" is needed: add // permissions: {perm} to the mod's head comment"
+  },
+  {
+    "english": "snap: unknown side \"{side}\" (left, right, top, bottom, full)"
+  },
+  {
+    "english": "fetch: {url} is not allowed: it must be https and its host listed in // permissions: net:..."
+  },
+  {
+    "english": "fetch: no answer from {url}"
+  },
+  {
+    "english": "hotkey: cannot read the combo \"{combo}\" (example: \"Win+Shift+D\")"
+  },
+  {
+    "english": "every: the interval is at least 1 second (example: every 5.min { ... })"
+  },
+  {
+    "english": "at: the time is \"HH:MM\", not \"{hm}\""
+  },
+  {
+    "english": "on: unknown event \"{ev}\" (there are: {})"
+  },
+  {
+    "english": "expand: the trigger is at least 2 characters"
+  },
+  {
+    "english": "line {l}: "
+  },
+  {
+    "english": "unknown function `{name}` — did you mean `{a}`?"
+  },
+  {
+    "english": "`{name}` was called with the wrong arguments"
+  },
+  {
+    "english": "unknown function `{name}`"
+  },
+  {
+    "english": "unknown variable `{v}`"
+  },
+  {
+    "english": "the mod ran too long (an endless loop?) and was stopped"
+  },
+  {
+    "english": "syntax error: {p}"
+  }
+]

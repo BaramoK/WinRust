@@ -471,9 +471,9 @@ unsafe fn draw(dc: HDC, w: i32, hgt: i32) {
         let (fill_c, label, lc) = if doing {
             (mix(card_bg, txt, 0.1), t!("Загрузка…", "Downloading…", ja: "ダウンロード中…", pt: "Baixando…", zh: "下载中…"), dim)
         } else if inst {
-            (if bhot { mix(card_bg, (0xE8, 0x11, 0x23), 0.35) } else { mix(card_bg, txt, 0.1) }, t!("Удалить", "Remove", ja: "削除", pt: "Remover", zh: "移除"), txt)
+            (if bhot { mix(card_bg, (0xE8, 0x11, 0x23), 0.35) } else { mix(card_bg, txt, 0.1) }, t!("Удалить", "Remove", ja: "削除", pt: "Remover", zh: "移除", fr: "Supprimer"), txt)
         } else {
-            (if bhot { mix(acc, txt, 0.18) } else { acc }, t!("Установить", "Install", ja: "インストール", pt: "Instalar", zh: "安装"), bg)
+            (if bhot { mix(acc, txt, 0.18) } else { acc }, t!("Установить", "Install", ja: "インストール", pt: "Instalar", zh: "安装", fr: "Installer"), bg)
         };
         rr(g, b, 17, fill_c);
         text(dc, fonts[F_ICON], (255, 255, 255), rect(tl), if script { "\u{E943}" } else { "\u{EA86}" }, DT_SINGLELINE | DT_VCENTER | DT_CENTER);
@@ -498,7 +498,7 @@ unsafe fn draw(dc: HDC, w: i32, hgt: i32) {
             }
         }
         if inst {
-            text(dc, fonts[F_SMALL], acc, rect((r.0 + 18, b.1, free, b.3)), &format!("\u{25CF}  {}", t!("Установлен", "Installed", ja: "インストール済み", pt: "Instalado", zh: "已安装")), DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
+            text(dc, fonts[F_SMALL], acc, rect((r.0 + 18, b.1, free, b.3)), &format!("\u{25CF}  {}", t!("Установлен", "Installed", ja: "インストール済み", pt: "Instalado", zh: "已安装", fr: "Installé")), DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
         }
     }
     // scrollbar
@@ -542,7 +542,7 @@ unsafe fn draw(dc: HDC, w: i32, hgt: i32) {
     text(dc, fonts[F_BODY], st_col, rect((sb.0 + 46, sb.1, sb.2 - 14, sb.3)), &st_text, DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
 
     // tabs with counts
-    let names = [t!("Все", "All", ja: "すべて", pt: "Todos", zh: "全部"), t!("✓ Проверенные", "✓ Checked", ja: "✓ 確認済み", pt: "✓ Verificados", zh: "✓ 已审核"), t!("Установленные", "Installed", ja: "インストール済み", pt: "Instalados", zh: "已安装")];
+    let names = [t!("Все", "All", ja: "すべて", pt: "Todos", zh: "全部"), t!("✓ Проверенные", "✓ Checked", ja: "✓ 確認済み", pt: "✓ Verificados", zh: "✓ 已审核"), t!("Установленные", "Installed", ja: "インストール済み", pt: "Instalados", zh: "已安装", fr: "Installé")];
     for i in 0..3u8 {
         let l = SIDE + i as i32 * (TAB_W + 10);
         let r = (l, 130, l + TAB_W, 166);
