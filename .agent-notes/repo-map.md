@@ -2,7 +2,7 @@
 
 > Générée par le skill `repo-cartography`. À lire en premier sur une nouvelle
 > tâche, à mettre à jour (pas à reconstruire) quand le dépôt change.
-> Dernière mise à jour : 2026-10-12
+> Dernière mise à jour : 2026-11-12
 
 ## Objectif
 
@@ -15,7 +15,8 @@ Remplacer des composants Windows (barre des tâches, Explorateur, recherche, ges
 - `plugins/` — composants WinRust : topbar, rust-explorer, rust-search, Task Manager, settings, etc.
 - `ReShell/` — exe `reshell` : raccourcis et intégration du shell.
 - `tools/winrust-sign/` — signature des manifestes de mise à jour.
-- `scripts/` — scripts PowerShell de build, mise à jour locale et release.
+- `scripts/` — scripts PowerShell de build, mise à jour locale et release ; outils Python `i18n_catalog.py`, `i18n_placeholders.py`, `i18n_typography.py` et `i18n_inject.py` pour le flux de traduction française.
+- `translations/catalog/` — 27 catalogues JSON français par composant/domaine, validés puis injectés dans les sources Rust.
 - `mods/` — index et métadonnées du magasin de mods ; octets servis/signés sans conversion de fins de ligne.
 - `assets/`, `docs/` — ressources et captures du README.
 - `.github/workflows/` — CI Windows (build et tests).
@@ -35,7 +36,7 @@ Remplacer des composants Windows (barre des tâches, Explorateur, recherche, ges
 - Release : optimisation taille/LTO, un codegen unit, `panic = "abort"` et symboles supprimés ; exception d'optimisation vitesse pour `rs-du`.
 - Formatage : format Rust par défaut (`cargo fmt`) ; pas de fichier de configuration rustfmt/clippy repéré.
 - Nommage : crates/dossiers en `kebab-case`, fichiers/modules Rust en `snake_case` ; le binaire de recherche est nommé `rs`.
-- i18n : `t!`/`tf!` et enum `Lang` dans `common/src/lib.rs`. La langue est lue dans `%ProgramData%\WinRust\lang.txt` et les programmes suivent les changements à chaud ; ajouter une langue à `Lang` et aux traductions pertinentes.
+- i18n : `t!`/`tf!` et enum `Lang` dans `common/src/lib.rs`. La langue est lue dans `%ProgramData%\WinRust\lang.txt` et les programmes suivent les changements à chaud ; ajouter une langue à `Lang` et aux traductions pertinentes. Valider les catalogues avec `python3 -B scripts/i18n_catalog.py --check`, les tests avec `python3 -B -m unittest discover -s tests -v`, puis prévisualiser l’injection avec `python3 -B scripts/i18n_inject.py --dry-run`.
 - Commits : `<type>(<scope>): <description>` ; PR ciblées, une feature ou correction par PR, squashées dans `main` ; tester avec `cargo test --workspace`.
 
 ## Dépendances clés

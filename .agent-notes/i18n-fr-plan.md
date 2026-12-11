@@ -33,8 +33,8 @@ Une tâche de traduction traite un petit lot cohérent, sans charger tout le dé
 | T15 | Traduire photoview et wiztree | T14 | [x] |
 | T16 | Revue globale et cohérence des catalogues | T15 | [x] |
 | T17 | Injecter et vérifier toutes les sources Rust | T16 | [x] |
-| T18 | Vérification finale Windows/MSVC | T17 | [ ] |
-| T19 | Documentation et clôture | T18 | [ ] |
+| T18 | Vérification finale Windows/MSVC | T17 | [x] |
+| T19 | Documentation et clôture | T18 | [x] |
 
 ## Détail des tâches
 
@@ -223,6 +223,18 @@ Une tâche de traduction traite un petit lot cohérent, sans charger tout le dé
 - `cargo check --target x86_64-pc-windows-msvc` : réussi dans `nix shell nixpkgs#gcc nixpkgs#llvm`, avec `cc` (gcc-wrapper-15.3.0) et `llvm-rc` (LLVM 21.1.8). Sortie complète conservée dans `/tmp/winrust-cargo-check-msvc.log`. Deux avertissements du build script `plugin-launcher` signalent « GNU compiler is not supported for this target » ; le check s’est néanmoins terminé avec `Finished dev profile`.
 - `python3 -B scripts/i18n_catalog.py --check` : réussi (`All translation catalogs are up to date`). `python3 -B -m unittest discover -s tests -v` : 10 tests réussis.
 - Aucun fichier source ni catalogue modifié pendant T1 ; seule la note de plan a été actualisée pour corriger l’état Cargo et documenter les préconditions d’environnement.
+
+## Bilan final
+
+- 27 catalogues, 1 391 entrées et 1 290 textes anglais distincts ; aucune traduction française vide.
+- Injection de 1 391 traductions dans 58 sources Rust ; 177 clés uniques pour l’installeur.
+- 31 tests Python réussis ; validation catalogue, typographie, placeholders et dry-run idempotent réussis.
+- `cargo check --target x86_64-pc-windows-msvc` réussi ; les deux avertissements indiquant que GNU n’est pas supporté pour MSVC sont connus et n’empêchent pas la compilation.
+- T1–T19 terminées ; `cargo test` local reste hors périmètre conformément à la décision T1.
+
+
+- 2026-11-12 — T18 terminée : `cargo check --target x86_64-pc-windows-msvc` réussi (code 0) dans un shell Nix `gcc` + `llvm` ; deux avertissements habituels du build script signalent que GNU n’est pas supporté pour cette cible. `i18n_catalog.py --check`, `i18n_typography.py --check`, 31 tests Python, dry-run d’injection (0 fichier à changer, 0 conflit) et `git diff --check` réussis.
+- 2026-11-12 — T19 terminée : README complété avec les étapes d’extraction, traduction, validation des placeholders/typographie, injection idempotente et contrôle MSVC ; Layout et carte du dépôt actualisés. Plan clos, bilan transmis dans la passation.
 
 ## Journal
 
