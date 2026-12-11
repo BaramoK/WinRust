@@ -163,7 +163,7 @@ What changed: the bar follows window events instead of listing every window twic
 
 - **Found a bug or want a feature?** [Open an issue](https://github.com/Lemxy/WinRust/issues/new). Say your Windows version and which plugins are installed; if the installer is involved, attach the end of `%ProgramData%\plugin-launcher\install.log`. English or Russian are both fine.
 - **Pull requests are welcome.** One fix or one feature per PR, built and tested (`cargo test --workspace`). Big PRs that mix many changes are hard to review and get closed.
-- **Translations:** run `python scripts/i18n_catalog.py` to regenerate the component catalogs under `translations/catalog/`, or use `--list`, `--check`, and `--update COMPONENT/DOMAIN`. French UI strings live in `src/installer_fr.rs`; untranslated entries fall back to English. The `t!` / `tf!` macros in `common/` provide language selection for the shared components.
+- **Translations:** the French catalogs are under `translations/catalog/`. Use `python3 -B scripts/i18n_catalog.py --list` to inspect them, `--update COMPONENT/DOMAIN` to refresh one from Rust sources, and `--check` to validate freshness, duplicate translations, format placeholders, and French typography. After translating catalog entries, preview Rust changes with `python3 -B scripts/i18n_inject.py --dry-run`, then apply them with `--update`; the injection is idempotent and reports conflicting existing French strings instead of silently replacing them (`--force` explicitly permits replacement). `python3 -B scripts/i18n_typography.py --check` checks canonical French spacing. French installer strings live in `src/installer_fr.rs`; untranslated entries fall back to English. The `t!` / `tf!` macros in `common/` provide language selection for shared components.
 
 ---
 
@@ -175,17 +175,18 @@ src/            the installer (plugin-launcher.exe)
   main.rs         the plugin table PLUGINS: name, texts, install/uninstall pair, icon
   install/        what each plugin changes and how it is undone (one file per plugin)
   cli.rs, ui.rs   the command line and the window; both call the same install functions
-common/         winrust-common: language switch (t!/tf!: English, Russian, Japanese, Brazilian Portuguese), UI styles and palettes, reg.exe output parser, NTFS MFT reader
+common/         winrust-common: language switch (t!/tf!: English, Russian, Japanese, Brazilian Portuguese, Czech and French), UI styles and palettes, reg.exe output parser, NTFS MFT reader
 plugins/        sources of every plugin, each its own crate
 ReShell/        reshell (desktop hotkeys, topbar safety net), ships with topbar
 payload.txt     the exes embedded into the installer, and where the build puts them
 payload/        those exes once built (not in git)
-scripts/        build, update, release
+scripts/        build, update, release, i18n catalog/typography/injection tools
+translations/   27 component/domain catalogs (translations/catalog/)
 ```
 Everything is one cargo workspace (one `Cargo.lock`, every exe in `target\release`). `plugins/rust-search` and `plugins/chrome-rs` build separately because they need `panic = "unwind"` (see `Cargo.toml`).
 
 ### Translation catalog
-Run `python scripts/i18n_catalog.py` to extract source strings into the 27 catalogs under `translations/catalog/<component>/<domain>.json`. The explicit source mapping keeps each catalog focused; `common/` is excluded because its macro strings are documentation examples and tests. First-seen order is preserved, and the existing French translations are migrated and retained. Use `python scripts/i18n_catalog.py --list` to see catalogs and counts, `--check` to validate freshness and duplicate-string translation consistency, or `--update installer/ui` to refresh one catalog and report obsolete entries. The installer’s French translations live in `src/installer_fr.rs`, and missing translations fall back to English.
+Run `python3 -B scripts/i18n_catalog.py --list` to inspect the 27 component/domain catalogs under `translations/catalog/<component>/<domain>.json` and their entry counts. The explicit source mapping keeps each catalog focused; `common/` is excluded because its macro strings are documentation examples and tests. To refresh a catalog after source changes, run `python3 -B scripts/i18n_catalog.py --update installer/ui` (replace `installer/ui` with the desired component/domain); first-seen order is preserved and obsolete entries are reported. Translate the `french` values, then run `python3 -B scripts/i18n_catalog.py --check` to validate extraction freshness, consistent translations for duplicate English strings, format placeholders, and canonical French typography. You can also run `python3 -B scripts/i18n_typography.py --check` for the typography check or `python3 -B -m unittest discover -s tests -v` for the Python tests. Preview source updates with `python3 -B scripts/i18n_inject.py --dry-run`, then apply them with `python3 -B scripts/i18n_inject.py --update`; injection preserves conflicting existing translations unless `--force` is explicitly supplied and repeated updates are idempotent. Finally, verify Rust with `cargo check --target x86_64-pc-windows-msvc`. The installer’s French translations live in `src/installer_fr.rs`, and missing translations fall back to English.
 
 ### Build
 Needs Windows x64, Rust stable (1.85+) with the MSVC toolchain.
