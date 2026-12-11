@@ -244,6 +244,18 @@ macro_rules! t {
             _ => $crate::t!($ru, $en, ja: $ja, pt: $pt, zh: $zh),
         }
     };
+    ($ru:expr, $en:expr, ja: $ja:expr, pt: $pt:expr, fr: $fr:expr $(,)?) => {
+        match $crate::lang!() {
+            $crate::Lang::Fr => $fr,
+            _ => $crate::t!($ru, $en, ja: $ja, pt: $pt),
+        }
+    };
+    ($ru:expr, $en:expr, ja: $ja:expr, pt: $pt:expr, zh: $zh:expr, fr: $fr:expr $(,)?) => {
+        match $crate::lang!() {
+            $crate::Lang::Fr => $fr,
+            _ => $crate::t!($ru, $en, ja: $ja, pt: $pt, zh: $zh),
+        }
+    };
     ($ru:expr, $en:expr, fr: $fr:expr $(,)?) => {
         $crate::__t_fr!($crate::lang!(); $ru, $en, $fr)
     };
@@ -294,6 +306,18 @@ macro_rules! tf {
             $crate::Lang::Cs => format!($cs $(, $a)*),
             $crate::Lang::Fr => format!($fr $(, $a)*),
             _ => $crate::tf!($ru, $en, ja: $ja, pt: $pt, zh: $zh $(, $a)*),
+        }
+    };
+    ($ru:literal, $en:literal, ja: $ja:literal, pt: $pt:literal, zh: $zh:literal, fr: $fr:literal $(, $a:expr)* $(,)?) => {
+        match $crate::lang!() {
+            $crate::Lang::Fr => format!($fr $(, $a)*),
+            _ => $crate::tf!($ru, $en, ja: $ja, pt: $pt, zh: $zh $(, $a)*),
+        }
+    };
+    ($ru:literal, $en:literal, ja: $ja:literal, pt: $pt:literal, fr: $fr:literal $(, $a:expr)* $(,)?) => {
+        match $crate::lang!() {
+            $crate::Lang::Fr => format!($fr $(, $a)*),
+            _ => $crate::tf!($ru, $en, ja: $ja, pt: $pt $(, $a)*),
         }
     };
     ($ru:literal, $en:literal, ja: $ja:literal, pt: $pt:literal, zh: $zh:literal, fr: $fr:literal $(, $a:expr)* $(,)?) => {
@@ -362,6 +386,8 @@ mod tests {
         assert_eq!(tf!("{} шт", "{} pcs", 3), "3 шт");
         assert_eq!(t!("да", "yes", ja: "はい", pt: "sim", zh: "是"), "да");
         assert_eq!(tf!("{} шт", "{} pcs", ja: "{} 個", pt: "{} un.", zh: "{} 个", 3), "3 шт");
+        assert_eq!(t!("да", "yes", ja: "はい", pt: "sim", fr: "oui"), "да");
+        assert_eq!(tf!("{} шт", "{} pcs", ja: "{} 個", pt: "{} un.", fr: "{} unités", 3), "3 шт");
     }
 
     #[test]
@@ -373,6 +399,16 @@ mod tests {
         assert_eq!(crate::__t_fr!(Lang::Fr; "russe", "English", "français"), "français");
         assert_eq!(crate::__t_fr!(Lang::En; "russe", "English", "français"), "English");
         assert_eq!(crate::__t_fr!(Lang::Ru; "russe", "English", "français"), "English");
+    }
+
+    #[test]
+    fn french_fallback_does_not_select_russian_or_other_language_arms() {
+        use super::Lang;
+        assert_eq!(crate::__t_fr!(Lang::Fr; "russe", "English", "français"), "français");
+        for lang in [Lang::En, Lang::Ru, Lang::Ja, Lang::Pt, Lang::Zh, Lang::Cs] {
+            assert_eq!(crate::__t_fr!(lang; "russe", "English", "français"), "English");
+            assert_eq!(crate::__tf_fr!(lang; "{} russe", "{} English", "{} français", 9), "9 English");
+        }
     }
 
     #[test]
