@@ -1,0 +1,195 @@
+[
+  {
+    "english": "Processes"
+  },
+  {
+    "english": "Performance"
+  },
+  {
+    "english": "App history"
+  },
+  {
+    "english": "Startup"
+  },
+  {
+    "english": "Users"
+  },
+  {
+    "english": "Details"
+  },
+  {
+    "english": "Services"
+  },
+  {
+    "english": "What's slow"
+  },
+  {
+    "english": "Rules"
+  },
+  {
+    "english": "Settings"
+  },
+  {
+    "english": "Speed"
+  },
+  {
+    "english": "Name"
+  },
+  {
+    "english": "Status",
+    "french": "État"
+  },
+  {
+    "english": "CPU"
+  },
+  {
+    "english": "Memory"
+  },
+  {
+    "english": "Disk"
+  },
+  {
+    "english": "Network"
+  },
+  {
+    "english": "Suspicious"
+  },
+  {
+    "english": "User"
+  },
+  {
+    "english": "Command line"
+  },
+  {
+    "english": "Description"
+  },
+  {
+    "english": "Publisher"
+  },
+  {
+    "english": "Slows boot by"
+  },
+  {
+    "english": "Command"
+  },
+  {
+    "english": "Time"
+  },
+  {
+    "english": "CPU %"
+  },
+  {
+    "english": "Memory %"
+  },
+  {
+    "english": "I/O KB/s"
+  },
+  {
+    "english": "Network KB/s"
+  },
+  {
+    "english": "Top consumer"
+  },
+  {
+    "english": "What"
+  },
+  {
+    "english": "What it does"
+  },
+  {
+    "english": "Process"
+  },
+  {
+    "english": "Condition"
+  },
+  {
+    "english": "Action"
+  },
+  {
+    "english": "Times triggered"
+  },
+  {
+    "english": "{} MB"
+  },
+  {
+    "english": "0 MB/s"
+  },
+  {
+    "english": "{} MB/s"
+  },
+  {
+    "english": "0 Mbps"
+  },
+  {
+    "english": "{} Mbps"
+  },
+  {
+    "english": "Service host: {s}"
+  },
+  {
+    "english": "Why flagged:"
+  },
+  {
+    "english": " (processes: {})"
+  },
+  {
+    "english": "\n… and {} more reasons"
+  },
+  {
+    "english": "Suspended"
+  },
+  {
+    "english": "Efficiency"
+  },
+  {
+    "english": "Service host"
+  },
+  {
+    "english": "Running"
+  },
+  {
+    "english": "Stopped"
+  },
+  {
+    "english": "+{} s"
+  },
+  {
+    "english": "administrator needed"
+  },
+  {
+    "english": "Enabled"
+  },
+  {
+    "english": "Disabled"
+  },
+  {
+    "english": "Source: {}.{}"
+  },
+  {
+    "english": " Administrator rights are needed to change it."
+  },
+  {
+    "english": "On"
+  },
+  {
+    "english": "Off"
+  },
+  {
+    "english": "Running…"
+  },
+  {
+    "english": "Unavailable: {s}"
+  },
+  {
+    "english": "any"
+  },
+  {
+    "english": "CPU > {:.0}% for over {} s"
+  },
+  {
+    "english": "Lower priority"
+  },
+  {
+    "english": "Notify"
+  }
+]

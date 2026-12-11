@@ -1,0 +1,308 @@
+[
+  {
+    "english": "No data"
+  },
+  {
+    "english": "Nothing found"
+  },
+  {
+    "english": "Light"
+  },
+  {
+    "english": "Dark"
+  },
+  {
+    "english": "System"
+  },
+  {
+    "english": "administrator needed"
+  },
+  {
+    "english": "60 seconds"
+  },
+  {
+    "english": "Theme"
+  },
+  {
+    "english": "Light, dark or follow the system"
+  },
+  {
+    "english": "Closing the window minimizes to tray"
+  },
+  {
+    "english": "The program keeps collecting history and applying rules; bring the window back with Ctrl+Alt+T"
+  },
+  {
+    "english": "Start with Windows"
+  },
+  {
+    "english": "Straight to the tray, no window"
+  },
+  {
+    "english": "Per-process network"
+  },
+  {
+    "english": "'Network' column in Processes (ETW). Needs administrator rights"
+  },
+  {
+    "english": "Always read GPU temperature"
+  },
+  {
+    "english": "Otherwise the temperature is read only on the GPU page. Constant polling can wake a laptop's discrete GPU"
+  },
+  {
+    "english": "{} GB"
+  },
+  {
+    "english": "{} MB"
+  },
+  {
+    "english": "{} KB"
+  },
+  {
+    "english": "Virtual adapter"
+  },
+  {
+    "english": "{} MB/s"
+  },
+  {
+    "english": "CPU"
+  },
+  {
+    "english": "{:.0}%  {} GHz"
+  },
+  {
+    "english": "% utilization"
+  },
+  {
+    "english": "Utilization"
+  },
+  {
+    "english": "Speed"
+  },
+  {
+    "english": "{} GHz"
+  },
+  {
+    "english": "Processes"
+  },
+  {
+    "english": "Threads"
+  },
+  {
+    "english": "Handles"
+  },
+  {
+    "english": "Up time"
+  },
+  {
+    "english": "Base speed:"
+  },
+  {
+    "english": "Sockets:"
+  },
+  {
+    "english": "Cores:"
+  },
+  {
+    "english": "Logical processors:"
+  },
+  {
+    "english": "Virtualization:"
+  },
+  {
+    "english": "Enabled"
+  },
+  {
+    "english": "Disabled"
+  },
+  {
+    "english": "L1 cache:"
+  },
+  {
+    "english": "L2 cache:"
+  },
+  {
+    "english": "L3 cache:"
+  },
+  {
+    "english": "Speed:"
+  },
+  {
+    "english": "{} MT/s"
+  },
+  {
+    "english": "Slots used:"
+  },
+  {
+    "english": "{} of {}"
+  },
+  {
+    "english": "Form factor:"
+  },
+  {
+    "english": "Hardware reserved:"
+  },
+  {
+    "english": "Type:"
+  },
+  {
+    "english": "Manufacturer:"
+  },
+  {
+    "english": "In use {}"
+  },
+  {
+    "english": "Modified {}"
+  },
+  {
+    "english": "Standby {}"
+  },
+  {
+    "english": "Free {}"
+  },
+  {
+    "english": "Memory"
+  },
+  {
+    "english": "Memory usage"
+  },
+  {
+    "english": "In use (compressed)"
+  },
+  {
+    "english": "In use"
+  },
+  {
+    "english": "Available"
+  },
+  {
+    "english": "Committed"
+  },
+  {
+    "english": "Cached"
+  },
+  {
+    "english": "Paged pool"
+  },
+  {
+    "english": "Non-paged pool"
+  },
+  {
+    "english": "Memory composition: {}"
+  },
+  {
+    "english": "Disk {} ({})"
+  },
+  {
+    "english": "Local disk"
+  },
+  {
+    "english": "Active time"
+  },
+  {
+    "english": "Transfer rate"
+  },
+  {
+    "english": "Average response time"
+  },
+  {
+    "english": "{} ms"
+  },
+  {
+    "english": "Read speed"
+  },
+  {
+    "english": "Write speed"
+  },
+  {
+    "english": "Capacity:"
+  },
+  {
+    "english": "Formatted:"
+  },
+  {
+    "english": "System disk:"
+  },
+  {
+    "english": "Yes"
+  },
+  {
+    "english": "No"
+  },
+  {
+    "english": "Page file:"
+  },
+  {
+    "english": "S: {} R: {} Kbps"
+  },
+  {
+    "english": "Throughput"
+  },
+  {
+    "english": "{} Kbps"
+  },
+  {
+    "english": "Send"
+  },
+  {
+    "english": "Receive"
+  },
+  {
+    "english": "Adapter name:"
+  },
+  {
+    "english": "Connection type:"
+  },
+  {
+    "english": "Link speed:"
+  },
+  {
+    "english": "{:.0} Mbps"
+  },
+  {
+    "english": "Copy"
+  },
+  {
+    "english": "Video encode"
+  },
+  {
+    "english": "Video decode"
+  },
+  {
+    "english": "Dedicated GPU memory usage"
+  },
+  {
+    "english": "Shared GPU memory usage"
+  },
+  {
+    "english": "Shared GPU memory"
+  },
+  {
+    "english": "GPU memory"
+  },
+  {
+    "english": "GPU temperature"
+  },
+  {
+    "english": "Dedicated GPU memory:"
+  },
+  {
+    "english": "Driver version:"
+  },
+  {
+    "english": "Driver date:"
+  },
+  {
+    "english": "DirectX version:"
+  },
+  {
+    "english": "Physical location:"
+  },
+  {
+    "english": "{:.0} MB"
+  },
+  {
+    "english": "{:.1} MB"
+  }
+]

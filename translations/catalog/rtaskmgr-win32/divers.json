@@ -1,0 +1,107 @@
+[
+  {
+    "english": "PCI bus {b}, device {}, function {}"
+  },
+  {
+    "english": "could not start the ETW session (administrator rights needed)"
+  },
+  {
+    "english": "pid={me} received={rx} sent={tx} processes_in_data={}"
+  },
+  {
+    "english": "ERROR: {e}"
+  },
+  {
+    "english": "Task Manager"
+  },
+  {
+    "english": "Type a name, publisher or PID to search"
+  },
+  {
+    "english": "Task Manager (Rust)"
+  },
+  {
+    "english": "Registry, current user"
+  },
+  {
+    "english": "Registry, all users"
+  },
+  {
+    "english": "Registry, all users (32-bit)"
+  },
+  {
+    "english": "Startup folder (user)"
+  },
+  {
+    "english": "Startup folder (all users)"
+  },
+  {
+    "english": "Task Scheduler (at sign-in or boot)"
+  },
+  {
+    "english": "Auto-start service (disabling = manual start)"
+  },
+  {
+    "english": "⚠ High"
+  },
+  {
+    "english": "▲ Medium"
+  },
+  {
+    "english": "● Low"
+  },
+  {
+    "english": "High"
+  },
+  {
+    "english": "Medium"
+  },
+  {
+    "english": "Low"
+  },
+  {
+    "english": "a temporary folder"
+  },
+  {
+    "english": "the Downloads folder"
+  },
+  {
+    "english": "the Recycle Bin"
+  },
+  {
+    "english": "the shared Public folder"
+  },
+  {
+    "english": "The name matches the system process '{}' but the file is not in the Windows folder: {}"
+  },
+  {
+    "english": "The process file is gone from disk - it was deleted after launch (malware does this, and sometimes installers)"
+  },
+  {
+    "english": "Started from {what}: {} - permanent programs usually live in Program Files or AppData\\Local\\Programs"
+  },
+  {
+    "english": "The file's digital signature is invalid or not trusted"
+  },
+  {
+    "english": "The file is unsigned and runs from a temporary or user folder"
+  },
+  {
+    "english": "The file has no digital signature (publisher not verified) - normal for home-made and portable programs"
+  },
+  {
+    "english": "svchost.exe was started not by services.exe but by the process '{}'"
+  },
+  {
+    "english": "lsass.exe was started not by wininit.exe but by the process '{}'"
+  },
+  {
+    "english": "Below normal"
+  },
+  {
+    "english": "Normal"
+  },
+  {
+    "english": "Above normal"
+  }
+]

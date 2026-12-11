@@ -1,0 +1,191 @@
+[
+  {
+    "english": "'Game' profile"
+  },
+  {
+    "english": "'Work' profile"
+  },
+  {
+    "english": "Clear memory cache now"
+  },
+  {
+    "english": "Clear memory cache when it runs short"
+  },
+  {
+    "english": "Block unneeded shell processes"
+  },
+  {
+    "english": "One updater through winget"
+  },
+  {
+    "english": "Defender exclusions for builds and games"
+  },
+  {
+    "english": "Faster NTFS"
+  },
+  {
+    "english": "Block ads (hosts)"
+  },
+  {
+    "english": "Less background work"
+  },
+  {
+    "english": "Turn off VBS and memory integrity"
+  },
+  {
+    "english": "Stops Windows Update, BITS, Delivery Optimization, printing, telemetry; closes OneDrive, Teams, Dropbox, Google Drive, Phone Link, widgets; while it is on, background programs that use over half a core get efficiency mode (needs the topbar). 'Disable' starts everything again."
+  },
+  {
+    "english": "Closes Steam, Epic, Battle.net, EA, Ubisoft, GOG, Overwolf, Xbox and Game Bar, stops their services. 'Disable' starts the launchers again."
+  },
+  {
+    "english": "Drops the standby list (cached file data nobody holds), like ISLC. Helps against stutter in games when no memory is free."
+  },
+  {
+    "english": "The topbar checks memory every 10 s and drops the cache when less than 5% (at least 512 MB) is free and the cache holds over 1 GB; at most once a minute."
+  },
+  {
+    "english": "The Windows Start menu, widgets and Phone Link do not start (topbar replaces them). Notifications and text input are not touched."
+  },
+  {
+    "english": "Disables updater services and tasks of Adobe, Mozilla, Dropbox, CCleaner, Opera, Apple, Zoom, OneDrive; winget updates every app once a week. Browsers keep updating themselves."
+  },
+  {
+    "english": "Defender stops scanning the caches of cargo, rustup, npm, pip, NuGet, Gradle and the Steam/Epic libraries, and cargo.exe and rustc.exe. Builds and game loading get faster, but those folders are not scanned."
+  },
+  {
+    "english": "NTFS stops writing the last-access time on every read and creating 8.3 short names. Takes effect after a reboot."
+  },
+  {
+    "english": "About 170 ad and tracker domains lead nowhere through the hosts file (Microsoft domains are left alone)."
+  },
+  {
+    "english": "Store apps stay out of the background (closed ones send no notifications), Windows does not share updates with other PCs over your connection, startup apps start without the ~10 s delay."
+  },
+  {
+    "english": "Games are usually 5-10% faster, but the kernel is less protected from malicious drivers (and Credential Guard is off, if it was on). After a reboot. Has no effect when VBS is locked in UEFI."
+  },
+  {
+    "english": "administrator needed"
+  },
+  {
+    "english": "free {}, cache {}"
+  },
+  {
+    "english": "no SeProfileSingleProcess right"
+  },
+  {
+    "english": "needs the topbar"
+  },
+  {
+    "english": "needs the topbar (no Start menu without it)"
+  },
+  {
+    "english": "no debloat.exe (reinstall the task manager)"
+  },
+  {
+    "english": "already running"
+  },
+  {
+    "english": "a one-time action: nothing to disable"
+  },
+  {
+    "english": "{head}: error - {e}"
+  },
+  {
+    "english": "NTSTATUS 0x{:08X}"
+  },
+  {
+    "english": "{} freed"
+  },
+  {
+    "english": "on (works while the bar runs)"
+  },
+  {
+    "english": "off"
+  },
+  {
+    "english": "on"
+  },
+  {
+    "english": "restored"
+  },
+  {
+    "english": "{stopped} services stopped, {closed} processes closed"
+  },
+  {
+    "english": "no profile was on"
+  },
+  {
+    "english": "{started} services and {launched} programs started again"
+  },
+  {
+    "english": "{exe}: registry error {rc}"
+  },
+  {
+    "english": "{n} processes blocked"
+  },
+  {
+    "english": "{n} processes unblocked"
+  },
+  {
+    "english": "SYSTEM"
+  },
+  {
+    "english": "Rule: '{}' (PID {}) used CPU > {:.0}% - priority lowered"
+  },
+  {
+    "english": "'{}' (PID {}) has used more than {:.0}% CPU for {} s"
+  },
+  {
+    "english": "{} ({} pcs)"
+  },
+  {
+    "english": "CPU: '{}' averages {a:.0}% over the last 30 s (now {now:.0}%)."
+  },
+  {
+    "english": " The busiest svchost (PID {}) hosts services: {}."
+  },
+  {
+    "english": "Memory is {:.0}% used. Biggest users: {}."
+  },
+  {
+    "english": "Disk is {:.0}% busy (read+write {:.0} MB/s)."
+  },
+  {
+    "english": "Network: '{}' moves {:.1} MB/s - more than any other."
+  },
+  {
+    "english": "Suspicious processes (high severity): {}. Hover the label in the 'Suspicious' column to see the reason."
+  },
+  {
+    "english": "CPU is almost fully used - sort processes by CPU to see the culprit."
+  },
+  {
+    "english": "Not responding: '{title}' ({name}). The window hangs: wait or end the task on the 'Processes' page."
+  },
+  {
+    "english": "Drivers took {:.1}% of CPU time (DPC {:.1}%, interrupts {:.1}%; normal is under 2%). This is what 'a driver slows the system down' looks like: crackling audio, jerky mouse, frame drops. Usually Wi-Fi/network, audio, graphics or USB drivers: update them or disable them one by one in Device Manager."
+  },
+  {
+    "english": "The disk responds slowly: {:.0} ms per request at {:.0}% busy (an SSD normally takes a few ms). On an HDD apps and games load slowly; on an SSD check its health and free space."
+  },
+  {
+    "english": "Almost no free memory ({}) while the standby cache holds {}. In games this shows as stutter: use 'Clear memory cache' on the 'Speed' page."
+  },
+  {
+    "english": "All good: no process uses noticeably more than usual."
+  },
+  {
+    "english": "Drivers are fine: DPC {:.1}%, interrupts {:.1}% of CPU time."
+  },
+  {
+    "english": "Windows boot: last {} s ({}), {} s to the desktop. Before that: {} s."
+  },
+  {
+    "english": "Windows boot: {} s ({}), {} s to the desktop."
+  },
+  {
+    "english": " The worst slowdowns: {}. Disable them on the 'Startup' page ('Slows boot by' column)."
+  }
+]
