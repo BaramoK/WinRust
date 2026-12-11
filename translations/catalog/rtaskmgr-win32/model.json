@@ -1,195 +1,258 @@
 [
   {
-    "english": "Processes"
+    "english": "Processes",
+    "french": "Processus"
   },
   {
-    "english": "Performance"
+    "english": "Performance",
+    "french": "Performances"
   },
   {
-    "english": "App history"
+    "english": "App history",
+    "french": "Historique des applications"
   },
   {
-    "english": "Startup"
+    "english": "Startup",
+    "french": "Démarrage"
   },
   {
-    "english": "Users"
+    "english": "Users",
+    "french": "Utilisateurs"
   },
   {
-    "english": "Details"
+    "english": "Details",
+    "french": "Détails"
   },
   {
-    "english": "Services"
+    "english": "Services",
+    "french": "Services"
   },
   {
-    "english": "What's slow"
+    "english": "What's slow",
+    "french": "Ce qui ralentit"
   },
   {
-    "english": "Rules"
+    "english": "Rules",
+    "french": "Règles"
   },
   {
-    "english": "Settings"
+    "english": "Settings",
+    "french": "Paramètres"
   },
   {
-    "english": "Speed"
+    "english": "Speed",
+    "french": "Vitesse"
   },
   {
-    "english": "Name"
+    "english": "Name",
+    "french": "Nom"
   },
   {
     "english": "Status",
     "french": "État"
   },
   {
-    "english": "CPU"
+    "english": "CPU",
+    "french": "Processeur"
   },
   {
-    "english": "Memory"
+    "english": "Memory",
+    "french": "Mémoire"
   },
   {
-    "english": "Disk"
+    "english": "Disk",
+    "french": "Disque"
   },
   {
-    "english": "Network"
+    "english": "Network",
+    "french": "Réseau"
   },
   {
-    "english": "Suspicious"
+    "english": "Suspicious",
+    "french": "Suspect"
   },
   {
-    "english": "User"
+    "english": "User",
+    "french": "Utilisateur"
   },
   {
-    "english": "Command line"
+    "english": "Command line",
+    "french": "Ligne de commande"
   },
   {
-    "english": "Description"
+    "english": "Description",
+    "french": "Description"
   },
   {
-    "english": "Publisher"
+    "english": "Publisher",
+    "french": "Éditeur"
   },
   {
-    "english": "Slows boot by"
+    "english": "Slows boot by",
+    "french": "Ralentit le démarrage de"
   },
   {
-    "english": "Command"
+    "english": "Command",
+    "french": "Commande"
   },
   {
-    "english": "Time"
+    "english": "Time",
+    "french": "Durée"
   },
   {
-    "english": "CPU %"
+    "english": "CPU %",
+    "french": "Processeur %"
   },
   {
-    "english": "Memory %"
+    "english": "Memory %",
+    "french": "Mémoire %"
   },
   {
-    "english": "I/O KB/s"
+    "english": "I/O KB/s",
+    "french": "E/S Ko/s"
   },
   {
-    "english": "Network KB/s"
+    "english": "Network KB/s",
+    "french": "Réseau Ko/s"
   },
   {
-    "english": "Top consumer"
+    "english": "Top consumer",
+    "french": "Plus gros consommateur"
   },
   {
-    "english": "What"
+    "english": "What",
+    "french": "Élément"
   },
   {
-    "english": "What it does"
+    "english": "What it does",
+    "french": "Description"
   },
   {
-    "english": "Process"
+    "english": "Process",
+    "french": "Processus"
   },
   {
-    "english": "Condition"
+    "english": "Condition",
+    "french": "Condition"
   },
   {
-    "english": "Action"
+    "english": "Action",
+    "french": "Action"
   },
   {
-    "english": "Times triggered"
+    "english": "Times triggered",
+    "french": "Nombre de déclenchements"
   },
   {
-    "english": "{} MB"
+    "english": "{} MB",
+    "french": "{} Mo"
   },
   {
-    "english": "0 MB/s"
+    "english": "0 MB/s",
+    "french": "0 Mo/s"
   },
   {
-    "english": "{} MB/s"
+    "english": "{} MB/s",
+    "french": "{} Mo/s"
   },
   {
-    "english": "0 Mbps"
+    "english": "0 Mbps",
+    "french": "0 Mbit/s"
   },
   {
-    "english": "{} Mbps"
+    "english": "{} Mbps",
+    "french": "{} Mbit/s"
   },
   {
-    "english": "Service host: {s}"
+    "english": "Service host: {s}",
+    "french": "Hôte de service : {s}"
   },
   {
-    "english": "Why flagged:"
+    "english": "Why flagged:",
+    "french": "Pourquoi signalé :"
   },
   {
-    "english": " (processes: {})"
+    "english": " (processes: {})",
+    "french": " (processus : {})"
   },
   {
-    "english": "\n… and {} more reasons"
+    "english": "\n… and {} more reasons",
+    "french": "\n… et {} autres raisons"
   },
   {
-    "english": "Suspended"
+    "english": "Suspended",
+    "french": "Suspendu"
   },
   {
-    "english": "Efficiency"
+    "english": "Efficiency",
+    "french": "Efficacité"
   },
   {
-    "english": "Service host"
+    "english": "Service host",
+    "french": "Hôte de service"
   },
   {
-    "english": "Running"
+    "english": "Running",
+    "french": "En cours d’exécution"
   },
   {
-    "english": "Stopped"
+    "english": "Stopped",
+    "french": "Arrêté"
   },
   {
-    "english": "+{} s"
+    "english": "+{} s",
+    "french": "+{} s"
   },
   {
-    "english": "administrator needed"
+    "english": "administrator needed",
+    "french": "droits d’administrateur requis"
   },
   {
-    "english": "Enabled"
+    "english": "Enabled",
+    "french": "Activé"
   },
   {
-    "english": "Disabled"
+    "english": "Disabled",
+    "french": "Désactivé"
   },
   {
-    "english": "Source: {}.{}"
+    "english": "Source: {}.{}",
+    "french": "Source : {}.{}"
   },
   {
-    "english": " Administrator rights are needed to change it."
+    "english": " Administrator rights are needed to change it.",
+    "french": " Les droits d’administrateur sont requis pour le modifier."
   },
   {
-    "english": "On"
+    "english": "On",
+    "french": "Activé"
   },
   {
-    "english": "Off"
+    "english": "Off",
+    "french": "Désactivé"
   },
   {
-    "english": "Running…"
+    "english": "Running…",
+    "french": "En cours d’exécution…"
   },
   {
-    "english": "Unavailable: {s}"
+    "english": "Unavailable: {s}",
+    "french": "Indisponible : {s}"
   },
   {
-    "english": "any"
+    "english": "any",
+    "french": "toute"
   },
   {
-    "english": "CPU > {:.0}% for over {} s"
+    "english": "CPU > {:.0}% for over {} s",
+    "french": "Processeur > {:.0} % pendant plus de {} s"
   },
   {
-    "english": "Lower priority"
+    "english": "Lower priority",
+    "french": "Réduire la priorité"
   },
   {
-    "english": "Notify"
+    "english": "Notify",
+    "french": "Avertir"
   }
 ]
