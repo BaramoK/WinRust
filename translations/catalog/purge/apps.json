@@ -1,0 +1,65 @@
+[
+  {
+    "english": "cannot list apps (run as administrator)"
+  },
+  {
+    "english": "Dry run: nothing is removed. --apply REMOVES it FOR GOOD (no undo).\n"
+  },
+  {
+    "english": "  app (installed)    {name}"
+  },
+  {
+    "english": "  app (provisioned)  {name}"
+  },
+  {
+    "english": "  {} app entries found"
+  },
+  {
+    "english": "  task               {t}"
+  },
+  {
+    "english": "  OneDrive           {}"
+  },
+  {
+    "english": "not present"
+  },
+  {
+    "english": "  Edge               {}"
+  },
+  {
+    "english": "{0}: {1} (run as admin)"
+  },
+  {
+    "english": "removed"
+  },
+  {
+    "english": "FAILED "
+  },
+  {
+    "english": "app {name}"
+  },
+  {
+    "english": "provisioned {name}"
+  },
+  {
+    "english": "task {t}"
+  },
+  {
+    "english": "skip     OneDrive: not present"
+  },
+  {
+    "english": "Edge (best effort, Windows may refuse)"
+  },
+  {
+    "english": "skip     Edge: not present"
+  },
+  {
+    "english": "\nThis cannot be undone. A log of what was removed: {}"
+  },
+  {
+    "english": "{} item(s) failed (run as administrator)"
+  },
+  {
+    "english": "Nothing removed."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "english": "Temporary files"
+  },
+  {
+    "english": "Junk left by programs and installers. Programs will recreate what they need."
+  },
+  {
+    "english": "Error reports and crash dumps"
+  },
+  {
+    "english": "Program crash data for developers. You do not need it."
+  },
+  {
+    "english": "Windows Update cache"
+  },
+  {
+    "english": "Updates that are already installed. Windows re-downloads what it needs."
+  },
+  {
+    "english": "Windows internet cache"
+  },
+  {
+    "english": "Temporary copies of pages and images for system programs."
+  },
+  {
+    "english": "Copies of pages and images. Sites open a little slower the first time. Passwords, bookmarks and history are not touched."
+  },
+  {
+    "english": "Yandex Browser"
+  },
+  {
+    "english": "Telegram: media cache"
+  },
+  {
+    "english": "Pictures and videos from chats. They download again when you open a chat."
+  },
+  {
+    "english": "Image and UI cache. It will be recreated."
+  },
+  {
+    "english": "UI and attachment cache. It will be recreated."
+  },
+  {
+    "english": "Editor cache. It will be recreated."
+  },
+  {
+    "english": "GPU shader cache (NVIDIA, AMD, DirectX)"
+  },
+  {
+    "english": "Games rebuild it themselves, the first launch of a game may stutter a little."
+  },
+  {
+    "english": "Steam: browser cache"
+  },
+  {
+    "english": "Cache of Steam's built-in browser. Games are not touched."
+  },
+  {
+    "english": "Developer caches (cargo, npm, pip, NuGet)"
+  },
+  {
+    "english": "Downloaded packages. They download again on the next build."
+  },
+  {
+    "english": "Windows.old (previous Windows version)"
+  },
+  {
+    "english": "Only needed to roll back to the old Windows."
+  },
+  {
+    "english": "Old installers and archives in Downloads ({} items, older than 90 days)"
+  },
+  {
+    "english": "Most likely the programs are already installed."
+  },
+  {
+    "english": "A large file that has not been opened for a long time."
+  },
+  {
+    "english": "quarantine emptied: {} freed"
+  },
+  {
+    "english": "not restored (the place is taken): {}"
+  },
+  {
+    "english": "restored"
+  },
+  {
+    "english": "FAILED"
+  },
+  {
+    "english": "Project build folders (target, node_modules)"
+  },
+  {
+    "english": "They are rebuilt on the next build or npm install."
+  },
+  {
+    "english": "Recycle Bin"
+  },
+  {
+    "english": "Files you have already deleted."
+  },
+  {
+    "english": "SAFE: Windows and programs recreate this on their own"
+  },
+  {
+    "english": "CAN BE DELETED: it is recreated, but may run a little slower for a while"
+  },
+  {
+    "english": "YOUR CHOICE ONLY: make sure you do not need this"
+  },
+  {
+    "english": " It goes to quarantine for 30 days and can be restored (rs-du --restore)."
+  },
+  {
+    "english": " It is deleted permanently."
+  },
+  {
+    "english": "\nYou can free: {} safely, {} in total ({} places)"
+  },
+  {
+    "english": "(preview only; --apply deletes the safe items, --apply --all everything, --apply --safe only the green ones)"
+  },
+  {
+    "english": "Enter = clean the safe items (green and yellow), a = everything, 12,13 = safe + these numbers, n = cancel:"
+  },
+  {
+    "english": "Nothing was deleted. Press Enter to close."
+  },
+  {
+    "english": "could not remove: {}"
+  },
+  {
+    "english": "partially left {} (in use by a program or no rights): {}"
+  },
+  {
+    "english": "\nFreed: {}. In quarantine: {} (the space returns in {QUAR_DAYS} days or after rs-du --purge)."
+  },
+  {
+    "english": "List: {}"
+  },
+  {
+    "english": "Press Enter to close."
+  }
+]

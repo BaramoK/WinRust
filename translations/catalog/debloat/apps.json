@@ -1,0 +1,293 @@
+[
+  {
+    "english": "Connected User Experiences and Telemetry"
+  },
+  {
+    "english": "WAP push message routing (telemetry helper)"
+  },
+  {
+    "english": "downloaded maps"
+  },
+  {
+    "english": "retail demo mode"
+  },
+  {
+    "english": "Windows Error Reporting"
+  },
+  {
+    "english": "Fax"
+  },
+  {
+    "english": "Diagnostic Policy Service (troubleshooters)"
+  },
+  {
+    "english": "diagnostic service host (needs DPS)"
+  },
+  {
+    "english": "diagnostic system host (needs DPS)"
+  },
+  {
+    "english": "Windows Health and Optimized Experiences"
+  },
+  {
+    "english": "distributed link tracking"
+  },
+  {
+    "english": "Windows AI Fabric (Copilot+/Recall features)"
+  },
+  {
+    "english": "telemetry to the minimum"
+  },
+  {
+    "english": "no feedback pop-ups"
+  },
+  {
+    "english": "Copilot off"
+  },
+  {
+    "english": "Recall: no snapshots of your screen"
+  },
+  {
+    "english": "no suggested/promoted apps"
+  },
+  {
+    "english": "no cloud-driven content"
+  },
+  {
+    "english": "no Windows tips and tricks"
+  },
+  {
+    "english": "no advertising ID"
+  },
+  {
+    "english": "no activity history (Timeline)"
+  },
+  {
+    "english": "activity history stays local"
+  },
+  {
+    "english": "Game Bar background capture off"
+  },
+  {
+    "english": "Edge does not preload at sign-in"
+  },
+  {
+    "english": "Edge does not run after it is closed"
+  },
+  {
+    "english": "no web results in search"
+  },
+  {
+    "english": "no apps installed behind your back"
+  },
+  {
+    "english": "no pre-installed promoted apps"
+  },
+  {
+    "english": "no OEM promoted apps"
+  },
+  {
+    "english": "no ads in Start"
+  },
+  {
+    "english": "no suggestions in Start"
+  },
+  {
+    "english": "no tips and suggestions"
+  },
+  {
+    "english": "no suggestions in Settings"
+  },
+  {
+    "english": "no ads on the lock screen"
+  },
+  {
+    "english": "Adobe Acrobat updater"
+  },
+  {
+    "english": "Adobe updater"
+  },
+  {
+    "english": "Adobe Genuine Software check"
+  },
+  {
+    "english": "Adobe Genuine Monitor"
+  },
+  {
+    "english": "Mozilla maintenance (Firefox still updates itself while it runs)"
+  },
+  {
+    "english": "Dropbox updater"
+  },
+  {
+    "english": "CCleaner updater"
+  },
+  {
+    "english": "no last-access time written on every read"
+  },
+  {
+    "english": "no 8.3 short name created with every new file"
+  },
+  {
+    "english": "Store apps do not run in the background (closed apps send no notifications)"
+  },
+  {
+    "english": "updates are not shared with other PCs over your connection"
+  },
+  {
+    "english": "startup apps without the ~10 s delay after sign-in"
+  },
+  {
+    "english": "virtualization-based security off"
+  },
+  {
+    "english": "memory integrity (HVCI) off"
+  },
+  {
+    "english": "Microsoft Defender is not active here (another antivirus?): nothing to exclude"
+  },
+  {
+    "english": "Dry run: nothing is changed. Add --apply (admin) to do it, --undo to revert.\n"
+  },
+  {
+    "english": "  service {0:<18} not present"
+  },
+  {
+    "english": "  service {0:<18} already disabled"
+  },
+  {
+    "english": "  service {0:<18} {1} -> disabled   ({2})"
+  },
+  {
+    "english": "already set"
+  },
+  {
+    "english": "{d} -> {data}"
+  },
+  {
+    "english": "(none) -> {data}"
+  },
+  {
+    "english": "not a DWORD, left alone"
+  },
+  {
+    "english": "  policy  {0:<34} {1}   ({2})"
+  },
+  {
+    "english": "  task    {0}   -> disabled"
+  },
+  {
+    "english": "weekly winget upgrade --all"
+  },
+  {
+    "english": "skipped: winget is not installed"
+  },
+  {
+    "english": "  task    {0}   {1}"
+  },
+  {
+    "english": "  exclude {0}"
+  },
+  {
+    "english": "  exclude process {0}"
+  },
+  {
+    "english": "  hosts   {0} ad/tracker domains -> 0.0.0.0"
+  },
+  {
+    "english": "done  "
+  },
+  {
+    "english": "FAILED"
+  },
+  {
+    "english": "skip   {0}: not present"
+  },
+  {
+    "english": "skip   {0}: already disabled"
+  },
+  {
+    "english": "{0}  {1}: {2} -> disabled"
+  },
+  {
+    "english": "skip   {value}: already {data}"
+  },
+  {
+    "english": "skip   {value}: not a DWORD, left alone"
+  },
+  {
+    "english": "{0}  {value} = {data}"
+  },
+  {
+    "english": "skip   {t}: already disabled"
+  },
+  {
+    "english": "{0}  {t}: disabled"
+  },
+  {
+    "english": "skip   {WINGET_TASK}: winget is not installed (App Installer from the Store)"
+  },
+  {
+    "english": "skip   {WINGET_TASK}: already there"
+  },
+  {
+    "english": "{0}  {WINGET_TASK}: weekly winget upgrade --all (Sunday 12:00, or at the next start)"
+  },
+  {
+    "english": "skip   nothing new to exclude"
+  },
+  {
+    "english": "{0}  exclude {1}"
+  },
+  {
+    "english": "skip   hosts: the block is already there"
+  },
+  {
+    "english": "{0}  hosts: {1} domains blocked"
+  },
+  {
+    "english": "cannot create {}: {e} (run as admin)"
+  },
+  {
+    "english": "{}: {e}"
+  },
+  {
+    "english": "\nUndo information saved to {}. Some changes need a reboot or sign-out."
+  },
+  {
+    "english": "{failed} change(s) failed (run as administrator)"
+  },
+  {
+    "english": "restored"
+  },
+  {
+    "english": "FAILED  "
+  },
+  {
+    "english": "nothing to undo (no undo file)"
+  },
+  {
+    "english": "Could not read undo file {}: {error}"
+  },
+  {
+    "english": "Invalid line {line} in undo file {}; the file was kept"
+  },
+  {
+    "english": "{0}  {1}"
+  },
+  {
+    "english": "{failed} item(s) not restored; the undo file is kept at {}"
+  },
+  {
+    "english": "\nRestored (services start again after a reboot or by hand)."
+  },
+  {
+    "english": "unknown group '{g}' (updaters, defender, ntfs, dns, background, vbs)"
+  },
+  {
+    "english": "on"
+  },
+  {
+    "english": "off"
+  }
+]

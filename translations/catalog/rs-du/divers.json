@@ -1,0 +1,17 @@
+[
+  {
+    "english": "{drive}: {0} records, {1} total ({2}), {3:.2}s"
+  },
+  {
+    "english": "logical"
+  },
+  {
+    "english": "on disk"
+  },
+  {
+    "english": "\nFolders (depth <= {depth}):"
+  },
+  {
+    "english": "\nFiles:"
+  }
+]
