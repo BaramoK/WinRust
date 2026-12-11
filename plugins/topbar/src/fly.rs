@@ -83,7 +83,7 @@ struct Conn {
 
 fn auth_name(a: i32) -> &'static str {
     match a {
-        1 => t!("Открытая", "Open", ja: "オープン", pt: "Aberta", zh: "开放"),
+        1 => t!("Открытая", "Open network", ja: "オープン", pt: "Aberta", zh: "开放"),
         2 => "WEP",
         3 => "WPA",
         4 => "WPA‑Personal",
