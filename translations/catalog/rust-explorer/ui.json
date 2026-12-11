@@ -1,0 +1,68 @@
+[
+  {
+    "english": "Today, {}"
+  },
+  {
+    "english": "Yesterday, {}"
+  },
+  {
+    "english": "Nothing found"
+  },
+  {
+    "english": "This folder is empty"
+  },
+  {
+    "english": "{} selected"
+  },
+  {
+    "english": "Name"
+  },
+  {
+    "english": "Date"
+  },
+  {
+    "english": "Type"
+  },
+  {
+    "english": "Size"
+  },
+  {
+    "english": "Unpin from Quick access"
+  },
+  {
+    "english": "Quick access"
+  },
+  {
+    "english": "Home"
+  },
+  {
+    "english": "Desktop"
+  },
+  {
+    "english": "Downloads"
+  },
+  {
+    "english": "Documents"
+  },
+  {
+    "english": "Pictures"
+  },
+  {
+    "english": "Music"
+  },
+  {
+    "english": "Videos"
+  },
+  {
+    "english": "Recycle Bin"
+  },
+  {
+    "english": "This PC"
+  },
+  {
+    "english": "Network Drive ({}:)"
+  },
+  {
+    "english": "Local Disk"
+  }
+]

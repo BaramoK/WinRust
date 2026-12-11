@@ -1,0 +1,179 @@
+[
+  {
+    "english": "Today"
+  },
+  {
+    "english": "Yesterday"
+  },
+  {
+    "english": "Earlier this week"
+  },
+  {
+    "english": "Last week"
+  },
+  {
+    "english": "Earlier this month"
+  },
+  {
+    "english": "Last month"
+  },
+  {
+    "english": "Earlier this year"
+  },
+  {
+    "english": "A long time ago"
+  },
+  {
+    "english": "File folder"
+  },
+  {
+    "english": "{} file"
+  },
+  {
+    "english": "File"
+  },
+  {
+    "english": "Open"
+  },
+  {
+    "english": "Copy"
+  },
+  {
+    "english": "Extract here"
+  },
+  {
+    "english": "Open cmd as administrator"
+  },
+  {
+    "english": "Open PowerShell as administrator"
+  },
+  {
+    "english": "Open in Terminal"
+  },
+  {
+    "english": "Open in VS Code"
+  },
+  {
+    "english": "Open cmd here"
+  },
+  {
+    "english": "Compress to ZIP"
+  },
+  {
+    "english": "Rename"
+  },
+  {
+    "english": "Unpin from Quick access"
+  },
+  {
+    "english": "Pin to Quick access"
+  },
+  {
+    "english": "New folder"
+  },
+  {
+    "english": "New text file"
+  },
+  {
+    "english": "Paste"
+  },
+  {
+    "english": "Name"
+  },
+  {
+    "english": "Date modified"
+  },
+  {
+    "english": "Type"
+  },
+  {
+    "english": "Size"
+  },
+  {
+    "english": "Ascending"
+  },
+  {
+    "english": "Descending"
+  },
+  {
+    "english": "Folders first"
+  },
+  {
+    "english": "Sort by"
+  },
+  {
+    "english": "Preview on hover"
+  },
+  {
+    "english": "Hidden items"
+  },
+  {
+    "english": "Group by date"
+  },
+  {
+    "english": "All folders in one window"
+  },
+  {
+    "english": "Sort icons by name"
+  },
+  {
+    "english": "Sort icons by date"
+  },
+  {
+    "english": "Sort icons by size"
+  },
+  {
+    "english": "Arrange icons"
+  },
+  {
+    "english": "Desktop size (icons and text)"
+  },
+  {
+    "english": "Large icons"
+  },
+  {
+    "english": "Small icons"
+  },
+  {
+    "english": "Show desktop icons"
+  },
+  {
+    "english": "Hide desktop icons"
+  },
+  {
+    "english": "Display settings"
+  },
+  {
+    "english": "Personalize"
+  },
+  {
+    "english": "Refresh"
+  },
+  {
+    "english": "Disk usage (WinRust Disk)"
+  },
+  {
+    "english": "Properties"
+  },
+  {
+    "english": "New text document.txt"
+  },
+  {
+    "english": "Recycle Bin"
+  },
+  {
+    "english": " for “{}”"
+  },
+  {
+    "english": ", stopped early: narrow the search"
+  },
+  {
+    "english": " in this folder"
+  },
+  {
+    "english": "search: {} - nothing{}{}"
+  },
+  {
+    "english": "search: {} - {} hits{}{}"
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "english": "{} of {} files"
+  },
+  {
+    "english": "{} of {} ({}%)  ·  {}/s"
+  },
+  {
+    "english": "Moving"
+  },
+  {
+    "english": "Copying"
+  },
+  {
+    "english": "Packing {}"
+  },
+  {
+    "english": "Cancelled"
+  },
+  {
+    "english": "Extracting {}"
+  },
+  {
+    "english": "&Shut down"
+  },
+  {
+    "english": "&Restart"
+  },
+  {
+    "english": "S&leep"
+  },
+  {
+    "english": "Sign &out"
+  },
+  {
+    "english": "Shut Down Windows"
+  },
+  {
+    "english": "What do you want the computer to do?"
+  },
+  {
+    "english": "That did not work."
+  },
+  {
+    "english": "Recycle Bin"
+  },
+  {
+    "english": "Restore"
+  },
+  {
+    "english": "Delete"
+  },
+  {
+    "english": "Restore found"
+  },
+  {
+    "english": "Restore all"
+  },
+  {
+    "english": "Empty Recycle Bin"
+  },
+  {
+    "english": "Empty"
+  },
+  {
+    "english": "{} of {} items"
+  },
+  {
+    "english": "{} items · {}"
+  },
+  {
+    "english": "The Recycle Bin is empty"
+  },
+  {
+    "english": "Nothing found"
+  },
+  {
+    "english": "Name"
+  },
+  {
+    "english": "Deleted from"
+  },
+  {
+    "english": "Deleted"
+  },
+  {
+    "english": "Size"
+  },
+  {
+    "english": "Search the Recycle Bin"
+  },
+  {
+    "english": "Restore all {} item(s) to where they were?"
+  },
+  {
+    "english": "Delete {} item(s) permanently? This cannot be undone."
+  },
+  {
+    "english": "Empty the Recycle Bin ({} item(s))? This cannot be undone."
+  },
+  {
+    "english": "Delete permanently"
+  }
+]
