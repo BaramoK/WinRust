@@ -1,0 +1,11 @@
+[
+  {
+    "english": "Reading the MFT of {drive}: ..."
+  },
+  {
+    "english": "Click: open folder / show file    Right click, Backspace: up    Tab: next drive    F5: rescan"
+  },
+  {
+    "english": "WinRust Disk needs administrator rights to read the drives, and Windows did not give them. Open it from the Start menu."
+  }
+]
