@@ -74,7 +74,7 @@ If UAC asks for **another administrator's** password, the per-user settings (sta
 
 **Manual update:** download the new `WinRust.exe` from the releases page, run it as administrator and press **Update** on the Express card (it reinstalls what is installed and adds what is missing), or use Custom. An existing `rust-explorer` stays ticked. Your settings and the saved original Windows values stay.
 
-The installer is in English. Its corner holds a language drop-down — English, Русский, 日本語, Português (Brasil), 简体中文, Čeština and Français (texts without a Czech or French translation show in English); the same list sits behind the gear on the bar (**Bar settings → Language**), and rust-settings has it on its Personalization page (**Interface language**). The choice is stored in `%ProgramData%\WinRust\lang.txt` (`en`, `ru`, `ja`, `pt`, `zh`, `cs`, `fr`); every running WinRust program switches within a second, no restart needed (a window that builds some texts when it opens, such as menus or column headers, shows those in the new language the next time it opens).
+The installer opens in English. Its corner holds a language drop-down — English, Русский, 日本語, Português (Brasil), 简体中文, Čeština and Français (texts without a Czech or French translation show in English); the same list sits behind the gear on the bar (**Bar settings → Language**), and rust-settings has it on its Personalization page (**Interface language**). The choice is stored in `%ProgramData%\WinRust\lang.txt` (`en`, `ru`, `ja`, `pt`, `zh`, `cs`, `fr`); every running WinRust program switches within a second, no restart needed (a window that builds some texts when it opens, such as menus or column headers, shows those in the new language the next time it opens).
 
 ## Remove
 
@@ -163,7 +163,7 @@ What changed: the bar follows window events instead of listing every window twic
 
 - **Found a bug or want a feature?** [Open an issue](https://github.com/Lemxy/WinRust/issues/new). Say your Windows version and which plugins are installed; if the installer is involved, attach the end of `%ProgramData%\plugin-launcher\install.log`. English or Russian are both fine.
 - **Pull requests are welcome.** One fix or one feature per PR, built and tested (`cargo test --workspace`). Big PRs that mix many changes are hard to review and get closed.
-- **Translations** live in the code: the `t!` / `tf!` macros in `common/`. A new language means adding it there and to every text.
+- **Translations:** run `python scripts/i18n_catalog.py` to regenerate the component catalogs under `translations/catalog/`, or use `--list`, `--check`, and `--update COMPONENT/DOMAIN`. French UI strings live in `src/installer_fr.rs`; untranslated entries fall back to English. The `t!` / `tf!` macros in `common/` provide language selection for the shared components.
 
 ---
 
@@ -184,8 +184,8 @@ scripts/        build, update, release
 ```
 Everything is one cargo workspace (one `Cargo.lock`, every exe in `target\release`). `plugins/rust-search` and `plugins/chrome-rs` build separately because they need `panic = "unwind"` (see `Cargo.toml`).
 
-### Adding a language
-`t!("русский", "english", ja: "日本語", pt: "português", zh: "中文")` and `tf!(…)` return each text in the current language (without `ja:`/`pt:`/`zh:` those languages show the English one). The languages are the `Lang` enum in `common/src/lib.rs`.
+### Translation catalog
+Run `python scripts/i18n_catalog.py` to extract source strings into the 27 catalogs under `translations/catalog/<component>/<domain>.json`. The explicit source mapping keeps each catalog focused; `common/` is excluded because its macro strings are documentation examples and tests. First-seen order is preserved, and the existing French translations are migrated and retained. Use `python scripts/i18n_catalog.py --list` to see catalogs and counts, `--check` to validate freshness and duplicate-string translation consistency, or `--update installer/ui` to refresh one catalog and report obsolete entries. The installer’s French translations live in `src/installer_fr.rs`, and missing translations fall back to English.
 
 ### Build
 Needs Windows x64, Rust stable (1.85+) with the MSVC toolchain.
