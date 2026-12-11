@@ -1,0 +1,498 @@
+[
+  {
+    "english": "Single display"
+  },
+  {
+    "english": "Extend"
+  },
+  {
+    "english": "Duplicate"
+  },
+  {
+    "english": "PC screen only"
+  },
+  {
+    "english": "Second screen only"
+  },
+  {
+    "english": "This is the main display"
+  },
+  {
+    "english": "Make main"
+  },
+  {
+    "english": "Landscape"
+  },
+  {
+    "english": "Portrait"
+  },
+  {
+    "english": "Landscape (flipped)"
+  },
+  {
+    "english": "Portrait (flipped)"
+  },
+  {
+    "english": "Language changed in every WinRust program.",
+    "french": "La langue a été changée dans tous les programmes WinRust."
+  },
+  {
+    "english": "Only this window switched: %ProgramData%\\WinRust\\lang.txt could not be written. Run the installer as administrator to apply the language everywhere.",
+    "french": "La langue n’a changé que dans cette fenêtre : impossible d’écrire %ProgramData%\\WinRust\\lang.txt. Relancez l’installeur en tant qu’administrateur pour appliquer la langue partout."
+  },
+  {
+    "english": "Off"
+  },
+  {
+    "english": "Low · {} K"
+  },
+  {
+    "english": "Medium · {} K"
+  },
+  {
+    "english": "Strong · {} K"
+  },
+  {
+    "english": "Maximum · {} K"
+  },
+  {
+    "english": "Connected  ·  right click: disconnect, forget"
+  },
+  {
+    "english": "Saved"
+  },
+  {
+    "english": "Enterprise (802.1X)  ·  user name and password"
+  },
+  {
+    "english": "Enterprise with certificates: not supported"
+  },
+  {
+    "english": "Open network"
+  },
+  {
+    "english": "Secured  ·  {}"
+  },
+  {
+    "english": "Connections"
+  },
+  {
+    "english": "Wi-Fi is off by the hardware switch"
+  },
+  {
+    "english": "Windows hides the networks"
+  },
+  {
+    "english": "turn on location for desktop apps"
+  },
+  {
+    "english": "Other network…"
+  },
+  {
+    "english": "Mobile hotspot"
+  },
+  {
+    "english": "Share the internet over Wi-Fi"
+  },
+  {
+    "english": "Hotspot: no internet connection to share"
+  },
+  {
+    "english": "Network name"
+  },
+  {
+    "english": "Network password"
+  },
+  {
+    "english": "Last error"
+  },
+  {
+    "english": "VPN connections"
+  },
+  {
+    "english": "none set up"
+  },
+  {
+    "english": "Connected"
+  },
+  {
+    "english": "Disconnected"
+  },
+  {
+    "english": "Proxy"
+  },
+  {
+    "english": "Use a proxy server"
+  },
+  {
+    "english": "Proxy address"
+  },
+  {
+    "english": "Setup script (PAC)"
+  },
+  {
+    "english": "Displays"
+  },
+  {
+    "english": "Display"
+  },
+  {
+    "english": "Multiple displays"
+  },
+  {
+    "english": "Main display"
+  },
+  {
+    "english": "Selected display"
+  },
+  {
+    "english": "Resolution"
+  },
+  {
+    "english": "Refresh rate"
+  },
+  {
+    "english": "Scale"
+  },
+  {
+    "english": "Orientation"
+  },
+  {
+    "english": "HDR"
+  },
+  {
+    "english": "Colour"
+  },
+  {
+    "english": "Night light"
+  },
+  {
+    "english": "Output"
+  },
+  {
+    "english": "Output device"
+  },
+  {
+    "english": "Volume"
+  },
+  {
+    "english": "Mute"
+  },
+  {
+    "english": "Input"
+  },
+  {
+    "english": "Input device"
+  },
+  {
+    "english": "Microphone"
+  },
+  {
+    "english": "Microphone muted"
+  },
+  {
+    "english": "Volume per app"
+  },
+  {
+    "english": "Apps with sound"
+  },
+  {
+    "english": "none right now"
+  },
+  {
+    "english": "Power"
+  },
+  {
+    "english": "Battery"
+  },
+  {
+    "english": "Power plan"
+  },
+  {
+    "english": "Turn screen off after"
+  },
+  {
+    "english": "Sleep after"
+  },
+  {
+    "english": "Storage"
+  },
+  {
+    "english": "Storage Sense (auto cleanup)"
+  },
+  {
+    "english": "Drive {}:"
+  },
+  {
+    "english": "{} free of {}"
+  },
+  {
+    "english": "Disk cleanup"
+  },
+  {
+    "english": "Temporary files (older than a day)"
+  },
+  {
+    "english": "Recycle Bin"
+  },
+  {
+    "english": "empty"
+  },
+  {
+    "english": "Bluetooth: no adapter"
+  },
+  {
+    "english": "Airplane mode"
+  },
+  {
+    "english": "Paired devices"
+  },
+  {
+    "english": "Devices"
+  },
+  {
+    "english": "none"
+  },
+  {
+    "english": "Paired"
+  },
+  {
+    "english": "Nearby devices"
+  },
+  {
+    "english": "Find devices"
+  },
+  {
+    "english": "searching…"
+  },
+  {
+    "english": "Pair"
+  },
+  {
+    "english": "File transfer"
+  },
+  {
+    "english": "Send files"
+  },
+  {
+    "english": "Receive files"
+  },
+  {
+    "english": "Installed programs: {}"
+  },
+  {
+    "english": "install date"
+  },
+  {
+    "english": "name"
+  },
+  {
+    "english": "Sort by"
+  },
+  {
+    "english": "Not checked yet"
+  },
+  {
+    "english": "Up to date"
+  },
+  {
+    "english": "Updates available: {}"
+  },
+  {
+    "english": "Windows Update"
+  },
+  {
+    "english": "Status",
+    "french": "État"
+  },
+  {
+    "english": "Result"
+  },
+  {
+    "english": "Update",
+    "french": "Mettre à jour"
+  },
+  {
+    "english": "Check for updates"
+  },
+  {
+    "english": "Download and install"
+  },
+  {
+    "english": "needs administrator rights"
+  },
+  {
+    "english": "What programs add to the right-click menu"
+  },
+  {
+    "english": "Takes effect"
+  },
+  {
+    "english": "after the file manager restarts or you sign in again"
+  },
+  {
+    "english": "Sound"
+  },
+  {
+    "english": "Power & storage"
+  },
+  {
+    "english": "Network"
+  },
+  {
+    "english": "Apps"
+  },
+  {
+    "english": "Personalization"
+  },
+  {
+    "english": "Interface language"
+  },
+  {
+    "english": "Desktop background"
+  },
+  {
+    "english": "Choose a picture…"
+  },
+  {
+    "english": "Appearance"
+  },
+  {
+    "english": "Dark theme for apps"
+  },
+  {
+    "english": "Dark theme for the system"
+  },
+  {
+    "english": "Transparency effects"
+  },
+  {
+    "english": "Accent color on title bars"
+  },
+  {
+    "english": "Right-click menu"
+  },
+  {
+    "english": "About"
+  },
+  {
+    "english": "Device"
+  },
+  {
+    "english": "Computer name"
+  },
+  {
+    "english": "Memory"
+  },
+  {
+    "english": "Edition"
+  },
+  {
+    "english": "Version"
+  },
+  {
+    "english": "Build"
+  },
+  {
+    "english": "Connecting…"
+  },
+  {
+    "english": "Click again"
+  },
+  {
+    "english": "Keep this mode? Enter keeps it, Esc or {} s goes back"
+  },
+  {
+    "english": "Hotspot network name (up to 32 bytes)"
+  },
+  {
+    "english": "New hotspot password (8–63 ASCII characters)"
+  },
+  {
+    "english": "Hidden network name"
+  },
+  {
+    "english": "Proxy: host:port (empty: remove)"
+  },
+  {
+    "english": "PAC script address (empty: remove)"
+  },
+  {
+    "english": "User name for \"{}\" (domain\\name)"
+  },
+  {
+    "english": "Password for \"{}\""
+  },
+  {
+    "english": "Password for \"{}\" (empty: open)"
+  },
+  {
+    "english": "Uninstalling \"{}\""
+  },
+  {
+    "english": "Could not start uninstalling \"{}\""
+  },
+  {
+    "english": "VPN \"{}\" disconnected"
+  },
+  {
+    "english": "Connecting to \"{}\"…"
+  },
+  {
+    "english": "VPN \"{}\" connected"
+  },
+  {
+    "english": "Cleaning…"
+  },
+  {
+    "english": "Wallpaper changed"
+  },
+  {
+    "english": "Recycle Bin emptied"
+  },
+  {
+    "english": "Pairing…"
+  },
+  {
+    "english": "The Bluetooth file transfer wizard (fsquirt.exe) was not found"
+  },
+  {
+    "english": "Network name: 1 to 32 bytes"
+  },
+  {
+    "english": "Not a valid address"
+  },
+  {
+    "english": "Password: 8 to 63 ASCII characters"
+  },
+  {
+    "english": "Enter the user name"
+  },
+  {
+    "english": "Disconnect or forget: right click"
+  },
+  {
+    "english": "This network signs in with a certificate: not supported"
+  },
+  {
+    "english": "Connect"
+  },
+  {
+    "english": "Disconnect"
+  },
+  {
+    "english": "Forget network"
+  },
+  {
+    "english": "Could not connect to \"{}\": {}"
+  },
+  {
+    "english": "\"{}\" did not answer in 30 s"
+  },
+  {
+    "english": "Windows did not accept that arrangement"
+  },
+  {
+    "english": "Settings"
+  }
+]

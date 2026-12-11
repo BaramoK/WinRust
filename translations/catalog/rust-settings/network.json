@@ -1,0 +1,101 @@
+[
+  {
+    "english": "Device paired"
+  },
+  {
+    "english": "Already paired"
+  },
+  {
+    "english": "The device refused to pair"
+  },
+  {
+    "english": "This device needs a PIN: pair it in Windows' own settings"
+  },
+  {
+    "english": "Could not pair (code {})"
+  },
+  {
+    "english": "PIN: {}  (compare with the device)"
+  },
+  {
+    "english": "Could not pair: {}"
+  },
+  {
+    "english": "Device removed"
+  },
+  {
+    "english": "Could not remove (code {})"
+  },
+  {
+    "english": "Could not remove: {}"
+  },
+  {
+    "english": "error {}"
+  },
+  {
+    "english": "No internet connection to share"
+  },
+  {
+    "english": "{} Gbps"
+  },
+  {
+    "english": "{} Mbps"
+  },
+  {
+    "english": "Not connected"
+  },
+  {
+    "english": "Internet"
+  },
+  {
+    "english": "No address (DHCP)"
+  },
+  {
+    "english": "No internet"
+  },
+  {
+    "english": "Connected"
+  },
+  {
+    "english": "Description"
+  },
+  {
+    "english": "Gateway"
+  },
+  {
+    "english": "IP assignment"
+  },
+  {
+    "english": "Automatic (DHCP)"
+  },
+  {
+    "english": "Manual"
+  },
+  {
+    "english": "Received / sent"
+  },
+  {
+    "english": "WEP key: 5 or 13 characters (or 10/26 hex digits)"
+  },
+  {
+    "english": "Password: 8 to 63 characters"
+  },
+  {
+    "english": "code {}"
+  },
+  {
+    "english": "No Wi-Fi adapter"
+  },
+  {
+    "english": "Windows refused to save networks (policy)"
+  },
+  {
+    "english": "Profile rejected: {}"
+  },
+  {
+    "english": "Could not start connecting"
+  },
+  {
+    "english": "Could not save the credentials: {}"
+  }
+]

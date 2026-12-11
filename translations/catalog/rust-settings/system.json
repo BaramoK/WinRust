@@ -1,0 +1,74 @@
+[
+  {
+    "english": "System sounds"
+  },
+  {
+    "english": "Built-in display"
+  },
+  {
+    "english": "Display {}"
+  },
+  {
+    "english": "not set"
+  },
+  {
+    "english": "code {}"
+  },
+  {
+    "english": "No saved password: enter it once in Windows' VPN settings"
+  },
+  {
+    "english": "Files deleted: {} ({})"
+  },
+  {
+    "english": "measuring…"
+  },
+  {
+    "english": "Off"
+  },
+  {
+    "english": "No battery"
+  },
+  {
+    "english": "plugged in"
+  },
+  {
+    "english": "on battery"
+  },
+  {
+    "english": "Never"
+  },
+  {
+    "english": "{} min"
+  },
+  {
+    "english": "{} h"
+  },
+  {
+    "english": "Administrator rights are needed"
+  },
+  {
+    "english": "Checking for updates…"
+  },
+  {
+    "english": "You're up to date"
+  },
+  {
+    "english": "Updates found: {}"
+  },
+  {
+    "english": "Could not check: {}"
+  },
+  {
+    "english": "Downloading and installing updates…"
+  },
+  {
+    "english": "Installed. Restart to finish"
+  },
+  {
+    "english": "Updates installed"
+  },
+  {
+    "english": "Could not install: {}"
+  }
+]
