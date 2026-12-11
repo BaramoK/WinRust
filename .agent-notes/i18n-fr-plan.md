@@ -25,8 +25,8 @@ Une tâche de traduction traite un petit lot cohérent, sans charger tout le dé
 | T7 | Traduire topbar | T6 | [x] |
 | T8 | Traduire rtaskmgr — dessin et application | T7 | [x] |
 | T9 | Traduire rtaskmgr — modèle, boost et divers | T8 | [x] |
-| T10 | Traduire rust-settings — principal et réseau | T9 | [ ] |
-| T11 | Traduire rust-settings — système | T10 | [ ] |
+| T10 | Traduire rust-settings — principal et réseau | T9 | [x] |
+| T11 | Traduire rust-settings — système | T10 | [x] |
 | T12 | Traduire rust-search | T11 | [ ] |
 | T13 | Traduire rust-explorer | T12 | [ ] |
 | T14 | Traduire debloat, rs-du et purge | T13 | [ ] |
@@ -237,3 +237,5 @@ Une tâche de traduction traite un petit lot cohérent, sans charger tout le dé
 
 - 2026-11-12 — T8 terminée : traduction de `rtaskmgr-win32/app` (82 entrées) et `draw` (102 entrées). Choix « Speed » → « Vitesse » appliqué ; « Enabled/Disabled » harmonisés avec les autres catalogues sur « Activé/Désactivé ». Vérifications : `i18n_catalog.py --check`, 18 tests Python, aucun champ français vide, dry-run d’injection sans conflit (22 fichiers candidats à ce stade), `git diff --check`. Aucun Rust injecté. Commit `041c5e2` (`feat(i18n): translate rtaskmgr app and drawing catalogs`).
 - 2026-11-12 — T9 terminée : traduction de `rtaskmgr-win32/model` (64 entrées, « État » conservé), `boost` (63) et `divers` (35). Cohérence inter-catalogues rétablie pour « Enabled », « Disabled » et « Normal ». Vérifications : `i18n_catalog.py --check`, 18 tests Python, aucun champ français vide dans les cinq catalogues rtaskmgr, dry-run d’injection sans conflit (30 fichiers candidats), `git diff --check`. Aucun Rust injecté. Commit `e5e8466` (`feat(i18n): translate rtaskmgr model and boost catalogs`).
+- 2026-11-12 — T10 terminée : traduction des 160 entrées jusque-là sans français de `rust-settings/main` et des 33 entrées de `network` ; les 4 traductions déjà présentes dans `main` ont été préservées. Choix harmonisés : « écran », « Éclairage nocturne », « Point d’accès mobile », « Réseau ouvert », « Connecté/Déconnecté » ; débits exprimés en Mbit/s et Gbit/s. Vérifications : `i18n_catalog.py --check`, 18 tests Python, 0 entrée française vide et 0 erreur de placeholders dans les deux catalogues, dry-run sans conflit (35 fichiers Rust candidats), `git diff --check`. Aucun Rust injecté. Commit `e4e85b9` (`feat(i18n): translate rust-settings main and network catalogs`).
+- 2026-11-12 — T11 terminée : traduction des 24 entrées de `rust-settings/system`, avec les unités et placeholders inchangés et la terminologie harmonisée avec T10. Vérifications : `i18n_catalog.py --check`, 18 tests Python, 0 entrée française vide et 0 erreur de placeholders, dry-run sans conflit (40 fichiers Rust candidats), `git diff --check`. Aucun Rust injecté. Commit `fc45f2f` (`feat(i18n): translate rust-settings system catalog`). Après les deux lots : `main` 164/164, `network` 33/33 et `system` 24/24 entrées traduites ; contrôle catalogue global réussi.
