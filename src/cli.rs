@@ -51,7 +51,7 @@ pub(crate) fn cli(args: &[String]) -> i32 {
     if let Some(code) = &lang_arg {
         let l = i18n::Lang::parse(code);
         i18n::set_lang(l);
-        say(&tf!("Язык: {}", "Language: {}", ja: "言語: {}", pt: "Idioma: {}", zh: "语言：{}", fr: "Langue : {}", l.name()));
+        say(&tf!("Язык: {}", "Language: {}", ja: "言語: {}", pt: "Idioma: {}", zh: "语言：{}", fr: "Langue : {}", l.name()));
     }
     let usage = it!("использование: plugin-launcher list | install <плагин>...|all --yes | update <плагин>|all | uninstall <плагин> | rollback --yes | try [минут] [--lang en|ru|ja|pt|zh|cs|fr]", "usage: plugin-launcher list | install <plugin>...|all --yes | update <plugin>|all | uninstall <plugin> | rollback --yes | try [minutes] [--lang en|ru|ja|pt|zh|cs|fr]", ja: "使い方: plugin-launcher list | install <プラグイン>...|all --yes | update <プラグイン>|all | uninstall <プラグイン> | rollback --yes [--lang en|ru|ja|pt|zh|cs|fr]", pt: "uso: plugin-launcher list | install <plugin>...|all --yes | update <plugin>|all | uninstall <plugin> | rollback --yes [--lang en|ru|ja|pt|zh|cs|fr]", zh: "用法：plugin-launcher list | install <插件>...|all --yes | update <插件>|all | uninstall <插件> | rollback --yes [--lang en|ru|ja|pt|zh|cs|fr]");
     let result = match words.as_slice() {
@@ -69,7 +69,7 @@ pub(crate) fn cli(args: &[String]) -> i32 {
                     "all" => idx.extend(ready().filter(|&i| selected_by_default(PLUGINS[i].name, false))),
                     n => match find(n) {
                         Some(i) => idx.push(i),
-                        None => return { say(&tf!("неизвестный плагин: {n}", "unknown plugin: {n}", ja: "不明なプラグイン: {n}", pt: "plugin desconhecido: {n}", zh: "未知插件：{n}", fr: "composant inconnu : {n}")); 2 },
+                        None => return { say(&tf!("неизвестный плагин: {n}", "unknown plugin: {n}", ja: "不明なプラグイン: {n}", pt: "plugin desconhecido: {n}", zh: "未知插件：{n}", fr: "composant inconnu : {n}")); 2 },
                     },
                 }
             }
@@ -92,7 +92,7 @@ pub(crate) fn cli(args: &[String]) -> i32 {
                     Ok(m) => say(&m),
                     Err(e) => {
                         failed = true;
-                        say(&tf!("ошибка: {0}: {1}", "error: {0}: {1}", ja: "エラー: {0}: {1}", pt: "erro: {0}: {1}", zh: "错误：{0}：{1}", fr: "erreur : {0} : {1}", PLUGINS[i].name, e));
+                        say(&tf!("ошибка: {0}: {1}", "error: {0}: {1}", ja: "エラー: {0}: {1}", pt: "erro: {0}: {1}", zh: "错误：{0}：{1}", fr: "erreur : {0} : {1}", PLUGINS[i].name, e));
                     }
                 }
             }
@@ -106,19 +106,19 @@ pub(crate) fn cli(args: &[String]) -> i32 {
                     Ok(m) => say(&m),
                     Err(e) => {
                         failed = true;
-                        say(&tf!("ошибка: {0}: {1}", "error: {0}: {1}", ja: "エラー: {0}: {1}", pt: "erro: {0}: {1}", zh: "错误：{0}：{1}", fr: "erreur : {0} : {1}", PLUGINS[i].name, e));
+                        say(&tf!("ошибка: {0}: {1}", "error: {0}: {1}", ja: "エラー: {0}: {1}", pt: "erro: {0}: {1}", zh: "错误：{0}：{1}", fr: "erreur : {0} : {1}", PLUGINS[i].name, e));
                     }
                 }
             }
             return if failed { 1 } else { 0 };
         }
         ["update", n] => match find(n) {
-            None => return { say(&tf!("неизвестный плагин: {n}", "unknown plugin: {n}", ja: "不明なプラグイン: {n}", pt: "plugin desconhecido: {n}", zh: "未知插件：{n}", fr: "composant inconnu : {n}")); 2 },
+            None => return { say(&tf!("неизвестный плагин: {n}", "unknown plugin: {n}", ja: "不明なプラグイン: {n}", pt: "plugin desconhecido: {n}", zh: "未知插件：{n}", fr: "composant inconnu : {n}")); 2 },
             Some(i) if !(PLUGINS[i].installed)() => return { say(&tf!("{n} не установлен (используйте install)", "{n} is not installed (use install)", ja: "{n} はインストールされていません (install を使用してください)", pt: "{n} não está instalado (use install)", zh: "{n} 未安装（请使用 install）", fr: "{n} n’est pas installé (utilisez install)")); 2 },
             Some(i) => install_plugin(i),
         },
         ["uninstall", n] => match find(n) {
-            None => return { say(&tf!("неизвестный плагин: {n}", "unknown plugin: {n}", ja: "不明なプラグイン: {n}", pt: "plugin desconhecido: {n}", zh: "未知插件：{n}", fr: "composant inconnu : {n}")); 2 },
+            None => return { say(&tf!("неизвестный плагин: {n}", "unknown plugin: {n}", ja: "不明なプラグイン: {n}", pt: "plugin desconhecido: {n}", zh: "未知插件：{n}", fr: "composant inconnu : {n}")); 2 },
             Some(i) if !(PLUGINS[i].installed)() => return { say(&tf!("{n} не установлен", "{n} is not installed", ja: "{n} はインストールされていません", pt: "{n} não está instalado", zh: "{n} 未安装", fr: "{n} n’est pas installé")); 0 },
             Some(i) => uninstall_plugin(i),
         },
@@ -133,6 +133,6 @@ pub(crate) fn cli(args: &[String]) -> i32 {
     };
     match result {
         Ok(m) => { say(&m); 0 }
-        Err(e) => { say(&tf!("ошибка: {e}", "error: {e}", ja: "エラー: {e}", pt: "erro: {e}", zh: "错误：{e}", fr: "erreur : {e}")); 1 }
+        Err(e) => { say(&tf!("ошибка: {e}", "error: {e}", ja: "エラー: {e}", pt: "erro: {e}", zh: "错误：{e}", fr: "erreur : {e}")); 1 }
     }
 }

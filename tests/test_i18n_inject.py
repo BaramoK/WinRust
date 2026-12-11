@@ -25,6 +25,18 @@ class InjectionTests(unittest.TestCase):
             self.assertIn('fr: "Oui"', updated)
             self.assertEqual(update_sources(root, mapping, translations), ([], []))
 
+    def test_existing_typography_only_difference_is_synchronized_without_conflict(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "src.rs"
+            source.write_text('t!("Vraiment ?", "Really?", fr: "Vraiment ?");\n', encoding="utf-8")
+            translations = {"sample/ui": {"Really?": "Vraiment\u00a0?"}}
+            changes, conflicts = update_sources(root, {"sample/ui": [source]}, translations)
+            self.assertEqual(conflicts, [])
+            self.assertEqual(len(changes), 1)
+            self.assertIn('fr: "Vraiment\u00a0?"', source.read_text(encoding="utf-8"))
+            self.assertEqual(update_sources(root, {"sample/ui": [source]}, translations), ([], []))
+
     def test_existing_conflict_is_reported_preserved_and_forceable(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -43,6 +55,16 @@ class InjectionTests(unittest.TestCase):
             self.assertEqual(len(changes), 1)
             self.assertIn('fr: "Oui"', source.read_text(encoding="utf-8"))
 
+    def test_installer_typography_sync_preserves_blank_lines(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "src" / "installer_fr.rs"
+            source.parent.mkdir()
+            original = 'pub(crate) fn translate(english: &str) -> Option<&\'static str> {\n    Some(match english {\n        "Really?" => "Vraiment ?",\n\n        _ => return None,\n    })\n}\n'
+            source.write_text(original, encoding="utf-8")
+            update_sources(root, {}, {"installer/ui": {"Really?": "Vraiment\u00a0?"}})
+            self.assertIn('\n\n        _ => return None,', source.read_text(encoding="utf-8"))
+
     def test_formatted_macro_translation_is_inserted_before_format_arguments(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -55,6 +77,17 @@ class InjectionTests(unittest.TestCase):
             self.assertEqual(conflicts, [])
             self.assertEqual(len(changes), 1)
             self.assertIn('pt: "{} un.", fr: "{} unités", count', source.read_text(encoding="utf-8"))
+
+    def test_installer_typography_synchronization_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "src" / "installer_fr.rs"
+            source.parent.mkdir()
+            source.write_text('pub(crate) fn translate(english: &str) -> Option<&\'static str> {\n    Some(match english {\n        "Really?" => "Vraiment ?",\n        _ => return None,\n    })\n}\n', encoding="utf-8")
+            mapping = {}
+            translations = {"installer/ui": {"Really?": "Vraiment\u00a0?"}}
+            self.assertEqual(update_sources(root, mapping, translations), ([str(source)], []))
+            self.assertEqual(update_sources(root, mapping, translations), ([], []))
 
     def test_installer_translations_are_added_to_match_arms(self):
         with tempfile.TemporaryDirectory() as directory:

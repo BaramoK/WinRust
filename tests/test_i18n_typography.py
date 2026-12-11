@@ -13,6 +13,31 @@ class FrenchTypographyTests(unittest.TestCase):
             'Oui\u00a0: non\u00a0; quoi\u00a0! où\u00a0? «\u00a0test\u00a0» à 50\u00a0% et %VAR%',
         )
 
+    def test_preserves_debug_format_selector_punctuation(self):
+        self.assertEqual(
+            normalize_french_typography("erreur : {e:?}"),
+            "erreur\u00a0: {e:?}",
+        )
+        self.assertEqual(
+            normalize_french_typography("erreur : {e : ?}"),
+            "erreur\u00a0: {e:?}",
+        )
+    def test_normalizes_catalog_preserving_debug_format_selector(self):
+        with tempfile.TemporaryDirectory() as directory:
+            catalog = Path(directory) / "catalog.json"
+            catalog.write_text(json.dumps([{
+                "english": "cannot save: {e:?}",
+                "french": "impossible d’enregistrer : {e : ?}",
+            }]), encoding="utf-8")
+            normalize_catalogs([catalog])
+            self.assertEqual(
+                json.loads(catalog.read_text(encoding="utf-8"))[0]["french"],
+                "impossible d’enregistrer\u00a0: {e:?}",
+            )
+
+
+
+
     def test_preserves_format_specifiers_and_times(self):
         self.assertEqual(
             normalize_french_typography('service {0:<18} à 12:00'),

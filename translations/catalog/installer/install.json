@@ -61,7 +61,7 @@
   },
   {
     "english": "cannot save the old value: {e:?}",
-    "french": "impossible d’enregistrer l’ancienne valeur : {e : ?}"
+    "french": "impossible d’enregistrer l’ancienne valeur : {e:?}"
   },
   {
     "english": "service {name}: unknown start type",

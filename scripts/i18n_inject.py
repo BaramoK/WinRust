@@ -14,6 +14,7 @@ if not __package__:
 
 from scripts.i18n_catalog import _literal, _split_arguments, check_catalogs, source_mapping
 from scripts.i18n_placeholders import validate_placeholders
+from scripts.i18n_typography import normalize_french_typography
 
 
 def _calls(source: str) -> Iterable[tuple[str, list[tuple[int, int, str]]]]:
@@ -77,7 +78,7 @@ def _inject_macro(source: str, translations: dict[str, str], path: Path, force: 
         english = _literal(args[1][2])
         if not english or english not in translations:
             continue
-        french = translations[english]
+        french = normalize_french_typography(translations[english])
         try:
             validate_placeholders(english, french)
         except ValueError as exc:
@@ -86,6 +87,10 @@ def _inject_macro(source: str, translations: dict[str, str], path: Path, force: 
         if fr_index is not None:
             old = _literal(re.sub(r"^fr\s*:\s*", "", args[fr_index][2]))
             if old == french:
+                continue
+            if normalize_french_typography(old) == french:
+                begin, end, _ = args[fr_index]
+                edits.append((begin, end, f"fr: {_rust_string(french)}"))
                 continue
             conflicts.append(f"{path}: existing fr differs for {english!r}: {old!r} != {french!r}")
             if force:
@@ -108,7 +113,7 @@ def _inject_macro(source: str, translations: dict[str, str], path: Path, force: 
 def _inject_installer(source: str, translations: dict[str, str], path: Path, force: bool) -> tuple[str, list[str]]:
     conflicts: list[str] = []
     edits: list[tuple[int, int, str]] = []
-    pattern = re.compile(r'^\s*"((?:\\.|[^"\\])+)"\s*=>\s*"((?:\\.|[^"\\])+)"\s*,', re.M)
+    pattern = re.compile(r'^[ \t]*"((?:\\.|[^"\\])+)"[ \t]*=>[ \t]*"((?:\\.|[^"\\])+)"[ \t]*,', re.M)
     existing: dict[str, tuple[str, int, int]] = {}
     for match in pattern.finditer(source):
         english = _literal(f'"{match.group(1)}"')
@@ -119,6 +124,9 @@ def _inject_installer(source: str, translations: dict[str, str], path: Path, for
         if english in existing:
             old, start, end = existing[english]
             if old == french:
+                continue
+            if normalize_french_typography(old) == french:
+                edits.append((start, end, f"        {_rust_string(english)} => {_rust_string(french)},"))
                 continue
             conflicts.append(f"{path}: existing installer translation differs for {english!r}: {old!r} != {french!r}")
             if force:

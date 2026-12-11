@@ -27,6 +27,7 @@ def normalize_french_typography(text: str) -> str:
         return f"\x00{len(protected) - 1}\x00"
 
     text = _PERCENT_TOKEN.sub(protect, text)
+    text = re.sub(r"\{([A-Za-z_][A-Za-z0-9_]*)\s*:\s*([?])\}", r"{\1:\2}", text)
     technical: list[str] = []
 
     def protect_technical(match: re.Match[str]) -> str:
