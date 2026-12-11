@@ -1,179 +1,238 @@
 [
   {
-    "english": "Today"
+    "english": "Today",
+    "french": "Aujourd’hui"
   },
   {
-    "english": "Yesterday"
+    "english": "Yesterday",
+    "french": "Hier"
   },
   {
-    "english": "Earlier this week"
+    "english": "Earlier this week",
+    "french": "Plus tôt cette semaine"
   },
   {
-    "english": "Last week"
+    "english": "Last week",
+    "french": "La semaine dernière"
   },
   {
-    "english": "Earlier this month"
+    "english": "Earlier this month",
+    "french": "Plus tôt ce mois-ci"
   },
   {
-    "english": "Last month"
+    "english": "Last month",
+    "french": "Le mois dernier"
   },
   {
-    "english": "Earlier this year"
+    "english": "Earlier this year",
+    "french": "Plus tôt cette année"
   },
   {
-    "english": "A long time ago"
+    "english": "A long time ago",
+    "french": "Il y a longtemps"
   },
   {
-    "english": "File folder"
+    "english": "File folder",
+    "french": "Dossier"
   },
   {
-    "english": "{} file"
+    "english": "{} file",
+    "french": "{} fichier"
   },
   {
-    "english": "File"
+    "english": "File",
+    "french": "Fichier"
   },
   {
-    "english": "Open"
+    "english": "Open",
+    "french": "Ouvrir"
   },
   {
-    "english": "Copy"
+    "english": "Copy",
+    "french": "Copie"
   },
   {
-    "english": "Extract here"
+    "english": "Extract here",
+    "french": "Extraire ici"
   },
   {
-    "english": "Open cmd as administrator"
+    "english": "Open cmd as administrator",
+    "french": "Ouvrir l’invite de commandes en tant qu’administrateur"
   },
   {
-    "english": "Open PowerShell as administrator"
+    "english": "Open PowerShell as administrator",
+    "french": "Ouvrir PowerShell en tant qu’administrateur"
   },
   {
-    "english": "Open in Terminal"
+    "english": "Open in Terminal",
+    "french": "Ouvrir dans le terminal"
   },
   {
-    "english": "Open in VS Code"
+    "english": "Open in VS Code",
+    "french": "Ouvrir dans VS Code"
   },
   {
-    "english": "Open cmd here"
+    "english": "Open cmd here",
+    "french": "Ouvrir l’invite de commandes ici"
   },
   {
-    "english": "Compress to ZIP"
+    "english": "Compress to ZIP",
+    "french": "Compresser en ZIP"
   },
   {
-    "english": "Rename"
+    "english": "Rename",
+    "french": "Renommer"
   },
   {
-    "english": "Unpin from Quick access"
+    "english": "Unpin from Quick access",
+    "french": "Désépingler de l’accès rapide"
   },
   {
-    "english": "Pin to Quick access"
+    "english": "Pin to Quick access",
+    "french": "Épingler à l’accès rapide"
   },
   {
-    "english": "New folder"
+    "english": "New folder",
+    "french": "Nouveau dossier"
   },
   {
-    "english": "New text file"
+    "english": "New text file",
+    "french": "Nouveau fichier texte"
   },
   {
-    "english": "Paste"
+    "english": "Paste",
+    "french": "Coller"
   },
   {
-    "english": "Name"
+    "english": "Name",
+    "french": "Nom"
   },
   {
-    "english": "Date modified"
+    "english": "Date modified",
+    "french": "Date de modification"
   },
   {
-    "english": "Type"
+    "english": "Type",
+    "french": "Type"
   },
   {
-    "english": "Size"
+    "english": "Size",
+    "french": "Taille"
   },
   {
-    "english": "Ascending"
+    "english": "Ascending",
+    "french": "Croissant"
   },
   {
-    "english": "Descending"
+    "english": "Descending",
+    "french": "Décroissant"
   },
   {
-    "english": "Folders first"
+    "english": "Folders first",
+    "french": "Dossiers en premier"
   },
   {
-    "english": "Sort by"
+    "english": "Sort by",
+    "french": "Trier par"
   },
   {
-    "english": "Preview on hover"
+    "english": "Preview on hover",
+    "french": "Aperçu au survol"
   },
   {
-    "english": "Hidden items"
+    "english": "Hidden items",
+    "french": "Éléments masqués"
   },
   {
-    "english": "Group by date"
+    "english": "Group by date",
+    "french": "Grouper par date"
   },
   {
-    "english": "All folders in one window"
+    "english": "All folders in one window",
+    "french": "Tous les dossiers dans une seule fenêtre"
   },
   {
-    "english": "Sort icons by name"
+    "english": "Sort icons by name",
+    "french": "Trier les icônes par nom"
   },
   {
-    "english": "Sort icons by date"
+    "english": "Sort icons by date",
+    "french": "Trier les icônes par date"
   },
   {
-    "english": "Sort icons by size"
+    "english": "Sort icons by size",
+    "french": "Trier les icônes par taille"
   },
   {
-    "english": "Arrange icons"
+    "english": "Arrange icons",
+    "french": "Organiser les icônes"
   },
   {
-    "english": "Desktop size (icons and text)"
+    "english": "Desktop size (icons and text)",
+    "french": "Taille du bureau (icônes et texte)"
   },
   {
-    "english": "Large icons"
+    "english": "Large icons",
+    "french": "Grandes icônes"
   },
   {
-    "english": "Small icons"
+    "english": "Small icons",
+    "french": "Petites icônes"
   },
   {
-    "english": "Show desktop icons"
+    "english": "Show desktop icons",
+    "french": "Afficher les icônes du bureau"
   },
   {
-    "english": "Hide desktop icons"
+    "english": "Hide desktop icons",
+    "french": "Masquer les icônes du bureau"
   },
   {
-    "english": "Display settings"
+    "english": "Display settings",
+    "french": "Paramètres d’affichage"
   },
   {
-    "english": "Personalize"
+    "english": "Personalize",
+    "french": "Personnaliser"
   },
   {
-    "english": "Refresh"
+    "english": "Refresh",
+    "french": "Actualiser"
   },
   {
-    "english": "Disk usage (WinRust Disk)"
+    "english": "Disk usage (WinRust Disk)",
+    "french": "Utilisation du disque (WinRust Disk)"
   },
   {
-    "english": "Properties"
+    "english": "Properties",
+    "french": "Propriétés"
   },
   {
-    "english": "New text document.txt"
+    "english": "New text document.txt",
+    "french": "Nouveau document texte.txt"
   },
   {
-    "english": "Recycle Bin"
+    "english": "Recycle Bin",
+    "french": "Corbeille"
   },
   {
-    "english": " for “{}”"
+    "english": " for “{}”",
+    "french": " pour « {} »"
   },
   {
-    "english": ", stopped early: narrow the search"
+    "english": ", stopped early: narrow the search",
+    "french": ", arrêtée prématurément : affinez la recherche"
   },
   {
-    "english": " in this folder"
+    "english": " in this folder",
+    "french": " dans ce dossier"
   },
   {
-    "english": "search: {} - nothing{}{}"
+    "english": "search: {} - nothing{}{}",
+    "french": "recherche : {} — aucun résultat{}{}"
   },
   {
-    "english": "search: {} - {} hits{}{}"
+    "english": "search: {} - {} hits{}{}",
+    "french": "recherche : {} — {} résultats{}{}"
   }
 ]

@@ -1,68 +1,90 @@
 [
   {
-    "english": "Today, {}"
+    "english": "Today, {}",
+    "french": "Aujourd’hui, {}"
   },
   {
-    "english": "Yesterday, {}"
+    "english": "Yesterday, {}",
+    "french": "Hier, {}"
   },
   {
-    "english": "Nothing found"
+    "english": "Nothing found",
+    "french": "Aucun résultat"
   },
   {
-    "english": "This folder is empty"
+    "english": "This folder is empty",
+    "french": "Ce dossier est vide"
   },
   {
-    "english": "{} selected"
+    "english": "{} selected",
+    "french": "{} élément(s) sélectionné(s)"
   },
   {
-    "english": "Name"
+    "english": "Name",
+    "french": "Nom"
   },
   {
-    "english": "Date"
+    "english": "Date",
+    "french": "Date"
   },
   {
-    "english": "Type"
+    "english": "Type",
+    "french": "Type"
   },
   {
-    "english": "Size"
+    "english": "Size",
+    "french": "Taille"
   },
   {
-    "english": "Unpin from Quick access"
+    "english": "Unpin from Quick access",
+    "french": "Désépingler de l’accès rapide"
   },
   {
-    "english": "Quick access"
+    "english": "Quick access",
+    "french": "Accès rapide"
   },
   {
-    "english": "Home"
+    "english": "Home",
+    "french": "Accueil"
   },
   {
-    "english": "Desktop"
+    "english": "Desktop",
+    "french": "Bureau"
   },
   {
-    "english": "Downloads"
+    "english": "Downloads",
+    "french": "Téléchargements"
   },
   {
-    "english": "Documents"
+    "english": "Documents",
+    "french": "Documents"
   },
   {
-    "english": "Pictures"
+    "english": "Pictures",
+    "french": "Images"
   },
   {
-    "english": "Music"
+    "english": "Music",
+    "french": "Musique"
   },
   {
-    "english": "Videos"
+    "english": "Videos",
+    "french": "Vidéos"
   },
   {
-    "english": "Recycle Bin"
+    "english": "Recycle Bin",
+    "french": "Corbeille"
   },
   {
-    "english": "This PC"
+    "english": "This PC",
+    "french": "Ce PC"
   },
   {
-    "english": "Network Drive ({}:)"
+    "english": "Network Drive ({}:)",
+    "french": "Lecteur réseau ({}:)"
   },
   {
-    "english": "Local Disk"
+    "english": "Local Disk",
+    "french": "Disque local"
   }
 ]

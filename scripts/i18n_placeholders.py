@@ -26,6 +26,9 @@ def _placeholders(text: str) -> Counter[str]:
         if end < 0 or "{" in text[i + 1:end]:
             raise ValueError(f"placeholder syntax has unmatched or nested opening brace in {text!r}")
         field = text[i + 1:end].split("!", 1)[0].split(":", 1)[0].strip()
+        if field == "...":
+            i = end + 1
+            continue
         if field and not (field.isdecimal() or field.isidentifier()):
             raise ValueError(f"placeholder syntax has invalid selector {{{field}}} in {text!r}")
         result[field] += 1

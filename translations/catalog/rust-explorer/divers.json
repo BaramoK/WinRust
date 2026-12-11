@@ -1,104 +1,138 @@
 [
   {
-    "english": "{} of {} files"
+    "english": "{} of {} files",
+    "french": "{} sur {} fichiers"
   },
   {
-    "english": "{} of {} ({}%)  ·  {}/s"
+    "english": "{} of {} ({}%)  ·  {}/s",
+    "french": "{} sur {} ({} %)  ·  {}/s"
   },
   {
-    "english": "Moving"
+    "english": "Moving",
+    "french": "Déplacement"
   },
   {
-    "english": "Copying"
+    "english": "Copying",
+    "french": "Copie"
   },
   {
-    "english": "Packing {}"
+    "english": "Packing {}",
+    "french": "Création de l’archive {}"
   },
   {
-    "english": "Cancelled"
+    "english": "Cancelled",
+    "french": "Annulé"
   },
   {
-    "english": "Extracting {}"
+    "english": "Extracting {}",
+    "french": "Extraction de {}"
   },
   {
-    "english": "&Shut down"
+    "english": "&Shut down",
+    "french": "&Arrêter"
   },
   {
-    "english": "&Restart"
+    "english": "&Restart",
+    "french": "&Redémarrer"
   },
   {
-    "english": "S&leep"
+    "english": "S&leep",
+    "french": "Mi&se en veille"
   },
   {
-    "english": "Sign &out"
+    "english": "Sign &out",
+    "french": "Se dé&connecter"
   },
   {
-    "english": "Shut Down Windows"
+    "english": "Shut Down Windows",
+    "french": "Arrêter Windows"
   },
   {
-    "english": "What do you want the computer to do?"
+    "english": "What do you want the computer to do?",
+    "french": "Que voulez-vous faire avec l’ordinateur ?"
   },
   {
-    "english": "That did not work."
+    "english": "That did not work.",
+    "french": "Cette opération a échoué."
   },
   {
-    "english": "Recycle Bin"
+    "english": "Recycle Bin",
+    "french": "Corbeille"
   },
   {
-    "english": "Restore"
+    "english": "Restore",
+    "french": "Restaurer"
   },
   {
-    "english": "Delete"
+    "english": "Delete",
+    "french": "Supprimer"
   },
   {
-    "english": "Restore found"
+    "english": "Restore found",
+    "french": "Restaurer les éléments trouvés"
   },
   {
-    "english": "Restore all"
+    "english": "Restore all",
+    "french": "Tout restaurer"
   },
   {
-    "english": "Empty Recycle Bin"
+    "english": "Empty Recycle Bin",
+    "french": "Vider la Corbeille"
   },
   {
-    "english": "Empty"
+    "english": "Empty",
+    "french": "Vider"
   },
   {
-    "english": "{} of {} items"
+    "english": "{} of {} items",
+    "french": "{} sur {} éléments"
   },
   {
-    "english": "{} items · {}"
+    "english": "{} items · {}",
+    "french": "{} éléments · {}"
   },
   {
-    "english": "The Recycle Bin is empty"
+    "english": "The Recycle Bin is empty",
+    "french": "La Corbeille est vide"
   },
   {
-    "english": "Nothing found"
+    "english": "Nothing found",
+    "french": "Aucun résultat"
   },
   {
-    "english": "Name"
+    "english": "Name",
+    "french": "Nom"
   },
   {
-    "english": "Deleted from"
+    "english": "Deleted from",
+    "french": "Supprimé de"
   },
   {
-    "english": "Deleted"
+    "english": "Deleted",
+    "french": "Supprimé"
   },
   {
-    "english": "Size"
+    "english": "Size",
+    "french": "Taille"
   },
   {
-    "english": "Search the Recycle Bin"
+    "english": "Search the Recycle Bin",
+    "french": "Rechercher dans la Corbeille"
   },
   {
-    "english": "Restore all {} item(s) to where they were?"
+    "english": "Restore all {} item(s) to where they were?",
+    "french": "Restaurer les {} élément(s) à leur emplacement d’origine ?"
   },
   {
-    "english": "Delete {} item(s) permanently? This cannot be undone."
+    "english": "Delete {} item(s) permanently? This cannot be undone.",
+    "french": "Supprimer définitivement {} élément(s) ? Cette action est irréversible."
   },
   {
-    "english": "Empty the Recycle Bin ({} item(s))? This cannot be undone."
+    "english": "Empty the Recycle Bin ({} item(s))? This cannot be undone.",
+    "french": "Vider la Corbeille ({} élément(s)) ? Cette action est irréversible."
   },
   {
-    "english": "Delete permanently"
+    "english": "Delete permanently",
+    "french": "Supprimer définitivement"
   }
 ]

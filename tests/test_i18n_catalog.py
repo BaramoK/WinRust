@@ -65,6 +65,12 @@ class PlaceholderTests(unittest.TestCase):
     def test_validation_ignores_escaped_rust_format_braces(self):
         self.assertIsNone(validate_placeholders("{{value}}: {count}", "{{valeur}} : {count}"))
 
+    def test_validation_ignores_literal_ellipsis_code_block(self):
+        self.assertIsNone(validate_placeholders(
+            "every 5.min { ... }",
+            "every 5.min { ... }",
+        ))
+
 
 class SplitCatalogTests(unittest.TestCase):
     def test_extract_catalogs_routes_sources_to_explicit_component_domains(self):
