@@ -276,7 +276,7 @@ unsafe fn rows(s: usize) -> Vec<Row> {
             };
             let align = [(false, t!("По центру, как в Windows 11", "Centered, like Windows 11", ja: "中央 (Windows 11 風)", pt: "No centro, como no Windows 11", zh: "居中，如同 Windows 11", fr: "Centré, comme dans Windows 11").to_string()), (true, t!("Слева, как в Windows 10", "On the left, like Windows 10", ja: "左 (Windows 10 風)", pt: "À esquerda, como no Windows 10", zh: "靠左，如同 Windows 10", fr: "À gauche, comme dans Windows 10").to_string())];
             let start = [(false, t!("Вместе с кнопками программ", "With the app buttons", ja: "アプリのボタンと一緒", pt: "Junto com os botões dos aplicativos", zh: "与应用按钮在一起", fr: "Avec les boutons des applications").to_string()), (true, t!("Отдельно, в самом углу", "On its own, in the corner", ja: "単独で隅に配置", pt: "Sozinho, no canto", zh: "单独放在角落", fr: "À part, dans le coin").to_string())];
-            vec![
+            let mut rows = vec![
                 head(t!("Где стоят", "Where they sit", ja: "配置", pt: "Onde ficam", zh: "位置", fr: "Leur position")),
                 choice(t!("Кнопки программ", "App buttons", ja: "アプリのボタン", pt: "Botões dos aplicativos", zh: "应用按钮", fr: "Boutons des applications"), &align, st::align_left(), |on| {
                     st::set_align_left(on);
@@ -292,6 +292,12 @@ unsafe fn rows(s: usize) -> Vec<Row> {
                 toggle(t!("Широкое поле поиска", "Wide search field", ja: "幅の広い検索ボックス", pt: "Campo de pesquisa largo", zh: "宽搜索框", fr: "Champ de recherche large"), crate::opt(Opt::SearchPill) != 0, tb(|| flip(Opt::SearchPill))),
                 toggle(t!("Представление задач", "Task View", ja: "タスク ビュー", pt: "Visão de Tarefas", zh: "任务视图", fr: "Affichage des tâches"), crate::opt(Opt::NoTaskView) == 0, tb(|| flip(Opt::NoTaskView))),
                 toggle(t!("Кнопки перезагрузки и выключения", "Restart and shut down buttons", ja: "再起動とシャットダウンのボタン", pt: "Botões de reiniciar e desligar", zh: "重启和关机按钮", fr: "Boutons Redémarrer et Arrêter"), crate::power_shown(), tb(|| crate::set_power_shown(!crate::power_shown()))),
+                toggle(t!("Приложения в меню Пуск", "Pinned apps in Start", ja: "スタートのピン留めアプリ", pt: "Apps fixados no Iniciar", zh: "开始菜单中的固定应用", fr: "Applications épinglées dans Démarrer"), crate::start_layout::pins_enabled(crate::opt(Opt::NoPins) != 0), || {
+                    flip(Opt::NoPins);
+                    fly::set_pins_enabled(crate::opt(Opt::NoPins) == 0);
+                    fly::start_layout_changed();
+                    relook(false);
+                }),
                 toggle(t!("Баннер магазина модов в Пуске", "Mod store banner in Start", ja: "スタートの MOD ストア バナー", pt: "Faixa da loja de mods no Iniciar", zh: "开始菜单里的模组商店横幅", fr: "Bannière de la boutique de mods dans Démarrer"), crate::opt(Opt::NoStore) == 0, tb(|| flip(Opt::NoStore))),
                 toggle(t!("Сенсорная клавиатура", "Touch keyboard", ja: "タッチ キーボード", pt: "Teclado virtual", zh: "触摸键盘", fr: "Clavier tactile"), crate::opt(Opt::Keyboard) != 0, tb(|| flip(Opt::Keyboard))),
                 // this window stays one right click on the bar away
@@ -305,7 +311,28 @@ unsafe fn rows(s: usize) -> Vec<Row> {
                     flip(Opt::MemWidget);
                     crate::widgets::poll();
                 })),
-            ]
+            ];
+            if crate::start_layout::pins_enabled(crate::opt(Opt::NoPins) != 0) {
+                rows.push(head(t!("Макет меню Пуск", "Start layout", ja: "スタートのレイアウト", pt: "Layout do Iniciar", zh: "开始菜单布局", fr: "Disposition de Démarrer")));
+                rows.push(choice(t!("Размер плиток Пуска", "Start tile size", ja: "スタート タイルのサイズ", pt: "Tamanho dos blocos do Iniciar", zh: "开始菜单磁贴大小", fr: "Taille des vignettes de Démarrer"), &[
+                    (1u32, t!("Petites vignettes", "Small tiles", ja: "小さいタイル", pt: "Blocos pequenos", zh: "小磁贴", fr: "Petites vignettes").to_string()),
+                    (2u32, t!("Vignettes moyennes", "Medium tiles", ja: "中サイズのタイル", pt: "Blocos médios", zh: "中磁贴", fr: "Vignettes moyennes").to_string()),
+                    (3u32, t!("Grandes vignettes", "Large tiles", ja: "大きいタイル", pt: "Blocos grandes", zh: "大磁贴", fr: "Grandes vignettes").to_string()),
+                ], match crate::opt(Opt::PinSize) { 1 => 1, 3 => 3, _ => 2 }, |v| {
+                    crate::set_opt(Opt::PinSize, if v == 2 { 0 } else { v });
+                    fly::start_layout_changed();
+                    relook(false);
+                }));
+                rows.push(choice(t!("Макет A/B панели", "A/B panel layout", ja: "A/B パネル レイアウト", pt: "Layout A/B do painel", zh: "A/B 面板布局", fr: "Disposition A/B du panneau"), &[
+                    (false, t!("A — compact", "A — compact", ja: "A — コンパクト", pt: "A — compacto", zh: "A — 紧凑", fr: "A — compact").to_string()),
+                    (true, t!("B — large", "B — wide", ja: "B — ワイド", pt: "B — amplo", zh: "B — 宽屏", fr: "B — large").to_string()),
+                ], crate::opt(Opt::StartWide) != 0, |wide| {
+                    crate::set_opt(Opt::StartWide, wide as u32);
+                    fly::start_layout_changed();
+                    relook(false);
+                }));
+            }
+            rows
         }
         4 => vec![
             head(t!("Окна", "Windows", ja: "ウィンドウ", pt: "Janelas", zh: "窗口", fr: "Fenêtres")),

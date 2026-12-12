@@ -264,6 +264,10 @@
     "french": "Boutons Redémarrer et Arrêter"
   },
   {
+    "english": "Pinned apps in Start",
+    "french": "Applications épinglées dans Démarrer"
+  },
+  {
     "english": "Mod store banner in Start",
     "french": "Bannière de la boutique de mods dans Démarrer"
   },
@@ -290,6 +294,38 @@
   {
     "english": "Memory in use",
     "french": "Mémoire utilisée"
+  },
+  {
+    "english": "Start layout",
+    "french": "Disposition de Démarrer"
+  },
+  {
+    "english": "Start tile size",
+    "french": "Taille des vignettes de Démarrer"
+  },
+  {
+    "english": "Small tiles",
+    "french": "Petites vignettes"
+  },
+  {
+    "english": "Medium tiles",
+    "french": "Vignettes moyennes"
+  },
+  {
+    "english": "Large tiles",
+    "french": "Grandes vignettes"
+  },
+  {
+    "english": "A/B panel layout",
+    "french": "Disposition A/B du panneau"
+  },
+  {
+    "english": "A — compact",
+    "french": "A — compact"
+  },
+  {
+    "english": "B — wide",
+    "french": "B — large"
   },
   {
     "english": "Windows",
