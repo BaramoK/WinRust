@@ -80,6 +80,18 @@
     "french": "{} Ko"
   },
   {
+    "english": "{} Kbps",
+    "french": "{} Kbps"
+  },
+  {
+    "english": "{} Mbps",
+    "french": "{} Mbit/s"
+  },
+  {
+    "english": "{} Gbps",
+    "french": "{} Gbit/s"
+  },
+  {
     "english": "Virtual adapter",
     "french": "Adaptateur virtuel"
   },
@@ -312,16 +324,12 @@
     "french": "Fichier d’échange :"
   },
   {
-    "english": "S: {} R: {} Kbps",
-    "french": "É : {} R : {} Kbps"
+    "english": "S: {} R: {}",
+    "french": "E : {} R : {}"
   },
   {
     "english": "Throughput",
     "french": "Débit"
-  },
-  {
-    "english": "{} Kbps",
-    "french": "{} Kbps"
   },
   {
     "english": "Send",

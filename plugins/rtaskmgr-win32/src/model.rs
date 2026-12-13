@@ -90,7 +90,7 @@ pub fn columns(p: Page) -> Vec<Col> {
             mcol(t!("Сеть", "Network", ja: "ネットワーク", pt: "Rede", zh: "网络", fr: "Réseau"), Net),
             mcol("GPU", Gpu),
         ],
-        Page::Details => vec![col(t!("Имя", "Name", ja: "名前", pt: "Nome", zh: "名称", fr: "Nom"), 220.0, Left), col("PID", 70.0, Right), col(t!("Состояние", "Status", ja: "状態", pt: "Status", zh: "状态", fr: "État"), 100.0, Left), col(t!("ЦП", "CPU", ja: "CPU", pt: "CPU", zh: "CPU", fr: "Processeur"), 70.0, Right), col(t!("Память", "Memory", ja: "メモリ", pt: "Memória", zh: "内存", fr: "Mémoire"), 110.0, Right), col(t!("Диск", "Disk", ja: "ディスク", pt: "Disco", zh: "磁盘", fr: "Disque"), 100.0, Right), col(t!("Командная строка", "Command line", ja: "コマンド ライン", pt: "Linha de comando", zh: "命令行", fr: "Ligne de commande"), 0.0, Left)],
+        Page::Details => vec![col(t!("Имя", "Name", ja: "名前", pt: "Nome", zh: "名称", fr: "Nom"), 220.0, Left), col("PID", 70.0, Right), col(t!("Состояние", "Status", ja: "状態", pt: "Status", zh: "状态", fr: "État"), 100.0, Left), col(t!("ЦП", "CPU", ja: "CPU", pt: "CPU", zh: "CPU", fr: "Processeur"), 70.0, Right), col(t!("Память", "Memory", ja: "メモリ", pt: "Memória", zh: "内存", fr: "Mémoire"), 110.0, Right), col(t!("Выделено", "Commit size", ja: "コミット サイズ", pt: "Tamanho da confirmação", zh: "提交大小", fr: "Taille de validation"), 110.0, Right), col(t!("Диск", "Disk", ja: "ディスク", pt: "Disco", zh: "磁盘", fr: "Disque"), 100.0, Right), col(t!("Командная строка", "Command line", ja: "コマンド ライン", pt: "Linha de comando", zh: "命令行", fr: "Ligne de commande"), 0.0, Left)],
         Page::Services => vec![col(t!("Имя", "Name", ja: "名前", pt: "Nome", zh: "名称", fr: "Nom"), 200.0, Left), col("PID", 70.0, Right), col(t!("Описание", "Description", ja: "説明", pt: "Descrição", zh: "描述", fr: "Description"), 360.0, Left), col(t!("Состояние", "Status", ja: "状態", pt: "Status", zh: "状态", fr: "État"), 110.0, Left)],
         Page::Startup => vec![col(t!("Имя", "Name", ja: "名前", pt: "Nome", zh: "名称", fr: "Nom"), 240.0, Left), col(t!("Издатель", "Publisher", ja: "発行元", pt: "Editor", zh: "发布者", fr: "Éditeur"), 180.0, Left), col(t!("Состояние", "Status", ja: "状態", pt: "Status", zh: "状态", fr: "État"), 100.0, Left), col(t!("Замедляет загрузку", "Slows boot by", ja: "起動を遅らせる時間", pt: "Atrasa a inicialização em", zh: "拖慢启动", fr: "Ralentit le démarrage de"), 150.0, Right), col(t!("Команда", "Command", ja: "コマンド", pt: "Comando", zh: "命令", fr: "Commande"), 0.0, Left)],
         Page::History => vec![col(t!("Время", "Time", ja: "時刻", pt: "Hora", zh: "时间", fr: "Durée"), 150.0, Left), col(t!("ЦП %", "CPU %", ja: "CPU %", pt: "CPU %", zh: "CPU %", fr: "Processeur %"), 80.0, Right), col(t!("Память %", "Memory %", ja: "メモリ %", pt: "Memória %", zh: "内存 %", fr: "Mémoire %"), 90.0, Right), col(t!("Ввод-вывод КБ/с", "I/O KB/s", ja: "I/O KB/秒", pt: "E/S KB/s", zh: "I/O KB/s", fr: "E/S Ko/s"), 130.0, Right), col(t!("Сеть КБ/с", "Network KB/s", ja: "ネットワーク KB/秒", pt: "Rede KB/s", zh: "网络 KB/s", fr: "Réseau Ko/s"), 110.0, Right), col(t!("Основной потребитель", "Top consumer", ja: "最大の使用元", pt: "Maior consumidor", zh: "占用最多", fr: "Plus gros consommateur"), 0.0, Left)],
@@ -310,10 +310,10 @@ pub fn build_rows(d: &Data, c: &BuildCtx) -> Vec<Row> {
             .map(|p| Row {
                 key: p.pid.to_string(),
                 icon_path: p.exe.clone(),
-                cells: vec![p.name.clone(), p.pid.to_string(), (if d.suspended.contains(&p.pid) { t!("Приостановлен", "Suspended", ja: "中断中", pt: "Suspenso", zh: "已挂起", fr: "Suspendu") } else { t!("Выполняется", "Running", ja: "実行中", pt: "Em execução", zh: "正在运行", fr: "En cours d’exécution") }).into(), fmt_cpu(p.cpu), fmt_mem_ru(p.mem), fmt_disk_ru(p.disk), process_cmd(d, p.pid)],
-                sortv: vec![f64::NAN, p.pid as f64, f64::NAN, p.cpu as f64, p.mem as f64, p.disk, f64::NAN],
+                cells: vec![p.name.clone(), p.pid.to_string(), (if d.suspended.contains(&p.pid) { t!("Приостановлен", "Suspended", ja: "中断中", pt: "Suspenso", zh: "已挂起", fr: "Suspendu") } else { t!("Выполняется", "Running", ja: "実行中", pt: "Em execução", zh: "正在运行", fr: "En cours d’exécution") }).into(), fmt_cpu(p.cpu), fmt_mem_ru(p.mem), fmt_mem_ru(p.commit), fmt_disk_ru(p.disk), process_cmd(d, p.pid)],
+                sortv: vec![f64::NAN, p.pid as f64, f64::NAN, p.cpu as f64, p.mem as f64, p.commit as f64, p.disk, f64::NAN],
                 pids: vec![p.pid],
-                heat: vec![None; 7],
+                heat: vec![None; 8],
                 ..Default::default()
             })
             .collect(),
@@ -480,6 +480,20 @@ mod tests {
         for p in [Page::Processes, Page::Users, Page::Details, Page::Services, Page::Startup, Page::History, Page::Rules] {
             assert!(default_sort(p).0 < columns(p).len(), "{p:?}");
         }
+    }
+
+    #[test]
+    fn details_show_the_commit_size() {
+        let mut d = Data::new(crate::store::Settings::default());
+        d.refresh();
+        let me = d.procs.iter().find(|p| p.pid == std::process::id()).expect("свой процесс");
+        assert!(me.commit > 0, "a running process holds some commit charge");
+        let cols = columns(Page::Details);
+        let at = cols.iter().position(|c| c.title == "Выделено").expect("the Commit size column");
+        let rows = build_rows(&d, &BuildCtx { page: Page::Details, search: "", expanded: &HashSet::new(), sort: default_sort(Page::Details) });
+        assert!(rows.iter().all(|r| r.cells.len() == cols.len() && r.sortv.len() == cols.len() && r.heat.len() == cols.len()));
+        let row = rows.iter().find(|r| r.pids == [std::process::id()]).expect("своя строка");
+        assert_eq!(row.cells[at], fmt_mem_ru(me.commit));
     }
 
     #[test]

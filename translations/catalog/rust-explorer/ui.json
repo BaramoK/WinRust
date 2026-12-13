@@ -86,5 +86,9 @@
   {
     "english": "Local Disk",
     "french": "Disque local"
+  },
+  {
+    "english": "Map network drive…",
+    "french": "Connecter un lecteur réseau…"
   }
 ]

@@ -234,5 +234,9 @@
   {
     "english": "search: {} - {} hits{}{}",
     "french": "recherche : {} — {} résultats{}{}"
+  },
+  {
+    "english": "Search files on every drive",
+    "french": "Rechercher des fichiers sur tous les lecteurs"
   }
 ]

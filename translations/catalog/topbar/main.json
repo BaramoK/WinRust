@@ -1,11 +1,19 @@
 [
   {
+    "english": "Icons on the bar",
+    "french": "Icônes de la barre"
+  },
+  {
+    "english": "Click to show or hide",
+    "french": "Cliquez pour afficher ou masquer"
+  },
+  {
     "english": "No more icons",
     "french": "Plus d’icônes"
   },
   {
-    "english": "Middle click: move to the bar",
-    "french": "Clic du milieu : déplacer vers la barre"
+    "english": "Middle click or Ctrl+click: move to the bar",
+    "french": "Clic du milieu ou Ctrl+clic : déplacer vers la barre"
   },
   {
     "english": "Task View",

@@ -76,6 +76,10 @@
     "french": "Utilisateur"
   },
   {
+    "english": "Commit size",
+    "french": "Taille de validation"
+  },
+  {
     "english": "Command line",
     "french": "Ligne de commande"
   },

@@ -244,6 +244,10 @@
     "french": "Démarrer avant Recherche et Affichage des tâches"
   },
   {
+    "english": "Never combine taskbar buttons (show labels)",
+    "french": "Ne pas combiner les boutons de la barre des tâches (afficher les libellés)"
+  },
+  {
     "english": "Which are shown",
     "french": "Éléments affichés"
   },
@@ -326,6 +330,10 @@
   {
     "english": "PrtSc captures a region",
     "french": "PrtSc capture une zone"
+  },
+  {
+    "english": "End process in the app menu",
+    "french": "Terminer le processus dans le menu de l’application"
   },
   {
     "english": "Large Alt+Tab cards",
