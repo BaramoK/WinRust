@@ -1,10 +1,19 @@
 /// Minimum axis length that keeps the natural button widths and the right-hand controls clear.
-pub(crate) const fn content_width(compact_n: i32, labeled_n: i32, gap: i32, icon_max: i32, label_max: i32, left: i32, right: i32, align_left: bool) -> i32 {
+pub(crate) const fn content_width(compact_n: i32, labeled_n: i32, gap: i32, icon_max: i32, label_max: i32, left: i32, right: i32) -> i32 {
     let compact_n = if compact_n > 0 { compact_n } else { 0 };
     let labeled_n = if labeled_n > 0 { labeled_n } else { 0 };
     let gap_n = if compact_n + labeled_n > 1 { compact_n + labeled_n - 1 } else { 0 };
     let buttons = compact_n * icon_max + labeled_n * label_max + gap_n * gap;
-    if align_left { left + buttons + right } else { (if left > right { left } else { right }) * 2 + buttons }
+    // The left and right controls occupy opposite ends; do not reserve the larger group twice.
+    left + buttons + right
+}
+
+/// Width of the dock: fit to natural content when enabled, otherwise keep its configured default.
+pub(crate) const fn dock_width(screen_w: i32, default_w: i32, content_w: Option<i32>, dock_min_w: i32, fit_min_w: i32) -> i32 {
+    match content_w {
+        Some(w) => fitted_width(screen_w, w, fit_min_w),
+        None => fitted_width(screen_w, default_w, dock_min_w),
+    }
 }
 
 pub(crate) const fn centered_x(screen_w: i32, content_w: i32) -> i32 {
