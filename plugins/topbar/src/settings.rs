@@ -261,6 +261,10 @@ unsafe fn rows(s: usize) -> Vec<Row> {
                     st::set_bar_size(n);
                     relook(true);
                 }),
+                toggle(t!("Длина по содержимому", "Length fits the contents", ja: "内容に合わせた幅", pt: "Comprimento conforme o conteúdo", zh: "宽度适应内容", fr: "Longueur selon le contenu"), crate::opt(Opt::FitContent) != 0, || {
+                    flip(Opt::FitContent);
+                    relook(true);
+                }),
                 choice(t!("Значки", "Icons", ja: "アイコン", pt: "Ícones", zh: "图标", fr: "Icônes"), &icons, st::icon_size(), |v| {
                     st::set_icon_size(v);
                     reload_icons();
@@ -268,7 +272,7 @@ unsafe fn rows(s: usize) -> Vec<Row> {
                 }),
                 choice(t!("Текст", "Text", ja: "文字", pt: "Texto", zh: "文字", fr: "Texte"), &texts, match crate::opt(Opt::FontPct) { 0 => 100, p => p }, |v| {
                     crate::set_opt(Opt::FontPct, if v == 100 { 0 } else { v });
-                    relook(false);
+                    relook(crate::opt(Opt::FitContent) != 0);
                 }),
             ]
         }
