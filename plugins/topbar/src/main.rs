@@ -24,6 +24,7 @@ mod widgets; // the mods' widgets on the bar
 mod hist;
 mod fly;
 mod file_manager;
+mod start_layout;
 mod quick;
 mod tray;
 mod status;
@@ -266,8 +267,8 @@ fn appdata_file(name: &str) -> PathBuf {
 
 /// The bar's small settings: a number in a file of its own, 0 = the default. Read once, the paint code asks for them all the time.
 #[derive(Clone, Copy)]
-pub(crate) enum Opt { NoSearch, NoTaskView, NoGear, StartFirst, Keyboard, BigAltTab, HideDelay, SearchPill, FontPct, NoToasts, CpuWidget, MemWidget, NoStore, NoAltHover, ClickPreview, OwnMonitor, PrtScRegion, NoKill, NeverCombine, PreviewGlass, AppIconPx, Island, IslandNotch, IslandSlim, FitContent }
-pub(crate) const OPTS: [(Opt, &str); 25] = [
+pub(crate) enum Opt { NoSearch, NoTaskView, NoGear, StartFirst, Keyboard, BigAltTab, HideDelay, SearchPill, FontPct, NoToasts, CpuWidget, MemWidget, NoStore, NoAltHover, ClickPreview, OwnMonitor, PrtScRegion, NoPins, PinSize, StartWide, NoKill, NeverCombine, PreviewGlass, AppIconPx, Island, IslandNotch, IslandSlim, FitContent }
+pub(crate) const OPTS: [(Opt, &str); 28] = [
     (Opt::NoSearch, "topbar-no-search.txt"),
     (Opt::NoTaskView, "topbar-no-taskview.txt"),
     (Opt::NoGear, "topbar-no-gear.txt"),
@@ -285,6 +286,9 @@ pub(crate) const OPTS: [(Opt, &str); 25] = [
     (Opt::ClickPreview, "topbar-click-preview.txt"),
     (Opt::OwnMonitor, "topbar-own-monitor.txt"),
     (Opt::PrtScRegion, "topbar-prtsc-region.txt"),
+    (Opt::NoPins, "topbar-no-pins.txt"),
+    (Opt::PinSize, "topbar-pin-size.txt"),
+    (Opt::StartWide, "topbar-start-wide.txt"),
     (Opt::NoKill, "topbar-no-kill.txt"),
     (Opt::NeverCombine, "topbar-never-combine.txt"),
     (Opt::PreviewGlass, "topbar-preview-glass.txt"),
