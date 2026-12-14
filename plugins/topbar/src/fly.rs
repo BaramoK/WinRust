@@ -3257,7 +3257,7 @@ unsafe extern "system" fn proc(hw: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LR
             PIN_DRAG.set(None);
             TILE_GRAB.set(None);
             let d = DRAG.replace(0);
-            if d == 2 { set_brightness(BRIGHT.load(Relaxed)); }
+            if d == 2 { set_brightness(BRIGHT.get()); }
             ReleaseCapture();
             InvalidateRect(hw, null(), 0);
         }
@@ -3265,7 +3265,7 @@ unsafe extern "system" fn proc(hw: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LR
             PIN_DRAG.set(None);
             TILE_GRAB.set(None);
             let d = DRAG.replace(0);
-            if d == 2 { set_brightness(BRIGHT.load(Relaxed)); }
+            if d == 2 { set_brightness(BRIGHT.get()); }
             InvalidateRect(hw, null(), 0);
         }
         WM_RBUTTONUP => {
