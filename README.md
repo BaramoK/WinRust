@@ -191,11 +191,17 @@ Everything is one cargo workspace (one `Cargo.lock`, every exe in `target\releas
 Run `python3 -B scripts/dev/i18n/i18n_catalog.py --list` to inspect the 27 component/domain catalogs under `translations/catalog/<component>/<domain>.json` and their entry counts. The explicit source mapping keeps each catalog focused; `common/` is excluded because its macro strings are documentation examples and tests. To refresh a catalog after source changes, run `python3 -B scripts/dev/i18n/i18n_catalog.py --update installer/ui` (replace `installer/ui` with the desired component/domain); first-seen order is preserved and obsolete entries are reported. Translate the `french` values, then run `python3 -B scripts/dev/i18n/i18n_catalog.py --check` to validate extraction freshness, consistent translations for duplicate English strings, format placeholders, and canonical French typography. You can also run `python3 -B scripts/dev/i18n/i18n_typography.py --check` for the typography check or `python3 -B -m unittest discover -s tests -v` for the Python tests. Preview source updates with `python3 -B scripts/dev/i18n/i18n_inject.py --dry-run`, then apply them with `python3 -B scripts/dev/i18n/i18n_inject.py --update`; injection preserves conflicting existing translations unless `--force` is explicitly supplied and repeated updates are idempotent. Finally, verify Rust with `cargo check --target x86_64-pc-windows-msvc`. The installer’s French translations live in `src/installer_fr.rs`, and missing translations fall back to English.
 
 ### Build
-Needs Windows x64, Rust stable (1.85+) with the MSVC toolchain.
+Windows x64: Rust stable (1.85+) with the MSVC toolchain.
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1
 ```
 Result: `target\release\plugin-launcher.exe`, with every plugin inside. Close a running installer first. Tests: `cargo test --workspace` (and `cargo test` in `plugins\rust-search`). CI runs the same on every push (`.github/workflows/build.yml`).
+
+From Linux/NixOS, the full Windows x64/MSVC installer can also be cross-built with `cargo-xwin`, LLVM and GCC (the script opens a temporary Nix shell when needed):
+```bash
+bash scripts/build-windows.sh
+```
+The self-contained installer is written to `target/WinRust.exe` (also copied to `target/WinRust-Setup.exe`).
 
 | Script | What it does |
 |---|---|
