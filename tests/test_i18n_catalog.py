@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.i18n_placeholders import validate_placeholders
-from scripts.i18n_catalog import (
+from scripts.dev.i18n.i18n_placeholders import validate_placeholders
+from scripts.dev.i18n.i18n_catalog import (
     build_catalog,
     extract_catalogs,
     extract_source,
@@ -91,17 +91,17 @@ class SplitCatalogTests(unittest.TestCase):
             self.assertEqual(catalogs["installer/ui"][0]["french"], "Installer")
 
     def test_catalog_check_rejects_translation_with_changed_placeholders(self):
-        from scripts.i18n_catalog import check_translation_consistency
+        from scripts.dev.i18n.i18n_catalog import check_translation_consistency
         with self.assertRaisesRegex(ValueError, "placeholder"):
             check_translation_consistency({"sample/ui": [{"english": "Hello {name}", "french": "Bonjour {personne}"}]})
 
     def test_catalog_check_rejects_noncanonical_french_spacing(self):
-        from scripts.i18n_catalog import check_translation_consistency
+        from scripts.dev.i18n.i18n_catalog import check_translation_consistency
         with self.assertRaisesRegex(ValueError, "typography"):
             check_translation_consistency({"sample/ui": [{"english": "Really?", "french": "Vraiment ?"}]})
 
     def test_merge_duplicate_english_requires_consistent_french(self):
-        from scripts.i18n_catalog import check_translation_consistency
+        from scripts.dev.i18n.i18n_catalog import check_translation_consistency
         with self.assertRaisesRegex(ValueError, "conflicting translation"):
             check_translation_consistency({
                 "installer/ui": [{"english": "Open", "french": "Ouvrir"}],
@@ -109,7 +109,7 @@ class SplitCatalogTests(unittest.TestCase):
             })
 
     def test_update_preserves_translations_and_reports_obsolete_entries(self):
-        from scripts.i18n_catalog import update_catalog
+        from scripts.dev.i18n.i18n_catalog import update_catalog
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             output = root / "translations/catalog/installer/ui.json"
@@ -124,7 +124,7 @@ class SplitCatalogTests(unittest.TestCase):
             self.assertEqual(obsolete, ["Old"])
 
     def test_check_accepts_catalog_translations_and_detects_duplicate_conflicts(self):
-        from scripts.i18n_catalog import check_catalogs
+        from scripts.dev.i18n.i18n_catalog import check_catalogs
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             one, two = root / "one.rs", root / "two.rs"
@@ -143,12 +143,12 @@ class SplitCatalogTests(unittest.TestCase):
 
 
     def test_source_mapping_has_27_catalogs_and_excludes_common(self):
-        from scripts.i18n_catalog import SOURCE_GROUPS
+        from scripts.dev.i18n.i18n_catalog import SOURCE_GROUPS
         self.assertEqual(len(SOURCE_GROUPS), 27)
         self.assertTrue(all(not any(path.startswith("common/") for path in paths) for paths in SOURCE_GROUPS.values()))
 
     def test_check_detects_missing_component_file(self):
-        from scripts.i18n_catalog import check_catalogs
+        from scripts.dev.i18n.i18n_catalog import check_catalogs
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source = root / "ui.rs"

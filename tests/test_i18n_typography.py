@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.i18n_typography import normalize_catalogs, normalize_french_typography
+from scripts.dev.i18n.i18n_typography import normalize_catalogs, normalize_french_typography
 
 
 class FrenchTypographyTests(unittest.TestCase):

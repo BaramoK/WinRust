@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.i18n_inject import update_sources
+from scripts.dev.i18n.i18n_inject import update_sources
 
 
 class InjectionTests(unittest.TestCase):

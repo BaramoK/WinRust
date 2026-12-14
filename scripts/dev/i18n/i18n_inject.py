@@ -10,11 +10,11 @@ from pathlib import Path
 from typing import Iterable
 
 if not __package__:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from scripts.i18n_catalog import _literal, _split_arguments, check_catalogs, source_mapping
-from scripts.i18n_placeholders import validate_placeholders
-from scripts.i18n_typography import normalize_french_typography
+from scripts.dev.i18n.i18n_catalog import _literal, _split_arguments, check_catalogs, source_mapping
+from scripts.dev.i18n.i18n_placeholders import validate_placeholders
+from scripts.dev.i18n.i18n_typography import normalize_french_typography
 
 
 def _calls(source: str) -> Iterable[tuple[str, list[tuple[int, int, str]]]]:
@@ -193,7 +193,7 @@ def update_sources(
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[3]
     parser = argparse.ArgumentParser(description="Safely inject French catalog translations into Rust sources")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true", help="report source files that would change")
@@ -203,7 +203,7 @@ def main() -> None:
     mapping = source_mapping(root)
     try:
         if not check_catalogs(root, mapping):
-            parser.error("catalogs are out of date; run scripts/i18n_catalog.py --check")
+            parser.error("catalogs are out of date; run scripts/dev/i18n/i18n_catalog.py --check")
         changes, conflicts = update_sources(root, mapping, _load_translations(root), dry_run=args.dry_run, force=args.force)
     except (ValueError, json.JSONDecodeError) as exc:
         parser.error(str(exc))

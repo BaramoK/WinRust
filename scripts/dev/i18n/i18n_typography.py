@@ -68,7 +68,7 @@ def normalize_catalogs(paths: Iterable[Path]) -> list[Path]:
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[3]
     paths = sorted((root / "translations" / "catalog").rglob("*.json"))
     parser = argparse.ArgumentParser(description="Normalize French typography in translation catalogs")
     parser.add_argument("--check", action="store_true", help="fail if any catalog needs normalization")

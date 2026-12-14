@@ -11,10 +11,10 @@ from pathlib import Path
 from typing import Iterable
 
 if not __package__:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from scripts.i18n_placeholders import validate_placeholders
-from scripts.i18n_typography import normalize_french_typography
+from scripts.dev.i18n.i18n_placeholders import validate_placeholders
+from scripts.dev.i18n.i18n_typography import normalize_french_typography
 
 
 # Each source file is assigned deliberately; common/ only contains macro tests/examples.
@@ -348,7 +348,7 @@ def check_catalogs(root: Path, mapping: dict[str, Iterable[Path]]) -> bool:
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[3]
     parser = argparse.ArgumentParser(description="Extract and validate component translation catalogs")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--list", action="store_true", help="list component/domain catalogs and entry counts")
