@@ -172,16 +172,16 @@
     "french": "Supprimer les éléments superflus de Windows (irréversible)"
   },
   {
+    "english": "Open",
+    "french": "Ouvrir"
+  },
+  {
     "english": "Remove from Start",
     "french": "Retirer de Démarrer"
   },
   {
     "english": "Add to Start",
     "french": "Ajouter à Démarrer"
-  },
-  {
-    "english": "Open",
-    "french": "Ouvrir"
   },
   {
     "english": "Run as administrator",
@@ -366,6 +366,10 @@
   {
     "english": "Features from the community, checked by a moderator",
     "french": "Fonctionnalités proposées par la communauté et vérifiées par un modérateur"
+  },
+  {
+    "english": "All apps",
+    "french": "Toutes les applications"
   },
   {
     "english": "Nothing here yet",
