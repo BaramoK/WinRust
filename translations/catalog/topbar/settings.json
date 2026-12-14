@@ -208,8 +208,16 @@
     "french": "Barre"
   },
   {
+    "english": "Length fits the contents",
+    "french": "Longueur selon le contenu"
+  },
+  {
     "english": "Icons",
     "french": "Icônes"
+  },
+  {
+    "english": "Floating bar",
+    "french": "Barre flottante"
   },
   {
     "english": "Centered, like Windows 11",
