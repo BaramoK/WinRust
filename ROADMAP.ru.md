@@ -1,6 +1,6 @@
 # WinRust: планы
 
-(English version: [ROADMAP.md](ROADMAP.md))
+(English version: [ROADMAP.md](ROADMAP.md) · Version française : [ROADMAP.fr.md](ROADMAP.fr.md))
 
 У каждого пункта указано, насколько он проверен: **тесты** (юнит-тесты), **собрано** (компилируется, не запускалось), **запускалось** (руками на живой системе), **сквозная** (полная установка/удаление на живой системе).
 
