@@ -2,6 +2,11 @@
 use super::*;
 
 thread_local! {
+    pub(super) static WIRED: Cell<bool> = const { Cell::new(false) }; // the default route is not Wi-Fi: a cable is in use (#555)
+    pub(super) static EP: RefCell<Option<IAudioEndpointVolume>> = const { RefCell::new(None) };
+}
+
+thread_local! {
     static AUDIO_EN: RefCell<Option<IMMDeviceEnumerator>> = const { RefCell::new(None) }; // created once
     pub(crate) static OUTPUT_NAME: RefCell<String> = const { RefCell::new(String::new()) };
     static EP_ID: RefCell<String> = const { RefCell::new(String::new()) }; // id of the device EP belongs to
@@ -67,8 +72,18 @@ pub(crate) unsafe fn toggle_mute() {
     }
 }
 
+static HAS_WLAN: std::sync::atomic::AtomicI8 = std::sync::atomic::AtomicI8::new(-1); // -1 unread, 0 no Wi-Fi interface, 1 at least one
+
 thread_local! {
     static WLAN: Cell<usize> = const { Cell::new(0) }; // WLAN client handle, opened once (opening it talks to wlansvc every time)
+}
+
+pub(crate) fn wlan_present() -> Option<bool> {
+    match HAS_WLAN.load(Relaxed) {
+        0 => Some(false),
+        1 => Some(true),
+        _ => None,
+    }
 }
 
 pub(crate) unsafe fn read_wifi() {
@@ -78,6 +93,7 @@ pub(crate) unsafe fn read_wifi() {
         let mut ver = 0u32;
         if !winrust_common::wlan_api() || WlanOpenHandle(2, null(), &mut ver, &mut h) != 0 {
             h = null_mut();
+            HAS_WLAN.store(0, Relaxed);
         }
         WLAN.set(h as usize);
     }
@@ -88,6 +104,7 @@ pub(crate) unsafe fn read_wifi() {
             WLAN.set(0);
         } else {
             let l = &*list;
+            HAS_WLAN.store(if l.dwNumberOfItems > 0 { 1 } else { 0 }, Relaxed);
             for i in 0..l.dwNumberOfItems as usize {
                 let ifc = &*l.InterfaceInfo.as_ptr().add(i);
                 let (mut size, mut data) = (0u32, null_mut());
@@ -118,24 +135,23 @@ pub(crate) unsafe fn read_wifi() {
         let lvl = hint.ConnectivityLevel;
         lvl == NetworkConnectivityLevelHintInternetAccess || lvl == NetworkConnectivityLevelHintConstrainedInternetAccess
     });
+    WIRED.set(wired_in_use());
 }
 
-/// What the network icon shows.
-#[derive(Clone, Copy, PartialEq)]
-pub(crate) enum Link {
-    Wifi(i32),      // on wifi with internet, signal 0..100
-    NoInternet(i32), // on wifi, but no way out
-    Cable,          // internet over ethernet
-    Offline,        // no connection at all
-}
-
+/// What the network icon shows: the connection in use (see `link`).
 pub(crate) fn net() -> Link {
-    match (WIFI.get(), INET.get()) {
-        (q, true) if q >= 0 => Link::Wifi(q),
-        (q, false) if q >= 0 => Link::NoInternet(q),
-        (_, true) => Link::Cable,
-        _ => Link::Offline,
-    }
+    link(WIFI.get(), INET.get(), WIRED.get())
+}
+
+/// True when the interface that carries the default route is not Wi-Fi: a plugged-in cable outranks a
+/// Wi-Fi adapter that is still connected, like Windows' own tray icon (#555).
+fn wired_in_use() -> bool {
+    use windows_sys::Win32::NetworkManagement::IpHelper::{GetBestInterface, GetIfEntry, IF_TYPE_IEEE80211, MIB_IFROW};
+    let mut idx = 0u32;
+    // no route at all: keep the Wi-Fi reading rather than claim a cable
+    if unsafe { GetBestInterface(0, &mut idx) } != 0 { return false; }
+    let mut row = MIB_IFROW { dwIndex: idx, ..Default::default() };
+    unsafe { GetIfEntry(&mut row) == 0 && row.dwType != IF_TYPE_IEEE80211 }
 }
 
 /// Wi-Fi arcs lit for a signal of `q` percent: 1..3.

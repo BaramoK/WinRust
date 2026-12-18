@@ -6,7 +6,16 @@ Chaque élément indique le niveau de vérification : **tests** (tests unitaires
 
 ## Terminé
 
-### À venir
+### v0.8.5
+
+- **Nouveautés** (*compilé, tests ; jamais exécuté sur un système réel*) : panneau du presse-papiers sur Win+V avec images et épingles (#661) ; thème Oxid « Liquid Glass » (BETA) avec ses réglages (#735, #802) ; recherche dans les fichiers avec `text:` ; page Sécurité dans les Paramètres ; rust-explorer : F3, Alt+D, Maj+glisser, taille d'affichage avec Ctrl+molette, groupes par date en vue icônes, épingles d'accès rapide déplaçables ; Démarrer liste les applications comme celui de Windows ; le réseau par processus du gestionnaire des tâches est activé par défaut.
+- **Corrections** (*compilé, tests ; jamais exécuté sur un système réel*) : la tâche de mise à jour automatique est de nouveau créée (elle ne l'était pas en v0.8.4) ; le bureau ne plante plus au démarrage (#724) ; les mises à jour partielles sont relancées (#648) ; Win et Alt+Tab atteignent les clients de bureau à distance (#778).
+
+### v0.8.4
+
+- **Corrections issues d’une revue complète** (*tests, analyseurs testés avec des données aléatoires ; non lancé sur un système réel*) : le nettoyeur de disque ne supprime qu’après une réponse comprise ; jonctions de dossiers à la suppression depuis la Corbeille, au nettoyage et au déplacement ; le navigateur ne plante plus sur une couleur invalide ou un CSS très imbriqué.
+
+### v0.8.3
 
 - **topbar** (*compilé ; pas essayé sur un système réel*) : réglage **Taille des icônes d’application** dans Bar settings → Position and size (Auto suit Icons, ou 16 / 20 / 24 / 28 / 32 px ; icônes rechargées à cette taille pour rester nettes). **Dynamic Island** : nouvelle page de paramètres pour activer une pilule noire au centre du haut de l’écran ou une encoche au bord supérieur. En mode compact, elle affiche l’horloge, ou un égaliseur et le titre pendant la lecture ; au survol, elle montre heure, date, morceau avec précédent / lecture-pause / suivant et batterie. Un clic la maintient ouverte, un clic droit la replie en ligne fine (ou automatiquement après inactivité, en option), un nouveau morceau l’ouvre 3 s ; elle se masque devant les applications plein écran. L’alpha par pixel lisse ses coins ; au repos, elle ne se redessine qu’une fois par seconde. Le masquage automatique peut n’agir que lorsqu’une fenêtre recouvre la barre ; opacité réduite n’affecte que le fond, pas les icônes ni le texte (depuis #465).
 
