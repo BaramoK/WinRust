@@ -43,9 +43,11 @@ mod shotcfg; // screenshot settings, names, upload arguments (pure: host-tested)
 mod shot;
 mod lang;
 mod settings;
+mod shared; // the look files other programs may write
 mod second; // a bar on every other monitor
 mod workarea; // the strip a monitor's bar reserves: pure geometry, testable on the host
 mod pinmatch; // which pin a window belongs to: pure, testable on the host
+mod start_pins; // Start menu Pinned Start Apps and Pinned Groups: pure, testable on the host
 mod loose; // which loose .exe files rust-search finds become Start rows: pure, testable on the host
 mod notif; // notifications under the calendar
 mod rem; // reminders of the calendar
@@ -374,6 +376,7 @@ mod tray_flyout_tests {
 // ---------- Alt+Tab switcher: a grid of the open windows with live previews, most recently used first (#92) ----------
 
 const SW_CLIP_TIMER: usize = 9;
+const SW_OUTSIDE_TIMER: usize = 10; // Task View grid: a click elsewhere closes it (#863)
 
 
 struct WorkFit {
@@ -549,6 +552,8 @@ unsafe fn click(h: i32, left: bool, mid: bool) {
             } else {
                 SWITCHING.store(true, Relaxed);
                 alt_tab(false);
+                // no Alt to release here, so an outside click has to close it (#863)
+                SetTimer(SWWND.get(), SW_OUTSIDE_TIMER, 30, None);
             }
         }
         // left: the language picker; right: straight to the next one (Win+Space is explorer's, gone under rs-shell)
@@ -747,6 +752,13 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
         for popup in [SWWND.get(), thumbs::PVWND.get(), TIPWND.get(), TRAYFLY.get()] {
             if !popup.is_null() && IsWindowVisible(popup) != 0 { InvalidateRect(popup, null(), 0); }
         }
+    }
+    // another program (Settings) changed the look: the bar moves, resizes and repaints at once
+    if msg == i18n::style::msg() && BAR.load(Relaxed) == hwnd as isize {
+        i18n::style::reload();
+        reload_icons();
+        relook(true);
+        second::invalidate();
     }
     if msg != 0 && msg == SH_MSG.get() {
         if wp == 5 && lp != 0 {
@@ -1245,6 +1257,7 @@ fn main() {
         SetTimer(hwnd, 1, 1000, None); // status poll; windows come from win_event
         SetTimer(hwnd, LANG_TIMER, 80, None); // Shift can change IME mode without changing the layout or focus
         BAR.store(hwnd as isize, Relaxed);
+        shared::let_users_write();
         hist::init(hwnd);
         island::update(); // the Dynamic Island, when it is switched on
         bar_anim(hwnd); // the bar slides in (it starts hidden above the screen)
