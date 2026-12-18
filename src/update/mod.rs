@@ -8,7 +8,7 @@
 use crate::*;
 mod manifest;
 mod swap;
-use manifest::{sha256_hex, verify, ver};
+use manifest::{VersionAction, marker_outdated, sha256_hex, ver, version_action, verify};
 use swap::swap_all;
 
 /// The owner's ed25519 public key (`winrust-sign keygen`). The private half never enters the repository.
@@ -35,7 +35,7 @@ fn targets(name: &str) -> Vec<PathBuf> {
         "Task manager.exe" => vec![tm_dir().join("rtaskmgr-win32.exe")],
         "rs-du.exe" => vec![tm_dir().join(name)],
         "debloat.exe" => vec![tm_dir().join(name), db_dir().join(name)],
-        "topbar.exe" | "reshell.exe" => vec![bar_dir().join(name)],
+        "topbar.exe" | "reshell.exe" | "oxid-settings.exe" => vec![bar_dir().join(name)],
         "rust-explorer.exe" => vec![rx_dir().join(name), files_dir().join(FILES_EXE)],
         "rs-shell.exe" => vec![rx_dir().join(name)],
         "wintools.exe" => vec![wt_dir().join(name)],
@@ -99,6 +99,26 @@ pub(crate) fn autoupdate() -> Result<String, String> {
     r.and(own)
 }
 
+/// Whether an installed target should be replaced, or (for newly bundled `oxid-settings.exe`) installed alongside an existing `topbar.exe`.
+fn needs_update(name: &str, t: &Path, sha: &str) -> bool {
+    match fs::read(t) {
+        Ok(b) => sha256_hex(&b) != sha,
+        Err(_) => !t.exists() && name == "oxid-settings.exe" && bar_dir().join("topbar.exe").is_file(),
+    }
+}
+
+/// Swaps existing targets atomically and copies any newly bundled companion target that is not yet on disk.
+fn apply_targets(tmp: &Path, targets: &[PathBuf]) -> Result<(), String> {
+    let (existing, missing): (Vec<PathBuf>, Vec<PathBuf>) = targets.iter().cloned().partition(|t| t.exists());
+    if !existing.is_empty() {
+        swap_all(tmp, &existing)?;
+    }
+    for t in &missing {
+        put(tmp, t)?;
+    }
+    Ok(())
+}
+
 /// A release may ship WinRust.exe alone (the plugins ride inside it). Once the auto-updater has put such a release in
 /// (version.txt is this copy's own version), this copy replaces installed plugins that differ from the ones it carries,
 /// once per version (plugins.txt). A plugin updated by hand afterwards (`update`, a dev build) is left alone.
@@ -112,12 +132,12 @@ fn from_self(work: &Path) -> Result<String, String> {
     let (mut done, mut errs) = (vec![], vec![]);
     for (name, bytes) in PAYLOAD.iter() {
         let sha = sha256_hex(bytes);
-        let stale: Vec<PathBuf> = targets(name).into_iter().filter(|t| fs::read(t).is_ok_and(|b| sha256_hex(&b) != sha)).collect();
+        let stale: Vec<PathBuf> = targets(name).into_iter().filter(|t| needs_update(name, t, &sha)).collect();
         if stale.is_empty() {
             continue;
         }
         let tmp = work.join(name);
-        match fs::write(&tmp, bytes).map_err(|e| format!("{name}: {e}")).and_then(|_| swap_all(&tmp, &stale)) {
+        match fs::write(&tmp, bytes).map_err(|e| format!("{name}: {e}")).and_then(|_| apply_targets(&tmp, &stale)) {
             Ok(()) => done.push(*name),
             Err(e) => errs.push(e),
         }
@@ -164,22 +184,21 @@ fn check(work: &Path) -> Result<String, String> {
     // overwrite a local build of the same version.
     let new_v = ver(&m.version).ok_or("manifest version is not like v1.2.3")?;
     let vfile = home().join("version.txt");
-    let mut installed = fs::read_to_string(&vfile).ok().and_then(|s| ver(s.trim()));
+    let recorded = fs::read_to_string(&vfile).ok().and_then(|s| ver(s.trim()));
     let running = env::current_exe().ok().and_then(|p| p.canonicalize().ok()).zip(self_exe().canonicalize().ok());
-    if running.is_some_and(|(running, own)| running == own) {
-        installed = installed.max(ver(current())); // a fresh install can check before there is a version file
-    }
-    if let Some(cur) = installed {
-        if new_v < cur {
+    let running_own = running.is_some_and(|(running, own)| running == own).then(|| ver(current())).flatten();
+    match version_action(&new_v, recorded.as_deref(), running_own.as_deref()) {
+        VersionAction::Rollback => {
             return Err(tf!("{}: релиз старше установленного, отказ", "{}: older than the installed release, refused", ja: "{}: インストール済みのリリースより古いため拒否しました", pt: "{}: mais antiga que a versão instalada, recusada", zh: "{}：比已安装的版本旧，已拒绝", es: "{}: es anterior a la versión instalada, rechazada", de: "{}: Version älter als die installierte, abgelehnt", fr: "{} : version antérieure à celle installée, mise à jour refusée", tr: "{}: kurulu sürümden eski; reddedildi", tw: "{}：版本舊於目前已安裝的發行版本，已拒絕", m.version));
         }
-        if new_v == cur {
+        VersionAction::UpToDate => {
             return Ok(tf!("{}: всё актуально", "{}: up to date", ja: "{}: 最新です", pt: "{}: atualizado", zh: "{}：已是最新", es: "{}: al día", de: "{}: auf dem neuesten Stand", fr: "{} : à jour", tr: "{}: güncel", tw: "{}：已是最新版本", m.version));
         }
+        VersionAction::Proceed => {}
     }
     let (mut done, mut errs) = (vec![], vec![]);
     for (sha, name) in &m.files {
-        let stale: Vec<PathBuf> = targets(name).into_iter().filter(|t| fs::read(t).is_ok_and(|b| sha256_hex(&b) != *sha)).collect();
+        let stale: Vec<PathBuf> = targets(name).into_iter().filter(|t| needs_update(name, t, sha)).collect();
         if stale.is_empty() {
             continue; // not installed, or already this version
         }
@@ -189,7 +208,7 @@ fn check(work: &Path) -> Result<String, String> {
             let b = fs::read(&tmp).map_err(|e| e.to_string())?;
             if sha256_hex(&b) == *sha { Ok(()) } else { Err(tf!("{name}: хеш не совпадает с манифестом", "{name}: hash does not match the manifest", ja: "{name}: ハッシュがマニフェストと一致しません", pt: "{name}: o hash não corresponde ao manifesto", zh: "{name}：哈希与清单不匹配", es: "{name}: el hash no coincide con el manifiesto", de: "{name}: Hash stimmt nicht mit dem Manifest überein", fr: "{name} : le hachage ne correspond pas au manifeste", tr: "{name}: hash değeri manifestoyla uyuşmuyor", tw: "{name}：雜湊值與資訊清單不符")) }
         });
-        match got.and_then(|_| swap_all(&tmp, &stale)) {
+        match got.and_then(|_| apply_targets(&tmp, &stale)) {
             Ok(()) => done.push(name.as_str()),
             Err(e) => errs.push(e),
         }
@@ -206,7 +225,7 @@ pub(crate) fn updater_sync() {
     if PLUGINS.iter().any(|p| (p.installed)()) {
         soft(t!("автообновление не включено", "automatic updates were not enabled", ja: "自動更新は有効になりませんでした", pt: "as atualizações automáticas não foram ativadas", zh: "未启用自动更新", es: "no se activaron las actualizaciones automáticas", de: "automatische Updates wurden nicht aktiviert", fr: "les mises à jour automatiques n’étaient pas activées", tr: "otomatik güncellemeler etkinleştirilmedi", tw: "未啟用自動更新"), enable());
     } else {
-        let _ = run("schtasks", &["/delete", "/tn", TASK, "/f"]);
+        let _ = crate::task::delete(TASK);
         let _ = run("reg", &["delete", ARP, "/f"]);
         let _ = fs::remove_dir_all(home()); // fails harmlessly if this very copy is running
     }
@@ -226,7 +245,7 @@ pub(crate) fn set_autoupdate(on: bool) -> Result<String, String> {
         log(&format!("autoupdate: {msg}"));
         Ok(msg)
     } else {
-        let _ = run("schtasks", &["/change", "/tn", TASK, "/disable"]);
+        let _ = crate::task::set_enabled(TASK, false);
         let msg = t!("автообновление отключено", "automatic updates disabled", ja: "自動更新を無効にしました", pt: "atualizações automáticas desativadas", zh: "已禁用自动更新").to_string();
         log(&format!("autoupdate: {msg}"));
         Ok(msg)
@@ -239,6 +258,11 @@ fn enable() -> Result<(), String> {
     let same = me.canonicalize().ok().zip(self_exe().canonicalize().ok()).is_some_and(|(a, b)| a == b);
     if !same {
         put(&me, &self_exe())?;
+        // installed by hand over an older release: the old marker kept About on it (#836); from_self now brings the other plugins
+        let marker = home().join("version.txt");
+        if fs::read_to_string(&marker).is_ok_and(|s| marker_outdated(&s, current())) {
+            soft("version.txt", fs::write(&marker, current()).map_err(|e| e.to_string()));
+        }
     }
     let exe = self_exe().display().to_string();
     let uninstall = format!("\"{exe}\" rollback --yes");
@@ -247,16 +271,9 @@ fn enable() -> Result<(), String> {
         soft(t!("нет записи в «Установленных приложениях»", "no entry in Installed apps", ja: "インストール済みアプリに登録されませんでした", pt: "sem entrada em Aplicativos instalados", zh: "未添加到“已安装的应用”", es: "no hay entrada en Aplicaciones instaladas", de: "kein Eintrag unter „Installierte Apps“", fr: "aucune entrée dans les applications installées", tr: "Yüklü uygulamalar listesinde kayıt yok", tw: "「已安裝的應用程式」中沒有項目"), run("reg", &["add", ARP, "/v", name, "/t", kind, "/d", data, "/f"]));
     }
     if !autoupdate_enabled() {
-        let _ = run("schtasks", &["/change", "/tn", TASK, "/disable"]);
+        let _ = crate::task::set_enabled(TASK, false);
         return Ok(());
     }
     // SYSTEM: writes Program Files without asking. At boot (after 5 min: the network is up) and daily at a random time.
-    let task = format!(
-        "$a=New-ScheduledTaskAction -Execute '{}' -Argument autoupdate; \
-         $t=@((New-ScheduledTaskTrigger -AtStartup), (New-ScheduledTaskTrigger -Daily -At 12:00 -RandomDelay (New-TimeSpan -Hours 4))); $t[0].Delay='PT5M'; \
-         Register-ScheduledTask -TaskName {TASK} -Force -Action $a -Trigger $t -Principal (New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -LogonType ServiceAccount -RunLevel Highest) \
-         -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 30)) | Out-Null",
-        self_exe().display()
-    );
-    run("powershell", &["-NoProfile", "-Command", &task])
+    crate::task::Task { name: TASK, exe: &self_exe(), args: "autoupdate", user: None, highest: true, when: crate::task::When::BootAndDaily }.register()
 }

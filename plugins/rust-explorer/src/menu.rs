@@ -52,6 +52,13 @@ pub unsafe fn item(m: HMENU, id: usize, glyph: &'static str, label: &str, checke
     insert(m, id, label, glyph, checked, false, std::ptr::null_mut());
 }
 
+/// An item with a picture of its own (a 32-bit bitmap, e.g. a program's icon) in the place of the glyph. The caller deletes the bitmap
+/// after `track`.
+pub unsafe fn item_icon(m: HMENU, id: usize, label: &str, bitmap: HBITMAP) {
+    insert(m, id, label, "", false, false, std::ptr::null_mut());
+    ITEMS.with_borrow_mut(|v| if let Some(e) = v.last_mut() { e.bitmap = bitmap; });
+}
+
 /// An item that is there but greyed out, as Windows shows Paste with nothing to paste (#438).
 pub unsafe fn item_off(m: HMENU, id: usize, glyph: &'static str, label: &str) {
     insert_as(m, id, label, glyph, false, false, std::ptr::null_mut(), true);
@@ -254,6 +261,66 @@ unsafe fn label_width(dc: HDC, chars: &[u16]) -> i32 {
     bounds.right
 }
 
+const MENU_CLASS: [u16; 6] = [0x23, 0x33, 0x32, 0x37, 0x36, 0x38]; // "#32768", the popup menu window class
+
+#[derive(Clone, Copy)]
+struct Shaped {
+    hwnd: usize,
+    w: i32,
+    h: i32,
+}
+
+thread_local! {
+    static SHAPED: Cell<[Shaped; 8]> = const { Cell::new([Shaped { hwnd: 0, w: 0, h: 0 }; 8]) };
+}
+
+struct Found {
+    hwnds: [HWND; 8],
+    n: usize,
+}
+
+unsafe extern "system" fn visit(hwnd: HWND, lp: LPARAM) -> i32 {
+    let f = &mut *(lp as *mut Found);
+    if f.n == f.hwnds.len() { return 1 }
+    let mut class = [0u16; 8];
+    let len = GetClassNameW(hwnd, class.as_mut_ptr(), class.len() as i32);
+    if len == 6 && class[..6] == MENU_CLASS {
+        f.hwnds[f.n] = hwnd;
+        f.n += 1;
+    }
+    1
+}
+
+/// The dark theme frames a menu with a thin rectangle and square corners, and the theme paints it, so the only way to be
+/// rid of it is to take those pixels off the window: a round rectangle two pixels in, which swallows the frame and
+/// leaves the corners round. DWM also gets told the window has no border, in case the frame is its own.
+/// `DRAWITEMSTRUCT::hwndItem` holds the menu's `HMENU`, not a window, which is why the popups are looked up by class:
+/// every menu, submenus included, is a `#32768` window of this thread.
+unsafe fn shape() {
+    use windows_sys::Win32::{Graphics::Dwm::DwmSetWindowAttribute, System::Threading::GetCurrentThreadId};
+    const BORDER_COLOR: u32 = 34; // DWMWA_BORDER_COLOR
+    const COLOR_NONE: u32 = 0xFFFF_FFFE; // DWMWA_COLOR_NONE
+    let mut f = Found { hwnds: [ptr::null_mut(); 8], n: 0 };
+    EnumThreadWindows(GetCurrentThreadId(), Some(visit), &mut f as *mut Found as LPARAM);
+    for hwnd in f.hwnds[..f.n].iter().copied() {
+        let mut r = RECT::default();
+        GetWindowRect(hwnd, &mut r);
+        let (w, h) = (r.right - r.left, r.bottom - r.top);
+        if w < 8 || h < 8 { continue }
+        if SHAPED.with(|c| c.get()).iter().any(|s| s.hwnd == hwnd as usize && s.w == w && s.h == h) { continue }
+        DwmSetWindowAttribute(hwnd, BORDER_COLOR, &COLOR_NONE as *const _ as *const _, size_of::<u32>() as u32);
+        let d = sc(16); // the corner diameter Windows 11 gives its own menus
+        let rgn = CreateRoundRectRgn(2, 2, w - 1, h - 1, d, d);
+        SetWindowRgn(hwnd, rgn, TRUE); // the window owns the region from then on, so it is not deleted
+        SHAPED.with(|c| {
+            let mut a = c.get();
+            a.rotate_left(1);
+            a[7] = Shaped { hwnd: hwnd as usize, w, h };
+            c.set(a);
+        });
+    }
+}
+
 /// WM_MEASUREITEM / WM_DRAWITEM for our items; false: an extension or the default window proc owns it.
 pub unsafe fn message(h: HWND, msg: u32, lp: LPARAM) -> bool {
     if msg == WM_MEASUREITEM {
@@ -281,6 +348,7 @@ pub unsafe fn message(h: HWND, msg: u32, lp: LPARAM) -> bool {
         return true;
     }
     let di = &*(lp as *const DRAWITEMSTRUCT);
+    shape(); // every popup loses its frame, extension items included
     let Some(e) = ours(di.CtlType, di.itemData) else { return false };
     let (dc, r) = (di.hDC, di.rcItem);
     fill(dc, r, pal().bg, 0);

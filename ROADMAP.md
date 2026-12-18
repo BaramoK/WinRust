@@ -6,7 +6,16 @@ Each item says how far it was checked: **tests** (unit tests), **built** (compil
 
 ## Done
 
-### Next
+### v0.8.5
+
+- **New** (*built, tests; not run on a live system*): a Win+V clipboard panel with images and pins (#661); Oxid, a Liquid Glass theme (BETA), with its own settings (#735, #802); search inside files with `text:`; a Security page in Settings; rust-explorer: F3, Alt+D, Shift+drag, view size with Ctrl+wheel, date groups in the icon view, draggable Quick access pins; Start lists apps like Windows'; per-process network in Task Manager is on by default.
+- **Fixes** (*built, tests; not run on a live system*): the auto-update task is created again (v0.8.4 installed it on no machine); the desktop no longer crashes at start (#724); partial updates are retried (#648); Win and Alt+Tab reach remote desktop clients (#778).
+
+### v0.8.4
+
+- **Fixes from a full project review** (*tests, fuzzed parsers; not run on a live system*): the disk cleaner deletes only on an answer it understands; folder junctions when emptying the Recycle Bin, cleaning and moving; the browser no longer crashes on a broken colour or deeply nested CSS.
+
+### v0.8.3
 
 - **topbar** (*built; not run on a live system*): an **App icons** size in Bar settings → Position and size (Auto follows Icons, or 16 / 20 / 24 / 28 / 32 px; icons are loaded again at that size so they stay sharp). A **Dynamic Island**: a new settings page turns on a black pill at the top middle of the screen, or a notch hanging from the top edge. Compact, it shows the clock, or an equalizer and the title while music plays; on hover it opens to the time, date, track with previous / play-pause / next, and battery. A click keeps it open, a right click folds it to a thin line (also automatic when idle, as an option), a new track opens it for 3 s, it hides over fullscreen apps. Per-pixel alpha keeps its corners smooth, and it redraws once a second at rest. Bar auto-hide can act only when a window is in the way, and lower bar opacity now fades the background alone, not icons and text (from #465).
 
