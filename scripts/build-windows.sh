@@ -7,14 +7,14 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 TARGET="x86_64-pc-windows-msvc"
 
 # Re-enter a temporary Nix environment when the cross-build tools are not on PATH.
-if ! command -v cargo-xwin >/dev/null 2>&1 || ! command -v llvm-rc >/dev/null 2>&1 || ! command -v cc >/dev/null 2>&1 || ! command -v clang-cl >/dev/null 2>&1; then
+if ! command -v cargo-xwin >/dev/null 2>&1 || ! command -v llvm-rc >/dev/null 2>&1 || ! command -v llvm-mt >/dev/null 2>&1 || ! command -v cc >/dev/null 2>&1 || ! command -v clang-cl >/dev/null 2>&1; then
     if [[ "${WINRUST_NIX_BUILD:-}" == 1 ]]; then
-        echo "error: cargo-xwin, llvm-rc, cc or clang-cl is still missing inside the Nix shell" >&2
+        echo "error: cargo-xwin, llvm-rc, llvm-mt, cc or clang-cl is still missing inside the Nix shell" >&2
         exit 1
     fi
     if ! command -v nix >/dev/null 2>&1; then
         cat >&2 <<'EOF'
-error: missing cross-build tools. Install cargo-xwin, LLVM (llvm-rc) and a C compiler,
+error: missing cross-build tools. Install cargo-xwin, LLVM (llvm-rc and llvm-mt) and a C compiler,
 or run this script on NixOS with nix available.
 EOF
         exit 1
@@ -30,7 +30,10 @@ for tool in cargo rustc sha256sum; do
     fi
 done
 
-export PATH="$(dirname "$(command -v llvm-rc)"):$PATH"
+# lld-link looks for Microsoft's mt.exe; LLVM provides the compatible llvm-mt instead.
+MT_WRAPPER_DIR="$(mktemp -d)"
+ln -s "$(command -v llvm-mt)" "$MT_WRAPPER_DIR/mt.exe"
+export PATH="$MT_WRAPPER_DIR:$(dirname "$(command -v llvm-rc)"):$PATH"
 export CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER="$(command -v clang-cl)"
 
 # This host's rustup toolchain has an lld wrapper pointing at a stale Nix store
@@ -38,7 +41,7 @@ export CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER="$(command -v clang-cl)"
 # untouched. The temporary wrapper is removed when this script exits.
 export WINRUST_REAL_RUSTC="$(command -v rustc)"
 RUSTC_WRAPPER_DIR="$(mktemp -d)"
-trap 'rm -rf -- "$RUSTC_WRAPPER_DIR"' EXIT
+trap 'rm -rf -- "$RUSTC_WRAPPER_DIR" "$MT_WRAPPER_DIR"' EXIT
 cat > "$RUSTC_WRAPPER_DIR/rustc-host-linker" <<'EOF'
 #!/usr/bin/env bash
 set -e
