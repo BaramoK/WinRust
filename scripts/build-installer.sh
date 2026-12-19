@@ -30,13 +30,13 @@ elif [[ $# -gt 0 ]]; then
 fi
 
 # Re-enter a temporary Nix environment when cross-build tools are not on PATH.
-if ! command -v cargo-xwin >/dev/null 2>&1 || ! command -v llvm-rc >/dev/null 2>&1 || ! command -v cc >/dev/null 2>&1 || ! command -v clang-cl >/dev/null 2>&1; then
+if ! command -v cargo-xwin >/dev/null 2>&1 || ! command -v llvm-rc >/dev/null 2>&1 || ! command -v llvm-mt >/dev/null 2>&1 || ! command -v cc >/dev/null 2>&1 || ! command -v clang-cl >/dev/null 2>&1; then
     if [[ "${WINRUST_NIX_BUILD:-}" == 1 ]]; then
-        echo "error: cargo-xwin, llvm-rc, cc or clang-cl is still missing inside the Nix shell" >&2
+        echo "error: cargo-xwin, llvm-rc, llvm-mt, cc or clang-cl is still missing inside the Nix shell" >&2
         exit 1
     fi
     if ! command -v nix >/dev/null 2>&1; then
-        echo "error: missing cross-build tools (cargo-xwin, LLVM llvm-rc and a C compiler); install them or run on NixOS with nix" >&2
+        echo "error: missing cross-build tools (cargo-xwin, LLVM llvm-rc/llvm-mt and a C compiler); install them or run on NixOS with nix" >&2
         exit 1
     fi
     exec nix shell nixpkgs#cargo-xwin nixpkgs#llvm nixpkgs#gcc nixpkgs#llvmPackages.clang-unwrapped \
@@ -51,7 +51,10 @@ for tool in cargo rustc sha256sum; do
 done
 
 LLVM_RC_DIR="$(dirname "$(command -v llvm-rc)")"
-export PATH="$LLVM_RC_DIR:$PATH"
+# lld-link looks for Microsoft's mt.exe; LLVM provides the compatible llvm-mt instead.
+MT_WRAPPER_DIR="$(mktemp -d)"
+ln -s "$(command -v llvm-mt)" "$MT_WRAPPER_DIR/mt.exe"
+export PATH="$MT_WRAPPER_DIR:$LLVM_RC_DIR:$PATH"
 CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER="$(command -v clang-cl)"
 export CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER
 
@@ -59,7 +62,7 @@ export CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER
 WINRUST_REAL_RUSTC="$(command -v rustc)"
 export WINRUST_REAL_RUSTC
 RUSTC_WRAPPER_DIR="$(mktemp -d)"
-trap 'rm -rf -- "$RUSTC_WRAPPER_DIR"' EXIT
+trap 'rm -rf -- "$RUSTC_WRAPPER_DIR" "$MT_WRAPPER_DIR"' EXIT
 cat > "$RUSTC_WRAPPER_DIR/rustc-host-linker" <<'EOF'
 #!/usr/bin/env bash
 set -e
