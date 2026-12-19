@@ -366,6 +366,17 @@ pub(super) unsafe fn invalidate() {
     if !h.is_null() { InvalidateRect(h, null(), 0); }
 }
 
+/// Keeps Start's selection and any open pin interaction in sync with the pinned-page setting.
+pub(crate) unsafe fn pinned_page_option_changed() {
+    if !is_open(Kind::Start) || crate::mac() {
+        return;
+    }
+    close_pin_group(FH.get(), false);
+    cancel_pin_drag(true);
+    clamp_start_scroll(size(Kind::Start).0);
+    invalidate();
+}
+
 /// Short status line shown at the bottom of the open panel (Start: "Added to Start: ...").
 pub fn note(s: &str) {
     NOTE.set(s.to_string());
