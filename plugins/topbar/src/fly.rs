@@ -2129,6 +2129,7 @@ unsafe extern "system" fn proc(hw: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LR
                 SCROLL.set(0);
                 SCROLL_Y.set(0);
                 SEL.set(0);
+                CHOSEN.set(false);
             } else {
                 close();
                 return 0;
@@ -2184,23 +2185,6 @@ unsafe extern "system" fn proc(hw: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LR
                 }
             } else if k == Kind::Start && GROUP_RENAME.with_borrow(|r| r.is_some()) {
                 handle_group_rename_char(hw, c);
-            } else if k == Kind::Cal && REM_TEXT.with_borrow(|t| !t.is_empty()) {
-                REM_TEXT.set(String::new()); // Esc clears the field first, the next one closes
-            } else if c == 27 {
-                if CTX.with_borrow(|c| c.is_some()) {
-                    CTX.set(None);
-                } else if PASS.with_borrow(|p| p.is_some()) {
-                    PASS.set(None);
-                } else if k == Kind::Start && QUERY.with_borrow(|q| !q.is_empty()) {
-                    QUERY.set(String::new()); // Esc clears the search first, the next one closes
-                    QUERY_GEN.set(QUERY_GEN.get().wrapping_add(1));
-                    SCROLL.set(0);
-                    SEL.set(0);
-                    CHOSEN.set(false);
-                } else {
-                    close();
-                    return 0;
-                }
             } else if k == Kind::Wifi && PASS.with_borrow(|p| p.is_some()) {
                 if c == 13 {
                     if let Some((i, p)) = PASS.take() {
