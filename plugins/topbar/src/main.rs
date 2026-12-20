@@ -27,6 +27,8 @@ mod emoji;
 mod hist;
 mod fly;
 mod alt_order; // Alt+Tab order: normal windows before always-on-top overlays
+#[allow(dead_code)] // The pure model is consumed by the following desktop integration tasks.
+mod deskmodel;
 mod slider; // the sliders' arithmetic, kept pure so it can be tested without Windows
 mod file_manager;
 mod mac; // the macOS style's dock
