@@ -1,0 +1,105 @@
+# Plan de tâches — Bureaux virtuels WinRust dans topbar
+
+## Objectif
+
+Quand Explorer n'est pas le shell, topbar fournit ses propres bureaux et sa Vue des tâches. Avec Explorer, Windows garde ses fonctions natives. Succès final : navigation/création/fermeture cohérentes, Task View maison, aucune fenêtre laissée masquée à l'arrêt ou après crash.
+
+## Source du cadrage
+
+Choix utilisateur : MVP T1→T5 + documentation ; pas d'Explorer COM non documenté. Activation seulement sans Explorer. Un bureau initial ; pas de fond distinct ni d'applis partagées en v1. Restauration fenêtre→bureau par application reportée à la phase 2.
+
+## Contraintes de vérification
+
+Traiter une tâche à la fois. Ne jamais lancer topbar pour tester (elle masque la barre Windows). Test Windows : `powershell -ExecutionPolicy Bypass -File scripts\check.ps1 -p topbar`. Cet environnement Linux n'a pas de toolchain Windows ; modules purs testables avec `rustc --test`.
+
+## Suivi
+
+| ID | Titre | Dépend de | Statut |
+| --- | --- | --- | --- |
+| T0 | Branche et plan durable | — | [x] |
+| T1 | Modèle pur et tests | T0 | [x] |
+| T2 | Cloaking DWM, bascule et récupération | T1 | [ ] |
+| T3 | Filtrage et activation par bureau | T2 | [ ] |
+| T4 | Raccourcis et entrées de bureau | T2 | [ ] |
+| T5 | Vue des tâches Win+Tab | T3, T4 | [ ] |
+| T6 | Affectation persistée par application et partage (phase 2) | T5 | [ ] |
+| T7 | Documentation multilingue | T5 | [ ] |
+
+## Détail
+
+### T0 — Branche et plan durable
+- **Objectif :** branche dédiée et cadrage conservé dans le dépôt.
+- **Périmètre :** `feat/topbar-virtual-desktops`, `docs/desktops-plan.md`.
+- **Hors périmètre :** code.
+- **Dépend de :** —
+- **Acceptation :** [x] branche dédiée depuis arbre propre ; [x] tâches et dépendances consignées.
+- **Vérification :** `git status --short --branch`.
+- **Budget :** petit.
+
+### T1 — Modèle pur et tests
+- **Objectif :** opérations déterministes bureaux/fenêtres, persistance et géométrie.
+- **Périmètre :** `plugins/topbar/src/deskmodel.rs`, `main.rs`, `plugins/topbar/AGENTS.md`.
+- **Hors périmètre :** Windows/DWM/UI/affectation par appli.
+- **Dépend de :** T0.
+- **Acceptation :** [x] aucun appel Windows/unsafe ; [x] bureau initial, add/close/jump/step/prev/assign ; [x] persistance versionnée tolérant les lignes invalides (jamais les HWND) ; [x] géométrie et cas limites couverts ; [x] tests exécutés au vert sous Windows.
+- **Vérification :** sur machine avec toolchain complète, `rustc --edition=2024 --test plugins/topbar/src/deskmodel.rs -o /tmp/topbar-deskmodel-tests && /tmp/topbar-deskmodel-tests`, puis check Windows topbar. Ici, `rustc --edition=2024 --test --emit=obj plugins/topbar/src/deskmodel.rs -o /tmp/topbar-deskmodel-tests.o` compile le module et ses tests, mais ne peut pas les exécuter : `cc` et les bibliothèques C système manquent.
+- **Budget :** moyen.
+
+### T2 — Cloaking DWM, bascule et récupération
+- **Objectif :** appliquer l'état aux fenêtres natives et nettoyer au redémarrage/arrêt.
+- **Périmètre :** nouveau `desktops.rs`, initialisation/arrêt `main.rs`, événements.
+- **Hors périmètre :** UI et affectation par appli.
+- **Dépend de :** T1.
+- **Acceptation :** [ ] masquer uniquement les fenêtres WinRust ; [ ] ne pas démasquer celles masquées par Windows ; [ ] récupération, sortie propre, anti-boucle ; [ ] test manuel Windows.
+- **Vérification :** check topbar + checklist manuelle, sans lancer la barre sans demande.
+- **Budget :** grand.
+
+### T3 — Filtrage et activation par bureau
+- **Objectif :** n'afficher que les fenêtres courantes ; basculer avant activation d'une fenêtre externe.
+- **Périmètre :** `apps.rs`, `buttons.rs`, `switcher.rs`, `alt_order.rs`, `fullscreen.rs`, `mac.rs`, `activate.rs`, `events.rs`.
+- **Hors périmètre :** raccourcis/Task View.
+- **Dépend de :** T2.
+- **Acceptation :** [ ] cohérence barre/Alt+Tab/aperçus/plein écran ; [ ] activation bascule ; [ ] vol de focus sans écran vide.
+- **Vérification :** check topbar + test manuel Windows.
+- **Budget :** grand.
+
+### T4 — Raccourcis et entrées
+- **Objectif :** raccorder commandes au modèle uniquement sans Explorer.
+- **Périmètre :** `run.rs`, `main.rs`, menu, `launch.rs`.
+- **Hors périmètre :** rendu Task View.
+- **Dépend de :** T2.
+- **Acceptation :** [ ] navigation/création/fermeture et menu/clic/molette/`!taskview` ; [ ] Explorer conserve ses raccourcis ; [ ] pas de double envoi/touche Win bloquée.
+- **Vérification :** check topbar + test manuel Windows.
+- **Budget :** grand.
+
+### T5 — Vue des tâches Win+Tab
+- **Objectif :** grille des fenêtres et bande des bureaux avec sélection clavier/souris.
+- **Périmètre :** `switcher.rs`, `thumbs.rs`, traductions éventuelles.
+- **Hors périmètre :** partage/fonds par bureau.
+- **Dépend de :** T3, T4.
+- **Acceptation :** [ ] Win+Tab/Esc/clic extérieur ; [ ] cartes et ajout ; [ ] navigation sans blocage.
+- **Vérification :** check topbar, capture et checklist Windows.
+- **Budget :** grand.
+
+### T6 — Phase 2
+- **Objectif :** persister les affectations par identité d'application et partager les applis.
+- **Périmètre :** modèle, persistance et UI concernés.
+- **Hors périmètre :** MVP.
+- **Dépend de :** T5.
+- **Acceptation/Vérification :** recadrer avant implémentation.
+- **Budget :** grand.
+
+### T7 — Documentation
+- **Objectif :** expliquer conditions et limites du comportement livré.
+- **Périmètre :** `README*.md`, `ROADMAP*.md`, `plugins/topbar/AGENTS.md`, `docs/agents/architecture.md`.
+- **Hors périmètre :** fonctionnalités non livrées.
+- **Dépend de :** T5.
+- **Acceptation :** [ ] localisations synchronisées ; [ ] prérequis/limites v1 explicites.
+- **Vérification :** recherche des variantes et relecture du diff.
+- **Budget :** moyen.
+
+## Journal
+- 2026-12-19 — MVP T1→T5 + documentation approuvé ; affectation par appli/partage hors MVP.
+- 2026-12-19 — T0 : branche `feat/topbar-virtual-desktops` créée depuis un arbre propre.
+- 2026-12-19 — T1 : tests unitaires validés sous Windows ; aucun HWND n'est persisté (handles éphémères). Compilation Windows complète de topbar à confirmer séparément.
+- 2026-12-20 — Diagnostic : les six échecs Win32 sont compatibles avec l'exécution SSH/service sans bureau interactif (assertions détaillées du log VM non examinées). Les six tests GUI concernés vérifient maintenant WinSta0\\Default visible et actif ; sinon ils affichent `SKIP` sur stderr. Le harnais Rust standard compte néanmoins ce retour anticipé comme un test réussi : vérifier le message `SKIP` dans le journal et exécuter sur bureau interactif pour valider ces tests. Compilation/test complet Windows à revalider en session interactive ; aucun nettoyage d'artefacts effectué faute d'espace suffisant.

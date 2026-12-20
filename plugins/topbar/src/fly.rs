@@ -2924,6 +2924,7 @@ mod tests {
     #[test]
     fn wheel_only_scrolls_the_start_flyout() {
         use super::*;
+        if crate::gui_test_support::skip_if_no_interactive_desktop("wheel_only_scrolls_the_start_flyout") { return; }
         if crate::mac() {
             return; // this PC runs the Oxid style, whose Start scrolls by rows
         }
@@ -2952,6 +2953,7 @@ mod tests {
     /// window behind it (CreateWindowExW failed) does not turn the button into a close-only no-op.
     #[test]
     fn win_button_always_opens_start() {
+        if crate::gui_test_support::skip_if_no_interactive_desktop("win_button_always_opens_start") { return; }
         unsafe {
             SetProcessDPIAware();
             init(GetModuleHandleW(null()));

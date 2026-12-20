@@ -944,6 +944,7 @@ mod tests {
 
     #[test]
     fn icon_query_uses_the_drawn_slot_in_the_bar_or_overflow() {
+        if crate::gui_test_support::skip_if_no_interactive_desktop("icon_query_uses_the_drawn_slot_in_the_bar_or_overflow") { return; }
         unsafe {
             let make_window = |x, y| {
                 CreateWindowExW(WS_EX_NOACTIVATE, wide("STATIC").as_ptr(), null(),

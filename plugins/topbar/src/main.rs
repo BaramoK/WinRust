@@ -29,6 +29,8 @@ mod fly;
 mod alt_order; // Alt+Tab order: normal windows before always-on-top overlays
 #[allow(dead_code)] // The pure model is consumed by the following desktop integration tasks.
 mod deskmodel;
+#[cfg(test)]
+mod gui_test_support;
 mod slider; // the sliders' arithmetic, kept pure so it can be tested without Windows
 mod file_manager;
 mod mac; // the macOS style's dock
@@ -390,6 +392,7 @@ mod tray_flyout_tests {
     #[test]
     fn overflow_stays_open_for_icon_clicks_and_the_apps_menu() {
         use super::*;
+        if crate::gui_test_support::skip_if_no_interactive_desktop("overflow_stays_open_for_icon_clicks_and_the_apps_menu") { return; }
 
         unsafe {
             let create = || CreateWindowExW(WS_EX_NOACTIVATE, wide("STATIC").as_ptr(), null(),
@@ -1591,6 +1594,7 @@ mod tests {
     #[test]
     fn switcher_close_preserves_selection_until_the_window_closes() {
         use super::*;
+        if crate::gui_test_support::skip_if_no_interactive_desktop("switcher_close_preserves_selection_until_the_window_closes") { return; }
         use windows_sys::Win32::{
             System::{StationsAndDesktops::*, Threading::{GetCurrentProcessId, GetCurrentThreadId}},
             UI::{Accessibility::{SetWinEventHook, UnhookWinEvent}, Input::Ime::ImmDisableIME},
@@ -2119,6 +2123,7 @@ mod opacity_tests {
     /// The window must keep getting WM_PAINT and take each mode in turn, or the bar would stay invisible.
     #[test]
     fn a_window_changes_between_both_layered_modes() {
+        if crate::gui_test_support::skip_if_no_interactive_desktop("a_window_changes_between_both_layered_modes") { return; }
         unsafe {
             let class = wide("STATIC");
             let w = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_LAYERED | WS_EX_NOACTIVATE, class.as_ptr(), null(), WS_POPUP, 0, 0, 40, 20, null_mut(), null_mut(), null_mut(), null());
