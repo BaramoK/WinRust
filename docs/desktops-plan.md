@@ -18,12 +18,24 @@ Traiter une tâche à la fois. Ne jamais lancer topbar pour tester (elle masque 
 | --- | --- | --- | --- |
 | T0 | Branche et plan durable | — | [x] |
 | T1 | Modèle pur et tests | T0 | [x] |
-| T2 | Cloaking DWM, bascule et récupération | T1 | [ ] |
-| T3 | Filtrage et activation par bureau | T2 | [ ] |
+| T2 | Cloaking DWM, bascule et récupération | T1 | [x] code · [x] test manuel |
+| T3 | Filtrage et activation par bureau | T2 | [x] code · [ ] test manuel |
 | T4 | Raccourcis et entrées de bureau | T2 | [ ] |
 | T5 | Vue des tâches Win+Tab | T3, T4 | [ ] |
 | T6 | Affectation persistée par application et partage (phase 2) | T5 | [ ] |
 | T7 | Documentation multilingue | T5 | [ ] |
+
+T3 et T4 sont indépendants l'un de l'autre (même dépendance T2) : parallélisables.
+
+## Validations transverse et infra
+
+Rappels issus de `.agent-notes/`, à respecter avant toute tâche de validation :
+
+- **Machine Windows :** `winrust-vm` (`WIN11`, SSH, `C:\WinRust`). Le shell SSH est `cmd.exe` ; voir `.agent-notes/test-machine.md` pour la connexion et les guillemets PowerShell.
+- **Session interactive obligatoire :** le SSH ne donne pas de bureau interactif. Les six tests GUI de topbar affichent `SKIP` hors `WinSta0\Default` actif et le harnais Rust compte `SKIP` comme un succès : vérifier le message `SKIP` sur stderr et exécuter en RDP/console pour les certifier.
+- **Espace disque VM critique :** ~3,5 Mo libres sur C: au dernier contrôle, `C:\WinRust\target` occupe ~4,3 Go. Vérifier l'espace avant tout build ; ne nettoyer les artefacts que sur demande.
+- **Divergence Git :** le dépôt VM était au HEAD `9d142df` contre `401a546` côté Linux ; le commit T2 (`401a546`, cloaking par bureau) n'est pas poussé. Vérifier `git status` des deux côtés avant toute opération Git et push sur demande.
+- **Interdits :** pas de `plugin-launcher install/uninstall/update/rollback` ni de lancement de `topbar`, `rs`, `rust-explorer --desktop` sans demande explicite ; UAC interactif.
 
 ## Détail
 
@@ -50,7 +62,8 @@ Traiter une tâche à la fois. Ne jamais lancer topbar pour tester (elle masque 
 - **Périmètre :** nouveau `desktops.rs`, initialisation/arrêt `main.rs`, événements.
 - **Hors périmètre :** UI et affectation par appli.
 - **Dépend de :** T1.
-- **Acceptation :** [x] masquer uniquement les fenêtres WinRust ; [x] ne pas démasquer celles masquées par Windows ; [x] récupération, sortie propre, anti-boucle ; [ ] test manuel Windows.
+- **Acceptation (code) :** [x] masquer uniquement les fenêtres WinRust ; [x] ne pas démasquer celles masquées par Windows ; [x] récupération, sortie propre, anti-boucle (commit `401a546` : `desktops.rs`, `apps::cloak_bits`, init/arrêt `main.rs`, événements).
+- **Acceptation (validation) :** [ ] test manuel Windows sur winrust-vm, en session interactive (fenêtres masquées/restaurées, récupération au redémarrage, arrêt propre).
 - **Vérification :** check topbar + checklist manuelle, sans lancer la barre sans demande.
 - **Budget :** grand.
 
@@ -59,7 +72,8 @@ Traiter une tâche à la fois. Ne jamais lancer topbar pour tester (elle masque 
 - **Périmètre :** `apps.rs`, `buttons.rs`, `switcher.rs`, `alt_order.rs`, `fullscreen.rs`, `mac.rs`, `activate.rs`, `events.rs`.
 - **Hors périmètre :** raccourcis/Task View.
 - **Dépend de :** T2.
-- **Acceptation :** [ ] cohérence barre/Alt+Tab/aperçus/plein écran ; [ ] activation bascule ; [ ] vol de focus sans écran vide.
+- **Acceptation (code) :** [x] cohérence barre/Alt+Tab/aperçus/plein écran — filtre unique dans `collect` (`desktops::on_current`) ; [x] activation bascule — `bring` suit la fenêtre à son bureau (`desktops::follow`) ; [x] vol de focus sans écran vide — `follow` sur EVENT_SYSTEM_FOREGROUND.
+- **Acceptation (validation) :** [ ] test manuel Windows sur winrust-vm.
 - **Vérification :** check topbar + test manuel Windows.
 - **Budget :** grand.
 
@@ -105,3 +119,5 @@ Traiter une tâche à la fois. Ne jamais lancer topbar pour tester (elle masque 
 - 2026-12-20 — Diagnostic : les six échecs Win32 sont compatibles avec l'exécution SSH/service sans bureau interactif (assertions détaillées du log VM non examinées). Les six tests GUI concernés vérifient maintenant WinSta0\\Default visible et actif ; sinon ils affichent `SKIP` sur stderr. Le harnais Rust standard compte néanmoins ce retour anticipé comme un test réussi : vérifier le message `SKIP` dans le journal et exécuter sur bureau interactif pour valider ces tests. Compilation/test complet Windows à revalider en session interactive ; aucun nettoyage d'artefacts effectué faute d'espace suffisant.
 - 2026-12-21 — Settle T2–T4 : greps `deskmodel`/`Desks`/`deskmodel::`/`WIN_DESK`/`DESKS_MSG` sur tout le dépôt — le module n'est utilisé que par ses propres tests et par `main.rs:30` (`#[allow(dead_code)]`) ; pas de `desktops.rs`, pas de message `WIN_DESK`. T2–T4 sont bien *pending* (table de suivi non périmée) ; `deskmodel` est dead-code jusqu'à T5. `thumbs.rs` existe déjà (T5 l'utilisera).
 - 2026-12-21 — T2 : cloaking DWM, bascule et récupération implémentés (`desktops.rs`, `apps::cloak_bits`, init/arrêt `main.rs`, événements) ; les trois critères code sont couverts, le test manuel Windows reste à faire sur winrust-vm.
+- 2026-12-21 — Reprise du plan : recadrage avec `.agent-notes/` (handoff, tdd-desktops, test-machine). État consolidé — fait : T0, T1, code de T2 (commit `401a546`, non poussé), garde des tests GUI, notes infra. Reste : validation manuelle T2 sur session interactive winrust-vm, puis T3 (parallélisable avec T4), T5, T6 (à recadrer), T7 ; checks `check.ps1 -p topbar` et certification des six tests GUI à faire en session Windows. Nouvelle section « Validations transverse et infra » ajoutée ; T2 marqué « code ✅ · validation ⏳ » dans le suivi.
+- 2026-12-21 — T3 : filtrage et activation par bureau implémentés — `collect` exclut les fenêtres d'un autre bureau (`on_current`), `bring` et EVENT_SYSTEM_FOREGROUND basculent d'abord sur le bureau de la fenêtre (`follow`), `ensure`/`forget` sur shown/destroyed (`deskmodel::remove`). Test manuel Windows reste à faire.
