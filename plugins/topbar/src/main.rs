@@ -27,8 +27,10 @@ mod emoji;
 mod hist;
 mod fly;
 mod alt_order; // Alt+Tab order: normal windows before always-on-top overlays
-#[allow(dead_code)] // The pure model is consumed by the following desktop integration tasks.
+#[allow(dead_code)] // T5's Task View geometry (Rect, strip_rects) and T4's desk naming are still unused.
 mod deskmodel;
+#[allow(dead_code)] // The desk commands T3/T4/T5 wire are not yet called.
+mod desktops; // the desks over DWM cloaking: cloak, un-cloak, recovery, clean shutdown
 #[cfg(test)]
 mod gui_test_support;
 mod slider; // the sliders' arithmetic, kept pure so it can be tested without Windows
@@ -1063,6 +1065,7 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
             KillTimer(hwnd, 8);
             WIN_DIRTY.set(false);
             hide_taskbar_if_shown();
+            desktops::apply(); // a window shown or restored on another desk is re-cloaked before the list is read
             refresh_windows();
             keep_in_place(hwnd); // content-fit sizing follows opened, closed, or retitled app buttons immediately
             repaint_if_changed(hwnd, false);
@@ -1239,6 +1242,7 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
             show_taskbar(OLD_STATE.get());
             forget_taskbar_state();
             announce(); // icons go back to explorer's tray
+            desktops::shutdown(); // cloaked windows come back with the bar
             PostQuitMessage(0);
         }
         _ => return DefWindowProcW(hwnd, msg, wp, lp),
@@ -1257,6 +1261,7 @@ fn main() {
         if std::env::args().any(|a| a == "--restore") {
             show_taskbar(saved_taskbar_state().unwrap_or(ABS_ALWAYSONTOP as usize));
             forget_taskbar_state();
+            desktops::shutdown(); // a killed bar's cloaked windows come back
             barmon::apply();
             let [l, t, r, b] = barmon::rect();
             set_work_area(RECT { left: l, top: t, right: r, bottom: b }); // a killed bar's reserved strip
@@ -1436,6 +1441,7 @@ fn main() {
         refresh_lang();
         place(hwnd);
         refresh();
+        desktops::init(); // the saved desks, cloaks a killed bar left behind, then the desks on the windows
         update_remote_fg(GetForegroundWindow());
         quick::refresh();
         announce(); // apps already running re-add their icons to us

@@ -102,6 +102,9 @@ pub(super) unsafe extern "system" fn win_event(_: windows_sys::Win32::UI::Access
     if relevant && !WIN_DIRTY.replace(true) {
         SetTimer(bar, 8, 30, None);
     }
+    if matches!(ev, 0x8017 | 0x8018) && desktops::enabled() {
+        desktops::apply(); // cloaked or un-cloaked: settle the desks at once, not 30 ms later
+    }
 }
 
 /// Hash of the window buttons, tray icons and system status.

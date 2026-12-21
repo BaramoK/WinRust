@@ -50,7 +50,7 @@ Traiter une tâche à la fois. Ne jamais lancer topbar pour tester (elle masque 
 - **Périmètre :** nouveau `desktops.rs`, initialisation/arrêt `main.rs`, événements.
 - **Hors périmètre :** UI et affectation par appli.
 - **Dépend de :** T1.
-- **Acceptation :** [ ] masquer uniquement les fenêtres WinRust ; [ ] ne pas démasquer celles masquées par Windows ; [ ] récupération, sortie propre, anti-boucle ; [ ] test manuel Windows.
+- **Acceptation :** [x] masquer uniquement les fenêtres WinRust ; [x] ne pas démasquer celles masquées par Windows ; [x] récupération, sortie propre, anti-boucle ; [ ] test manuel Windows.
 - **Vérification :** check topbar + checklist manuelle, sans lancer la barre sans demande.
 - **Budget :** grand.
 
@@ -104,3 +104,4 @@ Traiter une tâche à la fois. Ne jamais lancer topbar pour tester (elle masque 
 - 2026-12-19 — T1 : tests unitaires validés sous Windows ; aucun HWND n'est persisté (handles éphémères). Compilation Windows complète de topbar à confirmer séparément.
 - 2026-12-20 — Diagnostic : les six échecs Win32 sont compatibles avec l'exécution SSH/service sans bureau interactif (assertions détaillées du log VM non examinées). Les six tests GUI concernés vérifient maintenant WinSta0\\Default visible et actif ; sinon ils affichent `SKIP` sur stderr. Le harnais Rust standard compte néanmoins ce retour anticipé comme un test réussi : vérifier le message `SKIP` dans le journal et exécuter sur bureau interactif pour valider ces tests. Compilation/test complet Windows à revalider en session interactive ; aucun nettoyage d'artefacts effectué faute d'espace suffisant.
 - 2026-12-21 — Settle T2–T4 : greps `deskmodel`/`Desks`/`deskmodel::`/`WIN_DESK`/`DESKS_MSG` sur tout le dépôt — le module n'est utilisé que par ses propres tests et par `main.rs:30` (`#[allow(dead_code)]`) ; pas de `desktops.rs`, pas de message `WIN_DESK`. T2–T4 sont bien *pending* (table de suivi non périmée) ; `deskmodel` est dead-code jusqu'à T5. `thumbs.rs` existe déjà (T5 l'utilisera).
+- 2026-12-21 — T2 : cloaking DWM, bascule et récupération implémentés (`desktops.rs`, `apps::cloak_bits`, init/arrêt `main.rs`, événements) ; les trois critères code sont couverts, le test manuel Windows reste à faire sur winrust-vm.

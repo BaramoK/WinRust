@@ -48,7 +48,9 @@ pub(super) unsafe fn exe_raw(h: HWND) -> String {
     if ok == 0 { String::new() } else { String::from_utf16_lossy(&b[..n as usize]) }
 }
 
-pub(super) unsafe extern "system" fn collect(h: HWND, lp: LPARAM) -> i32 {
+/// The cloak bits (DWM attribute 14) of a window the bar lists, or `None` if it is not one: the rule of
+/// `collect`, keeping windows that are already cloaked so the virtual desktops can cloak or un-cloak them.
+pub(super) unsafe fn cloak_bits(h: HWND) -> Option<u32> {
     let ex = GetWindowLongW(h, GWL_EXSTYLE) as u32;
     let mut cloaked = 0u32; // UWP windows that are suspended / on another desktop are visible but cloaked
     DwmGetWindowAttribute(h, 14, &mut cloaked as *mut _ as *mut _, 4);
@@ -56,7 +58,15 @@ pub(super) unsafe extern "system" fn collect(h: HWND, lp: LPARAM) -> i32 {
     let n = GetClassNameW(h, cls.as_mut_ptr(), 32) as usize;
     let ours = String::from_utf16_lossy(&cls[..n]) == "topbar";
     let skipped = SKIP.with_borrow(|s| s.contains(&h));
-    if IsWindowVisible(h) != 0 && winrust_common::window_list::owner_allows(!GetWindow(h, GW_OWNER).is_null(), ex) && cloaked == 0 && !ours && winrust_common::window_list::listed(GetWindowTextLengthW(h) > 0, ex, GetWindowLongW(h, GWL_STYLE) as u32) && app_style(ex) && !skipped {
+    if IsWindowVisible(h) != 0 && winrust_common::window_list::owner_allows(!GetWindow(h, GW_OWNER).is_null(), ex) && winrust_common::window_list::listed(GetWindowTextLengthW(h) > 0, ex, GetWindowLongW(h, GWL_STYLE) as u32) && app_style(ex) && !ours && !skipped {
+        Some(cloaked)
+    } else {
+        None
+    }
+}
+
+pub(super) unsafe extern "system" fn collect(h: HWND, lp: LPARAM) -> i32 {
+    if cloak_bits(h) == Some(0) {
         (*(lp as *mut Vec<HWND>)).push(h);
     }
     1
