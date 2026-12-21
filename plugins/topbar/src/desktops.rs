@@ -8,7 +8,7 @@ use deskmodel::{should_cloak, should_uncloak, Desks};
 
 thread_local! {
     pub(super) static DESKS: RefCell<Desks> = RefCell::new(Desks::default());
-    pub(super) static CLOAKED: RefCell<Vec<HWND>> = RefCell::new(Vec::new()); // the windows we cloaked this lifetime; the un-cloak step consults it, so a crashed bar never leaves one behind
+    pub(super) static CLOAKED: RefCell<Vec<HWND>> = const { RefCell::new(Vec::new()) }; // the windows we cloaked this lifetime; the un-cloak step consults it, so a crashed bar never leaves one behind
 }
 
 /// Desktops belong to topbar only while Explorer is not the shell: with it, Windows keeps its own desks and cloaks.
