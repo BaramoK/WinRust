@@ -1069,6 +1069,7 @@ mod tests {
 
     #[test]
     fn dwm_allows_two_thumbnails_for_same_host_and_source() {
+        if crate::gui_test_support::skip_if_no_interactive_desktop("dwm_allows_two_thumbnails_for_same_host_and_source") { return; }
         unsafe {
             use super::*;
             let hi = GetModuleHandleW(null());
