@@ -74,6 +74,13 @@ impl Desks {
         true
     }
 
+    /// Drops a window's assignment wherever it sits (it died: its handle is gone for good).
+    pub(crate) fn remove(&mut self, hwnd: isize) -> bool {
+        let Some(i) = self.desks.iter().position(|d| d.windows.contains(&hwnd)) else { return false };
+        self.desks[i].windows.retain(|&w| w != hwnd);
+        true
+    }
+
     pub(crate) fn desk_of(&self, hwnd: isize) -> Option<usize> {
         self.desks.iter().position(|d| d.windows.contains(&hwnd))
     }
@@ -228,6 +235,17 @@ mod tests {
         assert_eq!(d.visible_on(second), &[42]);
         assert!(!d.assign(42, 4));
         assert_eq!(d.desk_of(42), Some(second));
+    }
+
+    #[test]
+    fn removing_a_window_drops_the_assignment_wherever_it_sits() {
+        let mut d = Desks::default();
+        let second = d.add();
+        d.assign(7, second);
+        assert!(d.remove(7));
+        assert_eq!(d.desk_of(7), None);
+        assert!(!d.remove(7), "gone for good");
+        assert!(!d.remove(99));
     }
 
     #[test]

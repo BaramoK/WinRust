@@ -33,6 +33,7 @@ pub(super) unsafe fn note_minimize(w: HWND) {
 /// step. Restoring first and activating after made a fullscreen game get the foreground, lose it to the previous window and
 /// get it again; it then gave up on fullscreen (stayed black).
 pub(crate) unsafe fn bring(w: HWND) {
+    desktops::follow(w); // a window of another desk comes to its desk first: the activation must not land hidden
     // WPF_RESTORETOMAXIMIZED: the window was maximized before it was minimized, so it must come back maximized.
     const RESTORE_TO_MAX: u32 = 0x0002;
     let mut wp: WINDOWPLACEMENT = zeroed();

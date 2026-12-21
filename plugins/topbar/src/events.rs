@@ -92,10 +92,12 @@ pub(super) unsafe extern "system" fn win_event(_: windows_sys::Win32::UI::Access
             dnd::note_window(w, true);
             island::wake(); // back on top of the newly active app at once
             shelf::update(); // the dot under the app in front
+            desktops::follow(w); // a window of another desk takes the front: the desks switch to it first
             fs_update(bar); // EVENT_SYSTEM_FOREGROUND: the active button and fullscreen may change
             true
         }
-        0x8001 => known(),                                                   // destroyed: it can no longer be asked anything, but it may be one of ours
+        0x8001 => { desktops::forget(w); known() },                           // destroyed: its desk forgets it, and it can no longer be asked anything
+        0x8002 => { desktops::ensure(w); top() || known() },                 // shown: a new window joins the desk that is current
         0x800C => (uncombine() && known()) || (!known() && top()),            // title set: update labels or add a newly titled window
         _ => top() || known(),       // created, shown, hidden, cloaked, uncloaked, minimized, restored
     };

@@ -128,6 +128,33 @@ pub(super) fn assign(hwnd: HWND, desk: usize) -> bool {
     changed
 }
 
+/// A listed window joins the desk that is current when it first shows, and keeps it until something moves it.
+/// Windows the desks do not list (our own, unlisted overlays) are left alone.
+pub(super) unsafe fn ensure(hwnd: HWND) {
+    if !enabled() || cloak_bits(hwnd).is_none() { return; }
+    if desk_of(hwnd).is_none() { assign(hwnd, current()); }
+}
+
+/// A window died: its desk forgets it, and a handle reused later starts on the current desk again.
+pub(super) fn forget(hwnd: HWND) {
+    DESKS.with(|d| d.borrow_mut().remove(hwnd as isize));
+}
+
+/// The list rule: a window the desks may act on is only one on the current desk, or one they have not placed
+/// yet. `collect` drops the rest, so the buttons, the dock, the Alt+Tab grid, the previews and the snap groups
+/// all agree on what the current desk shows.
+pub(super) fn on_current(hwnd: HWND) -> bool {
+    desk_of(hwnd).is_none_or(|d| d == current())
+}
+
+/// Follows a window to its desk: brought to the front or given the focus while on another desk, the desks switch
+/// to it first, so an activation never lands on a window the bar keeps hidden. true when the desk changed.
+pub(super) fn follow(hwnd: HWND) -> bool {
+    if !enabled() { return false; }
+    let Some(d) = desk_of(hwnd) else { return false };
+    d != current() && jump(d)
+}
+
 pub(super) fn set_name(desk: usize, name: String) -> bool {
     let changed = DESKS.with(|d| d.borrow_mut().set_name(desk, name));
     if changed { save(); }

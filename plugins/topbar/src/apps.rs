@@ -65,8 +65,11 @@ pub(super) unsafe fn cloak_bits(h: HWND) -> Option<u32> {
     }
 }
 
+/// The windows the bar lists: visible, uncloaked, and on the current desk. A minimized window on another desk
+/// is never cloaked, so the desks drop it here too: the buttons, the dock, the Alt+Tab grid, the previews and
+/// the snap groups all read this one rule.
 pub(super) unsafe extern "system" fn collect(h: HWND, lp: LPARAM) -> i32 {
-    if cloak_bits(h) == Some(0) {
+    if cloak_bits(h) == Some(0) && desktops::on_current(h) {
         (*(lp as *mut Vec<HWND>)).push(h);
     }
     1
