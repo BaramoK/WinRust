@@ -71,7 +71,7 @@ unsafe fn sweep_cloaked() {
     for &(w, cloak) in &wins {
         if cloak == 1 { set_cloak(w, 0); }
     }
-    CLOAKED.borrow_mut().clear();
+    CLOAKED.with(|c| c.borrow_mut().clear());
 }
 
 /// Clean shutdown or `--restore`: nothing may stay hidden once the bar is gone.
